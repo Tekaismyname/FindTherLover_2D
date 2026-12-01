@@ -15,7 +15,7 @@ MonoBehaviour:
   augmentId: aug_bronze_sneakers
   displayName: Wind Sneakers
   description: Increases movement speed by +20% for nimble kiting at night.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: abb59286d223f494bb1e3f2412a06506, type: 3}
   tier: 0
   category: 0
   effectType: 0

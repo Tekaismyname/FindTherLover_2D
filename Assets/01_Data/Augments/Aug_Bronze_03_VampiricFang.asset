@@ -15,7 +15,7 @@ MonoBehaviour:
   augmentId: aug_bronze_vamp
   displayName: Vampiric Fang
   description: Restores 5% of all melee damage dealt as Health.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b82b6b23c4ca17e489fe62998322bebf, type: 3}
   tier: 0
   category: 1
   effectType: 2

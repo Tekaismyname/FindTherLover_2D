@@ -1,55 +1,127 @@
 fileFormatVersion: 2
-guid: 4839df825a046d2468b846c7d18690ba
+guid: a24776fd64efb1847b9f805325d4c6d5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4671627242979626992
-    second: Quene_death_fw_0
+      213: -7332072410744044175
+    second: Quene_death_fw 1_0
   - first:
-      213: 1529155217632402308
-    second: Quene_death_fw_1
+      213: -6018391170889195986
+    second: Quene_death_fw 1_1
   - first:
-      213: -5424838337061283460
-    second: Quene_death_fw_2
+      213: -8112137760123532732
+    second: Quene_death_fw 1_2
   - first:
-      213: -1791832012842908944
-    second: Quene_death_fw_3
+      213: -8600567951276931736
+    second: Quene_death_fw 1_3
   - first:
-      213: 648739307421571406
-    second: Quene_death_fw_4
+      213: -7860993922738457661
+    second: Quene_death_fw 1_4
   - first:
-      213: 8581476004978670843
-    second: Quene_death_fw_5
+      213: -4345465848658394339
+    second: Quene_death_fw 1_5
   - first:
-      213: -7004162531731049413
-    second: Quene_death_fw_6
+      213: -3974719896249653819
+    second: Quene_death_fw 1_6
   - first:
-      213: 2493860347468128704
-    second: Quene_death_fw_7
+      213: -1890582875601842512
+    second: Quene_death_fw 1_7
   - first:
-      213: -1046717108427795058
-    second: Quene_death_fw_8
+      213: -8427131682194355989
+    second: Quene_death_fw 1_8
   - first:
-      213: 9020829652433362538
-    second: Quene_death_fw_9
+      213: -4620216614648175773
+    second: Quene_death_fw 1_9
   - first:
-      213: 3517266303943500631
-    second: Quene_death_fw_10
+      213: 7960588046777091143
+    second: Quene_death_fw 1_10
   - first:
-      213: 8478548374950759486
-    second: Quene_death_fw_11
+      213: 5001834484844326435
+    second: Quene_death_fw 1_11
   - first:
-      213: -5866860638620302210
-    second: Quene_death_fw_12
+      213: 5145274360778100534
+    second: Quene_death_fw 1_12
   - first:
-      213: 1177938866327478856
-    second: Quene_death_fw_13
+      213: 2432638424039462200
+    second: Quene_death_fw 1_13
   - first:
-      213: -5364001498092633184
-    second: Quene_death_fw_14
+      213: -8184965769174102345
+    second: Quene_death_fw 1_14
   - first:
-      213: -264158435758278086
-    second: Quene_death_fw_15
+      213: 1380861334792226530
+    second: Quene_death_fw 1_15
+  - first:
+      213: -1795757827616041892
+    second: Quene_death_fw 1_16
+  - first:
+      213: 8036033349168015029
+    second: Quene_death_fw 1_17
+  - first:
+      213: 5903757664980853100
+    second: Quene_death_fw 1_18
+  - first:
+      213: 2083674881854327957
+    second: Quene_death_fw 1_19
+  - first:
+      213: 1644876574698713076
+    second: Quene_death_fw 1_20
+  - first:
+      213: -7453764298411292224
+    second: Quene_death_fw 1_21
+  - first:
+      213: -74147670503202735
+    second: Quene_death_fw 1_22
+  - first:
+      213: -2492282063721741344
+    second: Quene_death_fw 1_23
+  - first:
+      213: 104961174915393536
+    second: Quene_death_fw 1_24
+  - first:
+      213: -5537656073990690981
+    second: Quene_death_fw 1_25
+  - first:
+      213: 8352864541443065088
+    second: Quene_death_fw 1_26
+  - first:
+      213: 1495453963139540657
+    second: Quene_death_fw 1_27
+  - first:
+      213: -7354089791779087601
+    second: Quene_death_fw 1_28
+  - first:
+      213: -489991427341919244
+    second: Quene_death_fw 1_29
+  - first:
+      213: 9094355174129649751
+    second: Quene_death_fw 1_30
+  - first:
+      213: 5808530268188290890
+    second: Quene_death_fw 1_31
+  - first:
+      213: -2004590323975983696
+    second: Quene_death_fw 1_32
+  - first:
+      213: 356722044850450774
+    second: Quene_death_fw 1_33
+  - first:
+      213: 1309724087278187817
+    second: Quene_death_fw 1_34
+  - first:
+      213: 5435627371095812433
+    second: Quene_death_fw 1_35
+  - first:
+      213: 2587446283343717166
+    second: Quene_death_fw 1_36
+  - first:
+      213: -17584637717971355
+    second: Quene_death_fw 1_37
+  - first:
+      213: 4562782103220241365
+    second: Quene_death_fw 1_38
+  - first:
+      213: 6288527793820855974
+    second: Quene_death_fw 1_39
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,7 +168,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 98
+  spritePixelsToUnits: 112
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -150,18 +222,18 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 309
-        height: 724
+        width: 341
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 010792b16cb0b2fb0800000000000000
-      internalID: -4671627242979626992
+      spriteID: 729a7f188d9dad442938fe5237cfd808
+      internalID: 1051988253
       vertices: []
       indices: 
       edges: []
@@ -170,20 +242,20 @@ TextureImporter:
       name: Quene_death_fw_1
       rect:
         serializedVersion: 2
-        x: 303
+        x: 341
         y: 0
-        width: 338
-        height: 724
+        width: 341
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 48b1a619196a83510800000000000000
-      internalID: 1529155217632402308
+      spriteID: 4a20f0f2388e0f24bbbbc3decc0bce6b
+      internalID: 1643780983
       vertices: []
       indices: 
       edges: []
@@ -192,20 +264,20 @@ TextureImporter:
       name: Quene_death_fw_2
       rect:
         serializedVersion: 2
-        x: 599
+        x: 682
         y: 0
-        width: 362
-        height: 724
+        width: 341
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c799a83464a17b4b0800000000000000
-      internalID: -5424838337061283460
+      spriteID: 7452676064e259345a0d82ac4530627b
+      internalID: -1488461991
       vertices: []
       indices: 
       edges: []
@@ -214,20 +286,20 @@ TextureImporter:
       name: Quene_death_fw_3
       rect:
         serializedVersion: 2
-        x: 959
+        x: 1023
         y: 0
-        width: 337
-        height: 724
+        width: 341
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0f2435127422227e0800000000000000
-      internalID: -1791832012842908944
+      spriteID: 6fb2b1ef59191624586f758808e46bc1
+      internalID: -1481326842
       vertices: []
       indices: 
       edges: []
@@ -236,20 +308,20 @@ TextureImporter:
       name: Quene_death_fw_4
       rect:
         serializedVersion: 2
-        x: 1317
+        x: 1364
         y: 0
-        width: 415
-        height: 724
+        width: 341
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e4912b286f8c00900800000000000000
-      internalID: 648739307421571406
+      spriteID: 3f3a5afe40c10344eb435ea7f3dd3e55
+      internalID: 1718002490
       vertices: []
       indices: 
       edges: []
@@ -258,20 +330,20 @@ TextureImporter:
       name: Quene_death_fw_5
       rect:
         serializedVersion: 2
-        x: 1738
+        x: 1705
         y: 0
-        width: 434
-        height: 724
+        width: 341
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bfcba4db5f6871770800000000000000
-      internalID: 8581476004978670843
+      spriteID: 95c49515b244dcb4d84815563af90e3a
+      internalID: 1877118191
       vertices: []
       indices: 
       edges: []
@@ -280,7 +352,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: dde3b5539bbe4f747b8127b6b1c5fb48
+    spriteID: c0585464b2795c2478a34601cc4e8248
     internalID: 0
     vertices: []
     indices: 
@@ -288,17 +360,54 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":362.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      Quene_death_fw_0: -4671627242979626992
-      Quene_death_fw_1: 1529155217632402308
-      Quene_death_fw_2: -5424838337061283460
-      Quene_death_fw_3: -1791832012842908944
-      Quene_death_fw_4: 648739307421571406
-      Quene_death_fw_5: 8581476004978670843
-      Quene_death_fw_6: 278842319
+      Quene_death_fw 1_0: -7332072410744044175
+      Quene_death_fw 1_1: -6018391170889195986
+      Quene_death_fw 1_10: 7960588046777091143
+      Quene_death_fw 1_11: 5001834484844326435
+      Quene_death_fw 1_12: 5145274360778100534
+      Quene_death_fw 1_13: 2432638424039462200
+      Quene_death_fw 1_14: -8184965769174102345
+      Quene_death_fw 1_15: 1380861334792226530
+      Quene_death_fw 1_16: -1795757827616041892
+      Quene_death_fw 1_17: 8036033349168015029
+      Quene_death_fw 1_18: 5903757664980853100
+      Quene_death_fw 1_19: 2083674881854327957
+      Quene_death_fw 1_2: -8112137760123532732
+      Quene_death_fw 1_20: 1644876574698713076
+      Quene_death_fw 1_21: -7453764298411292224
+      Quene_death_fw 1_22: -74147670503202735
+      Quene_death_fw 1_23: -2492282063721741344
+      Quene_death_fw 1_24: 104961174915393536
+      Quene_death_fw 1_25: -5537656073990690981
+      Quene_death_fw 1_26: 8352864541443065088
+      Quene_death_fw 1_27: 1495453963139540657
+      Quene_death_fw 1_28: -7354089791779087601
+      Quene_death_fw 1_29: -489991427341919244
+      Quene_death_fw 1_3: -8600567951276931736
+      Quene_death_fw 1_30: 9094355174129649751
+      Quene_death_fw 1_31: 5808530268188290890
+      Quene_death_fw 1_32: -2004590323975983696
+      Quene_death_fw 1_33: 356722044850450774
+      Quene_death_fw 1_34: 1309724087278187817
+      Quene_death_fw 1_35: 5435627371095812433
+      Quene_death_fw 1_36: 2587446283343717166
+      Quene_death_fw 1_37: -17584637717971355
+      Quene_death_fw 1_38: 4562782103220241365
+      Quene_death_fw 1_39: 6288527793820855974
+      Quene_death_fw 1_4: -7860993922738457661
+      Quene_death_fw 1_5: -4345465848658394339
+      Quene_death_fw 1_6: -3974719896249653819
+      Quene_death_fw 1_7: -1890582875601842512
+      Quene_death_fw 1_8: -8427131682194355989
+      Quene_death_fw 1_9: -4620216614648175773
+      Quene_death_fw_0: 1051988253
+      Quene_death_fw_1: 1643780983
+      Quene_death_fw_2: -1488461991
+      Quene_death_fw_3: -1481326842
+      Quene_death_fw_4: 1718002490
+      Quene_death_fw_5: 1877118191
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

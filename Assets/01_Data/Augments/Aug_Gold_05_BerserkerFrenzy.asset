@@ -15,7 +15,7 @@ MonoBehaviour:
   augmentId: aug_gold_berserker
   displayName: Crimson Moon Frenzy
   description: 'Surges power: +45% Melee Damage and +25% Movement Speed.'
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: e1298cfb07854ce41a3a7339e17d4f69, type: 3}
   tier: 2
   category: 3
   effectType: 24

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Eternal Anniversary Ring
   description: Grants an unbreakable vow reducing all incoming Boss & Raider damage
     by 40%.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0679b1d29d862fc4ba25ce4c3a5e1be2, type: 3}
   tier: 2
   category: 2
   effectType: 23

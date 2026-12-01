@@ -1,0 +1,477 @@
+fileFormatVersion: 2
+guid: 13e2e536609937444aa5d51bba84efef
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6544299847271761242
+    second: Quene_death_r_0
+  - first:
+      213: 8917991466949698410
+    second: Quene_death_r_1
+  - first:
+      213: -7498761234109157503
+    second: Quene_death_r_2
+  - first:
+      213: -2662731552395280716
+    second: Quene_death_r_3
+  - first:
+      213: -2344929326450594797
+    second: Quene_death_r_4
+  - first:
+      213: -7293784785722868881
+    second: Quene_death_r_5
+  - first:
+      213: -153409767678295293
+    second: Quene_death_r_6
+  - first:
+      213: 981734617515826256
+    second: Quene_death_r_7
+  - first:
+      213: -7191786389250384137
+    second: Quene_death_r_8
+  - first:
+      213: -9179439105546533377
+    second: Quene_death_r_9
+  - first:
+      213: -249527194343245067
+    second: Quene_death_r_10
+  - first:
+      213: -516878875044437322
+    second: Quene_death_r_11
+  - first:
+      213: 2789055208166416058
+    second: Quene_death_r_12
+  - first:
+      213: 8472277769983708754
+    second: Quene_death_r_13
+  - first:
+      213: 4231256179999182342
+    second: Quene_death_r_14
+  - first:
+      213: 5680353159678510654
+    second: Quene_death_r_15
+  - first:
+      213: 2679974201460369616
+    second: Quene_death_r_16
+  - first:
+      213: -3499068881083591209
+    second: Quene_death_r_17
+  - first:
+      213: 5257561993093192922
+    second: Quene_death_r_18
+  - first:
+      213: -7827973671768940629
+    second: Quene_death_r_19
+  - first:
+      213: -8553637502969690886
+    second: Quene_death_r_20
+  - first:
+      213: -1119680686547412126
+    second: Quene_death_r_21
+  - first:
+      213: -576463938680969309
+    second: Quene_death_r_22
+  - first:
+      213: 7405716747160252327
+    second: Quene_death_r_23
+  - first:
+      213: 3223581340243011288
+    second: Quene_death_r_24
+  - first:
+      213: -5085032738218970922
+    second: Quene_death_r_25
+  - first:
+      213: -5521327305563335538
+    second: Quene_death_r_26
+  - first:
+      213: 4291815418994109991
+    second: Quene_death_r_27
+  - first:
+      213: -3671099748237172498
+    second: Quene_death_r_28
+  - first:
+      213: 3969196326138273583
+    second: Quene_death_r_29
+  - first:
+      213: -1547320270213084436
+    second: Quene_death_r_30
+  - first:
+      213: -1383998236864948533
+    second: Quene_death_r_31
+  - first:
+      213: 1534957803864131082
+    second: Quene_death_r_32
+  - first:
+      213: 8203452864191923910
+    second: Quene_death_r_33
+  - first:
+      213: -2618097635661209888
+    second: Quene_death_r_34
+  - first:
+      213: 5356492794874126748
+    second: Quene_death_r_35
+  - first:
+      213: -5621632048547418958
+    second: Quene_death_r_36
+  - first:
+      213: -9019061664120844222
+    second: Quene_death_r_37
+  - first:
+      213: -6718649079292525134
+    second: Quene_death_r_38
+  - first:
+      213: -8009307528783154638
+    second: Quene_death_r_39
+  - first:
+      213: 8881771148735449894
+    second: Quene_death_r_40
+  - first:
+      213: -7670165002894199500
+    second: Quene_death_r_41
+  - first:
+      213: 2636965882977986716
+    second: Quene_death_r_42
+  - first:
+      213: -1883806787935912209
+    second: Quene_death_r_43
+  - first:
+      213: 2563250321181878923
+    second: Quene_death_r_44
+  - first:
+      213: -3963599960863943648
+    second: Quene_death_r_45
+  - first:
+      213: 528714147045476101
+    second: Quene_death_r_46
+  - first:
+      213: 449387141677698239
+    second: Quene_death_r_47
+  - first:
+      213: 545930603541577714
+    second: Quene_death_r_48
+  - first:
+      213: 1579361084314285884
+    second: Quene_death_r_49
+  - first:
+      213: 5877945509254874429
+    second: Quene_death_r_50
+  - first:
+      213: 5721392717705027988
+    second: Quene_death_r_51
+  - first:
+      213: -9154714634341617431
+    second: Quene_death_r_52
+  - first:
+      213: 5149457040137125142
+    second: Quene_death_r_53
+  - first:
+      213: -863704152675527211
+    second: Quene_death_r_54
+  - first:
+      213: -5716886336878902319
+    second: Quene_death_r_55
+  - first:
+      213: -3479264427748002958
+    second: Quene_death_r_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 112
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quene_death_r_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 341
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40f963c3776c82b4d98057af7b475522
+      internalID: 6544299847271761242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_death_r_1
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 0
+        width: 341
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2396dfeb493914d46b76ab6a00829e85
+      internalID: 8917991466949698410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_death_r_2
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 0
+        width: 341
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7e5849236fc1824daed61517858b536
+      internalID: -7498761234109157503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_death_r_3
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 0
+        width: 341
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38af53b398da84b4eb619b1a6d048e28
+      internalID: -2662731552395280716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_death_r_4
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 0
+        width: 341
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 978adb7bffa3f1942b31b0ca85744247
+      internalID: -2344929326450594797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_death_r_5
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 0
+        width: 341
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb1e87beb0c08549bc9c78f709f6d3d
+      internalID: -7293784785722868881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2b110bb93cce05f4c9cf30d6bb678f6a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quene_death_r_0: 6544299847271761242
+      Quene_death_r_1: 8917991466949698410
+      Quene_death_r_10: -249527194343245067
+      Quene_death_r_11: -516878875044437322
+      Quene_death_r_12: 2789055208166416058
+      Quene_death_r_13: 8472277769983708754
+      Quene_death_r_14: 4231256179999182342
+      Quene_death_r_15: 5680353159678510654
+      Quene_death_r_16: 2679974201460369616
+      Quene_death_r_17: -3499068881083591209
+      Quene_death_r_18: 5257561993093192922
+      Quene_death_r_19: -7827973671768940629
+      Quene_death_r_2: -7498761234109157503
+      Quene_death_r_20: -8553637502969690886
+      Quene_death_r_21: -1119680686547412126
+      Quene_death_r_22: -576463938680969309
+      Quene_death_r_23: 7405716747160252327
+      Quene_death_r_24: 3223581340243011288
+      Quene_death_r_25: -5085032738218970922
+      Quene_death_r_26: -5521327305563335538
+      Quene_death_r_27: 4291815418994109991
+      Quene_death_r_28: -3671099748237172498
+      Quene_death_r_29: 3969196326138273583
+      Quene_death_r_3: -2662731552395280716
+      Quene_death_r_30: -1547320270213084436
+      Quene_death_r_31: -1383998236864948533
+      Quene_death_r_32: 1534957803864131082
+      Quene_death_r_33: 8203452864191923910
+      Quene_death_r_34: -2618097635661209888
+      Quene_death_r_35: 5356492794874126748
+      Quene_death_r_36: -5621632048547418958
+      Quene_death_r_37: -9019061664120844222
+      Quene_death_r_38: -6718649079292525134
+      Quene_death_r_39: -8009307528783154638
+      Quene_death_r_4: -2344929326450594797
+      Quene_death_r_40: 8881771148735449894
+      Quene_death_r_41: -7670165002894199500
+      Quene_death_r_42: 2636965882977986716
+      Quene_death_r_43: -1883806787935912209
+      Quene_death_r_44: 2563250321181878923
+      Quene_death_r_45: -3963599960863943648
+      Quene_death_r_46: 528714147045476101
+      Quene_death_r_47: 449387141677698239
+      Quene_death_r_48: 545930603541577714
+      Quene_death_r_49: 1579361084314285884
+      Quene_death_r_5: -7293784785722868881
+      Quene_death_r_50: 5877945509254874429
+      Quene_death_r_51: 5721392717705027988
+      Quene_death_r_52: -9154714634341617431
+      Quene_death_r_53: 5149457040137125142
+      Quene_death_r_54: -863704152675527211
+      Quene_death_r_55: -5716886336878902319
+      Quene_death_r_56: -3479264427748002958
+      Quene_death_r_6: -153409767678295293
+      Quene_death_r_7: 981734617515826256
+      Quene_death_r_8: -7191786389250384137
+      Quene_death_r_9: -9179439105546533377
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

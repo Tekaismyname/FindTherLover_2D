@@ -47,6 +47,7 @@ namespace FindTheLover.PlayerLocomotion
         private Animator animator;
         private SpriteRenderer spriteRenderer;
         private PlayerCombat playerCombat;
+        private HealthSystem healthSystem;
         private UnityEngine.Camera mainCamera;
 
         // Runtime state
@@ -75,6 +76,8 @@ namespace FindTheLover.PlayerLocomotion
         private static readonly int PosXHash = Animator.StringToHash("PosX");
         private static readonly int PosYHash = Animator.StringToHash("PosY");
         private static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
+        private static readonly int TakeHitHash = Animator.StringToHash("TakeHit");
+        private static readonly int IsDeadHash = Animator.StringToHash("IsDead");
 
         private void Awake()
         {
@@ -82,6 +85,7 @@ namespace FindTheLover.PlayerLocomotion
             animator = GetComponent<Animator>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             playerCombat = GetComponent<PlayerCombat>();
+            healthSystem = GetComponent<HealthSystem>();
             mainCamera = UnityEngine.Camera.main;
 
             // Configure CharacterController defaults if not set
@@ -102,12 +106,42 @@ namespace FindTheLover.PlayerLocomotion
         {
             if (moveAction != null && moveAction.action != null) moveAction.action.Enable();
             if (sprintAction != null && sprintAction.action != null) sprintAction.action.Enable();
+            if (healthSystem != null)
+            {
+                healthSystem.OnDamaged += HandlePlayerDamaged;
+                healthSystem.OnDeath += HandlePlayerDeath;
+            }
         }
 
         private void OnDisable()
         {
             if (moveAction != null && moveAction.action != null) moveAction.action.Disable();
             if (sprintAction != null && sprintAction.action != null) sprintAction.action.Disable();
+            if (healthSystem != null)
+            {
+                healthSystem.OnDamaged -= HandlePlayerDamaged;
+                healthSystem.OnDeath -= HandlePlayerDeath;
+            }
+        }
+
+        private void HandlePlayerDamaged(Vector3 hitPoint)
+        {
+            if (animator != null && (healthSystem == null || !healthSystem.IsDead))
+            {
+                animator.SetFloat(PosXHash, lastFacingDirection.x);
+                animator.SetFloat(PosYHash, lastFacingDirection.y);
+                animator.SetTrigger(TakeHitHash);
+            }
+        }
+
+        private void HandlePlayerDeath()
+        {
+            if (animator != null)
+            {
+                animator.SetFloat(PosXHash, lastFacingDirection.x);
+                animator.SetFloat(PosYHash, lastFacingDirection.y);
+                animator.SetBool(IsDeadHash, true);
+            }
         }
 
         private void Update()
@@ -156,8 +190,8 @@ namespace FindTheLover.PlayerLocomotion
         {
             if (characterController == null) return;
 
-            // Check if player is currently locked in an attack animation
-            if (playerCombat != null && playerCombat.IsMovementLocked())
+            // Lock movement while dead or locked in an attack animation
+            if ((healthSystem != null && healthSystem.IsDead) || (playerCombat != null && playerCombat.IsMovementLocked()))
             {
                 moveInput = Vector2.zero;
             }
@@ -225,6 +259,10 @@ namespace FindTheLover.PlayerLocomotion
         private void UpdateAnimation()
         {
             if (animator == null) return;
+
+            bool isDead = healthSystem != null && healthSystem.IsDead;
+            animator.SetBool(IsDeadHash, isDead);
+            if (isDead) return;
 
             // Không ghi đè khi nhân vật đang vung kiếm
             if (playerCombat != null && playerCombat.IsMovementLocked()) return;

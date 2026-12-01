@@ -15,7 +15,7 @@ MonoBehaviour:
   augmentId: aug_silver_lightning
   displayName: Chain Lightning
   description: Melee strikes arc lightning to 3 nearby enemies for 45% weapon damage.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 182715c5c8053364499e12f42e1a531e, type: 3}
   tier: 1
   category: 1
   effectType: 10

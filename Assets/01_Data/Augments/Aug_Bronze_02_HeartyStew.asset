@@ -15,7 +15,7 @@ MonoBehaviour:
   augmentId: aug_bronze_stew
   displayName: Hearty Camp Stew
   description: Grants +40 Max Health and restores 40 HP immediately.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: d6ef07a8878b75f4aa90719ff0c5a1e0, type: 3}
   tier: 0
   category: 0
   effectType: 1

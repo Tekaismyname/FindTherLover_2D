@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Golden Touch of Midas
   description: Doubles gold and rare drop yield (+100%) and boosts harvesting by
     +50%.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b35b3cdc00af3754e92f6e07fb4ff63d, type: 3}
   tier: 2
   category: 3
   effectType: 22

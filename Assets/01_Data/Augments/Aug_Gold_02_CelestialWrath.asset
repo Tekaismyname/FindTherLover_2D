@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Celestial Thunderstorm
   description: Every 6 seconds, calls down a 120 DMG lightning bolt on the healthiest
     nearby foe.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 95c6d8a06c027f946bec1910e0ae9c30, type: 3}
   tier: 2
   category: 3
   effectType: 21

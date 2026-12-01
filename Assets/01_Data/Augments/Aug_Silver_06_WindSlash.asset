@@ -15,7 +15,7 @@ MonoBehaviour:
   augmentId: aug_silver_windslash
   displayName: Gale Blade Mastery
   description: Sharpens combo attacks for +30% bonus melee damage.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 992c334bcb9070d41a2f6e980d2642e9, type: 3}
   tier: 1
   category: 1
   effectType: 15

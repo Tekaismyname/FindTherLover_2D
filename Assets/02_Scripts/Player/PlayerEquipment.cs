@@ -50,6 +50,7 @@ namespace FindTherLover.Player
         private PlayerLocomotion _playerLocomotion;
         private PlayerCombat _playerCombat;
         private PlayerHarvestInteraction _harvestInteraction;
+        private HealthSystem _healthSystem;
         private SpriteRenderer _itemSpriteRenderer;
 
         // Runtime equipment state
@@ -117,6 +118,7 @@ namespace FindTherLover.Player
             _playerLocomotion = GetComponent<PlayerLocomotion>();
             _playerCombat = GetComponent<PlayerCombat>();
             _harvestInteraction = GetComponent<PlayerHarvestInteraction>();
+            _healthSystem = GetComponent<HealthSystem>();
 
             if (beltSocket != null)
             {
@@ -303,6 +305,14 @@ namespace FindTherLover.Player
         public void UpdateSortingAndFlipping()
         {
             if (_playerLocomotion == null || _playerSpriteRenderer == null || beltSocket == null) return;
+
+            // Hide Modular Hand Socket cleanly while Quene is collapsed in Death animation
+            bool shouldShowSocket = _healthSystem == null || !_healthSystem.IsDead;
+            if (beltSocket.gameObject.activeSelf != shouldShowSocket)
+            {
+                beltSocket.gameObject.SetActive(shouldShowSocket);
+            }
+            if (!shouldShowSocket) return;
 
             Vector2 facing = _playerLocomotion.LastFacingDirection;
             FacingDirection2D facingDir = ResolveFacingDirection(facing);

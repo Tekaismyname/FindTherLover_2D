@@ -143,8 +143,9 @@ namespace FindTheLover.UI
 
         private IEnumerator DelayedGameOverCheckRoutine()
         {
-            // Wait 1 frame so Immortal Lover Bond augment can intercept and revive Quene first
-            yield return null;
+            // Wait 0.70s real-time so Quene's 6-frame Death collapse animation plays visibly
+            // and Immortal Lover Bond augment has time to intercept & revive if owned
+            yield return new WaitForSecondsRealtime(0.70f);
             if (_playerHealth != null && !_playerHealth.IsDead)
             {
                 yield break;

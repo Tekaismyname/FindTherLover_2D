@@ -15,7 +15,7 @@ MonoBehaviour:
   augmentId: aug_bronze_wick
   displayName: Eternal Torch Wick
   description: Extends survival torch burn duration by +100% (up to 80s).
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0402063e74585fb4085fd50340fbc3ca, type: 3}
   tier: 0
   category: 0
   effectType: 4

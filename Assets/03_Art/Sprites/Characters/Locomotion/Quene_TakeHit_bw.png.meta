@@ -1,0 +1,317 @@
+fileFormatVersion: 2
+guid: 077dede469d8ead4e91e022c3f51bae9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8559001099969858630
+    second: Quene_TakeHit_bw_0
+  - first:
+      213: 6796920675741007124
+    second: Quene_TakeHit_bw_1
+  - first:
+      213: 3250674257473395955
+    second: Quene_TakeHit_bw_2
+  - first:
+      213: 9181785167826024189
+    second: Quene_TakeHit_bw_3
+  - first:
+      213: 7811158422492602201
+    second: Quene_TakeHit_bw_4
+  - first:
+      213: 5648945347174295544
+    second: Quene_TakeHit_bw_5
+  - first:
+      213: -1016743414930703472
+    second: Quene_TakeHit_bw_6
+  - first:
+      213: -4295019112841651348
+    second: Quene_TakeHit_bw_7
+  - first:
+      213: -7223945287119069523
+    second: Quene_TakeHit_bw_8
+  - first:
+      213: -5140188683945023195
+    second: Quene_TakeHit_bw_9
+  - first:
+      213: 6812457358502544134
+    second: Quene_TakeHit_bw_10
+  - first:
+      213: 8797985294301823231
+    second: Quene_TakeHit_bw_11
+  - first:
+      213: -2663460049539794326
+    second: Quene_TakeHit_bw_12
+  - first:
+      213: -6229873671308718304
+    second: Quene_TakeHit_bw_13
+  - first:
+      213: 4761203593030004347
+    second: Quene_TakeHit_bw_14
+  - first:
+      213: -364057166340469564
+    second: Quene_TakeHit_bw_15
+  - first:
+      213: 1010718267443725451
+    second: Quene_TakeHit_bw_16
+  - first:
+      213: -7758986299891999419
+    second: Quene_TakeHit_bw_17
+  - first:
+      213: -2479984041091213882
+    second: Quene_TakeHit_bw_18
+  - first:
+      213: -4701102567595405360
+    second: Quene_TakeHit_bw_19
+  - first:
+      213: -6747501308098252828
+    second: Quene_TakeHit_bw_20
+  - first:
+      213: 6493293403037388720
+    second: Quene_TakeHit_bw_21
+  - first:
+      213: -8527337135345232067
+    second: Quene_TakeHit_bw_22
+  - first:
+      213: 8009705541203013916
+    second: Quene_TakeHit_bw_23
+  - first:
+      213: 7952547375315963787
+    second: Quene_TakeHit_bw_24
+  - first:
+      213: 4508203875025151777
+    second: Quene_TakeHit_bw_25
+  - first:
+      213: -920848306753355419
+    second: Quene_TakeHit_bw_26
+  - first:
+      213: 3646579207736449014
+    second: Quene_TakeHit_bw_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 112
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quene_TakeHit_bw_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d49fdb9b03536584bbac492868aadbe8
+      internalID: 8559001099969858630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_TakeHit_bw_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 448bbba9964e7ab469c8d877407e0b29
+      internalID: 6796920675741007124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_TakeHit_bw_2
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e24c324692253c4dbfc6eef3cccc44a
+      internalID: 3250674257473395955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_TakeHit_bw_3
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e66ee0d050daba94fae3cab7eb904307
+      internalID: 9181785167826024189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a101caf55fc037c4684d0ffd68b35775
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quene_TakeHit_bw_0: 8559001099969858630
+      Quene_TakeHit_bw_1: 6796920675741007124
+      Quene_TakeHit_bw_10: 6812457358502544134
+      Quene_TakeHit_bw_11: 8797985294301823231
+      Quene_TakeHit_bw_12: -2663460049539794326
+      Quene_TakeHit_bw_13: -6229873671308718304
+      Quene_TakeHit_bw_14: 4761203593030004347
+      Quene_TakeHit_bw_15: -364057166340469564
+      Quene_TakeHit_bw_16: 1010718267443725451
+      Quene_TakeHit_bw_17: -7758986299891999419
+      Quene_TakeHit_bw_18: -2479984041091213882
+      Quene_TakeHit_bw_19: -4701102567595405360
+      Quene_TakeHit_bw_2: 3250674257473395955
+      Quene_TakeHit_bw_20: -6747501308098252828
+      Quene_TakeHit_bw_21: 6493293403037388720
+      Quene_TakeHit_bw_22: -8527337135345232067
+      Quene_TakeHit_bw_23: 8009705541203013916
+      Quene_TakeHit_bw_24: 7952547375315963787
+      Quene_TakeHit_bw_25: 4508203875025151777
+      Quene_TakeHit_bw_26: -920848306753355419
+      Quene_TakeHit_bw_27: 3646579207736449014
+      Quene_TakeHit_bw_3: 9181785167826024189
+      Quene_TakeHit_bw_4: 7811158422492602201
+      Quene_TakeHit_bw_5: 5648945347174295544
+      Quene_TakeHit_bw_6: -1016743414930703472
+      Quene_TakeHit_bw_7: -4295019112841651348
+      Quene_TakeHit_bw_8: -7223945287119069523
+      Quene_TakeHit_bw_9: -5140188683945023195
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,10 +1,397 @@
 fileFormatVersion: 2
-guid: 901f7fe812d6c0e44844b14db0dc2132
+guid: b45a363a12010264d848723631117383
 TextureImporter:
   internalIDToNameTable:
   - first:
       213: 5421443630308506533
     second: Quene_walk_r_0
+  - first:
+      213: -4757267680195080537
+    second: Quene_walk_r_1
+  - first:
+      213: -161346064231664180
+    second: Quene_walk_r_2
+  - first:
+      213: 5442656453187037837
+    second: Quene_walk_r_3
+  - first:
+      213: -8183124328864552695
+    second: Quene_walk_r_4
+  - first:
+      213: 2124653382931100958
+    second: Quene_walk_r_5
+  - first:
+      213: 6566459855366539877
+    second: Quene_walk_r_6
+  - first:
+      213: -418542146238562662
+    second: Quene_walk_r_7
+  - first:
+      213: -2484078576459058053
+    second: Quene_walk_r_8
+  - first:
+      213: -943050035841155364
+    second: Quene_walk_r_9
+  - first:
+      213: 1789351537976698726
+    second: Quene_walk_r_10
+  - first:
+      213: -7040675716834192329
+    second: Quene_walk_r_11
+  - first:
+      213: -878300873887628035
+    second: Quene_walk_r_12
+  - first:
+      213: 4009260405510343993
+    second: Quene_walk_r_13
+  - first:
+      213: -2833888344306780343
+    second: Quene_walk_r_14
+  - first:
+      213: -3570398520564987063
+    second: Quene_walk_r_15
+  - first:
+      213: 1815232476139633092
+    second: Quene_walk_r_16
+  - first:
+      213: -4728122782533904919
+    second: Quene_walk_r_17
+  - first:
+      213: -7640519819000186008
+    second: Quene_walk_r_18
+  - first:
+      213: -6939488231646201556
+    second: Quene_walk_r_19
+  - first:
+      213: -6872134673168354784
+    second: Quene_walk_r_20
+  - first:
+      213: -7057837826795347662
+    second: Quene_walk_r_21
+  - first:
+      213: -6760130895585428047
+    second: Quene_walk_r_22
+  - first:
+      213: 8806128654874164624
+    second: Quene_walk_r_23
+  - first:
+      213: 6002577291675868063
+    second: Quene_walk_r_24
+  - first:
+      213: -5818512246611660730
+    second: Quene_walk_r_25
+  - first:
+      213: 7037204438049758201
+    second: Quene_walk_r_26
+  - first:
+      213: -1703063998939560412
+    second: Quene_walk_r_27
+  - first:
+      213: -8571667602066240632
+    second: Quene_walk_r_28
+  - first:
+      213: 3461222839903719902
+    second: Quene_walk_r_29
+  - first:
+      213: 1860278908503684563
+    second: Quene_walk_r_30
+  - first:
+      213: -7464461659679051482
+    second: Quene_walk_r_31
+  - first:
+      213: -5361416006482612114
+    second: Quene_walk_r_32
+  - first:
+      213: -1162410334585271552
+    second: Quene_walk_r_33
+  - first:
+      213: 8590755430400832444
+    second: Quene_walk_r_34
+  - first:
+      213: 8695195274591193442
+    second: Quene_walk_r_35
+  - first:
+      213: 2499278292689257622
+    second: Quene_walk_r_36
+  - first:
+      213: 551121964129977389
+    second: Quene_walk_r_37
+  - first:
+      213: 5647676507542972275
+    second: Quene_walk_r_38
+  - first:
+      213: -58877874197619434
+    second: Quene_walk_r_39
+  - first:
+      213: -1551179876300174598
+    second: Quene_walk_r_40
+  - first:
+      213: 3124370783084195350
+    second: Quene_walk_r_41
+  - first:
+      213: 2534967955951014868
+    second: Quene_walk_r_42
+  - first:
+      213: -6194816967562987781
+    second: Quene_walk_r_43
+  - first:
+      213: 4241521154430667126
+    second: Quene_walk_r_44
+  - first:
+      213: -1737605159346051776
+    second: Quene_walk_r_45
+  - first:
+      213: 2648986193440194994
+    second: Quene_walk_r_46
+  - first:
+      213: 6293810609179983451
+    second: Quene_walk_r_47
+  - first:
+      213: -8672666088564984777
+    second: Quene_walk_r_48
+  - first:
+      213: -5989405606955396908
+    second: Quene_walk_r_49
+  - first:
+      213: 3897420692375992307
+    second: Quene_walk_r_50
+  - first:
+      213: -6069622716284463405
+    second: Quene_walk_r_51
+  - first:
+      213: -6310832885706878560
+    second: Quene_walk_r_52
+  - first:
+      213: -7902752640942606892
+    second: Quene_walk_r_53
+  - first:
+      213: 8573984964585292591
+    second: Quene_walk_r_54
+  - first:
+      213: 8406566605600335799
+    second: Quene_walk_r_55
+  - first:
+      213: -2352076841316982032
+    second: Quene_walk_r_56
+  - first:
+      213: 3683775074355444215
+    second: Quene_walk_r_57
+  - first:
+      213: -1222743777911845265
+    second: Quene_walk_r_58
+  - first:
+      213: -3661467378217205605
+    second: Quene_walk_r_59
+  - first:
+      213: -5303817184192207848
+    second: Quene_walk_r_60
+  - first:
+      213: 723231051544131546
+    second: Quene_walk_r_61
+  - first:
+      213: 5636908852109778334
+    second: Quene_walk_r_62
+  - first:
+      213: -2786634625816283954
+    second: Quene_walk_r_63
+  - first:
+      213: 4242956758421331814
+    second: Quene_walk_r_64
+  - first:
+      213: -1846622443692908155
+    second: Quene_walk_r_65
+  - first:
+      213: 4150322039675749370
+    second: Quene_walk_r_66
+  - first:
+      213: 7558553494981401991
+    second: Quene_walk_r_67
+  - first:
+      213: 5025272458868557116
+    second: Quene_walk_r_68
+  - first:
+      213: -3361815524014194521
+    second: Quene_walk_r_69
+  - first:
+      213: 5004070066128840890
+    second: Quene_walk_r_70
+  - first:
+      213: -4928992355119268802
+    second: Quene_walk_r_71
+  - first:
+      213: 7306310775962485878
+    second: Quene_walk_r_72
+  - first:
+      213: -2861897504679115604
+    second: Quene_walk_r_73
+  - first:
+      213: 6792418164155682631
+    second: Quene_walk_r_74
+  - first:
+      213: 1061598192441595981
+    second: Quene_walk_r_75
+  - first:
+      213: 895672075259906535
+    second: Quene_walk_r_76
+  - first:
+      213: 5141248916144016702
+    second: Quene_walk_r_77
+  - first:
+      213: -432199673869864255
+    second: Quene_walk_r_78
+  - first:
+      213: 8221671924555661156
+    second: Quene_walk_r_79
+  - first:
+      213: 6951908572255462039
+    second: Quene_walk_r_80
+  - first:
+      213: 5758723956063193303
+    second: Quene_walk_r_81
+  - first:
+      213: -4590390339857618031
+    second: Quene_walk_r_82
+  - first:
+      213: -2227158677918274850
+    second: Quene_walk_r_83
+  - first:
+      213: -8534040124324220523
+    second: Quene_walk_r_84
+  - first:
+      213: -6462240678068949208
+    second: Quene_walk_r_85
+  - first:
+      213: 5992151071537318898
+    second: Quene_walk_r_86
+  - first:
+      213: 3652905568235096900
+    second: Quene_walk_r_87
+  - first:
+      213: 5079890113754163530
+    second: Quene_walk_r_88
+  - first:
+      213: 5152435867838584451
+    second: Quene_walk_r_89
+  - first:
+      213: -4524209966426750644
+    second: Quene_walk_r_90
+  - first:
+      213: 310058583802294962
+    second: Quene_walk_r_91
+  - first:
+      213: -764429115257369845
+    second: Quene_walk_r_92
+  - first:
+      213: 9113818754510959941
+    second: Quene_walk_r_93
+  - first:
+      213: 3823690215860671213
+    second: Quene_walk_r_94
+  - first:
+      213: -556227207091335087
+    second: Quene_walk_r_95
+  - first:
+      213: -1534940660413764387
+    second: Quene_walk_r_96
+  - first:
+      213: 198632881929446339
+    second: Quene_walk_r_97
+  - first:
+      213: 9025028453099267691
+    second: Quene_walk_r_98
+  - first:
+      213: 6644226998011206422
+    second: Quene_walk_r_99
+  - first:
+      213: -6315522022318044138
+    second: Quene_walk_r_100
+  - first:
+      213: -5500045422436204984
+    second: Quene_walk_r_101
+  - first:
+      213: 1330738585522250049
+    second: Quene_walk_r_102
+  - first:
+      213: -5566936552187462794
+    second: Quene_walk_r_103
+  - first:
+      213: 5963561202800758557
+    second: Quene_walk_r_104
+  - first:
+      213: -1170698855560247913
+    second: Quene_walk_r_105
+  - first:
+      213: 5614309210139807228
+    second: Quene_walk_r_106
+  - first:
+      213: -5662045339886399156
+    second: Quene_walk_r_107
+  - first:
+      213: -6599161741899114237
+    second: Quene_walk_r_108
+  - first:
+      213: 9104027817262926080
+    second: Quene_walk_r_109
+  - first:
+      213: 7907719867382359798
+    second: Quene_walk_r_110
+  - first:
+      213: 126110439626485963
+    second: Quene_walk_r_111
+  - first:
+      213: -1255309376112979722
+    second: Quene_walk_r_112
+  - first:
+      213: 4308517273771511339
+    second: Quene_walk_r_113
+  - first:
+      213: -3889818792342821816
+    second: Quene_walk_r_114
+  - first:
+      213: -1489482950811123524
+    second: Quene_walk_r_115
+  - first:
+      213: -8109853531284176388
+    second: Quene_walk_r_116
+  - first:
+      213: 3671285627794947536
+    second: Quene_walk_r_117
+  - first:
+      213: 498072291856588612
+    second: Quene_walk_r_118
+  - first:
+      213: -4072055575935944847
+    second: Quene_walk_r_119
+  - first:
+      213: 3874669924541443622
+    second: Quene_walk_r_120
+  - first:
+      213: 769573441189652996
+    second: Quene_walk_r_121
+  - first:
+      213: -4869170718824729263
+    second: Quene_walk_r_122
+  - first:
+      213: 3370257562956159832
+    second: Quene_walk_r_123
+  - first:
+      213: 8828842062156531504
+    second: Quene_walk_r_124
+  - first:
+      213: -1746060316834866090
+    second: Quene_walk_r_125
+  - first:
+      213: 7729173010423835598
+    second: Quene_walk_r_126
+  - first:
+      213: 8503134136086180234
+    second: Quene_walk_r_127
+  - first:
+      213: -8386100252032745810
+    second: Quene_walk_r_128
+  - first:
+      213: -508045936844563988
+    second: Quene_walk_r_129
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +438,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 112
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,23 +487,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Quene_walk_r_1
+      name: Quene_walk_r_0
       rect:
         serializedVersion: 2
-        x: 383
-        y: 133
+        x: 0
+        y: 0
         width: 256
-        height: 465
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5abb75af146dc3b40800000000000000
+      spriteID: 9604e9b55c3c2d84da7d1d98be9eedf4
       internalID: 5421443630308506533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_walk_r_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dce88a64590b9d429da9ea0c58d8044
+      internalID: -4757267680195080537
       vertices: []
       indices: 
       edges: []
@@ -125,10 +534,10 @@ TextureImporter:
       name: Quene_walk_r_2
       rect:
         serializedVersion: 2
-        x: 739
-        y: 133
+        x: 512
+        y: 0
         width: 256
-        height: 465
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,8 +546,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 029f6aab630b5874d8161926f6b6eca7
-      internalID: -1470872808
+      spriteID: 2d9d4b2dcd10d13439fd051689b6d0e1
+      internalID: -161346064231664180
       vertices: []
       indices: 
       edges: []
@@ -147,10 +556,10 @@ TextureImporter:
       name: Quene_walk_r_3
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 133
+        x: 768
+        y: 0
         width: 256
-        height: 465
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,8 +568,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ea5692f873b60444a2f9836547d2df8
-      internalID: -1438031447
+      spriteID: 8759c2fae8081da46926e1a3ad5e3b7f
+      internalID: 5442656453187037837
       vertices: []
       indices: 
       edges: []
@@ -169,10 +578,10 @@ TextureImporter:
       name: Quene_walk_r_4
       rect:
         serializedVersion: 2
-        x: 1466
-        y: 133
+        x: 1024
+        y: 0
         width: 256
-        height: 465
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,30 +590,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8adcd9f5116954d43b3ce475a99702ec
-      internalID: 2045303268
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Quene_walk_r_0
-      rect:
-        serializedVersion: 2
-        x: 55
-        y: 133
-        width: 256
-        height: 465
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 752c92c3f330baa428dc577dcb48e9aa
-      internalID: -1127546318
+      spriteID: 594d73ed5337d5b48a3d5ee63a333aa9
+      internalID: -8183124328864552695
       vertices: []
       indices: 
       edges: []
@@ -213,10 +600,10 @@ TextureImporter:
       name: Quene_walk_r_5
       rect:
         serializedVersion: 2
-        x: 1831
-        y: 133
+        x: 1280
+        y: 0
         width: 256
-        height: 465
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,8 +612,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9c68c61cbe7c6ae44b236a43c6d2f5b5
-      internalID: -1994155866
+      spriteID: 305cb7581322c1b4e897dfca884fcafc
+      internalID: 2124653382931100958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_walk_r_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 095767c850e66cc4e82e069cee354fa4
+      internalID: 6566459855366539877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_walk_r_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 683
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b495ba5c6d28864cbf9104070b482de
+      internalID: -418542146238562662
       vertices: []
       indices: 
       edges: []
@@ -235,7 +666,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: cbaac2458a9c72b43bcdf91040b33b42
+    spriteID: 68614140eb1df8d41bb365dae1012895
     internalID: 0
     vertices: []
     indices: 
@@ -243,16 +674,138 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":1,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      Quene_walk_r_0: -1127546318
-      Quene_walk_r_1: 5421443630308506533
-      Quene_walk_r_2: -1470872808
-      Quene_walk_r_3: -1438031447
-      Quene_walk_r_4: 2045303268
-      Quene_walk_r_5: -1994155866
+      Quene_walk_r_0: 5421443630308506533
+      Quene_walk_r_1: -4757267680195080537
+      Quene_walk_r_10: 1789351537976698726
+      Quene_walk_r_100: -6315522022318044138
+      Quene_walk_r_101: -5500045422436204984
+      Quene_walk_r_102: 1330738585522250049
+      Quene_walk_r_103: -5566936552187462794
+      Quene_walk_r_104: 5963561202800758557
+      Quene_walk_r_105: -1170698855560247913
+      Quene_walk_r_106: 5614309210139807228
+      Quene_walk_r_107: -5662045339886399156
+      Quene_walk_r_108: -6599161741899114237
+      Quene_walk_r_109: 9104027817262926080
+      Quene_walk_r_11: -7040675716834192329
+      Quene_walk_r_110: 7907719867382359798
+      Quene_walk_r_111: 126110439626485963
+      Quene_walk_r_112: -1255309376112979722
+      Quene_walk_r_113: 4308517273771511339
+      Quene_walk_r_114: -3889818792342821816
+      Quene_walk_r_115: -1489482950811123524
+      Quene_walk_r_116: -8109853531284176388
+      Quene_walk_r_117: 3671285627794947536
+      Quene_walk_r_118: 498072291856588612
+      Quene_walk_r_119: -4072055575935944847
+      Quene_walk_r_12: -878300873887628035
+      Quene_walk_r_120: 3874669924541443622
+      Quene_walk_r_121: 769573441189652996
+      Quene_walk_r_122: -4869170718824729263
+      Quene_walk_r_123: 3370257562956159832
+      Quene_walk_r_124: 8828842062156531504
+      Quene_walk_r_125: -1746060316834866090
+      Quene_walk_r_126: 7729173010423835598
+      Quene_walk_r_127: 8503134136086180234
+      Quene_walk_r_128: -8386100252032745810
+      Quene_walk_r_129: -508045936844563988
+      Quene_walk_r_13: 4009260405510343993
+      Quene_walk_r_14: -2833888344306780343
+      Quene_walk_r_15: -3570398520564987063
+      Quene_walk_r_16: 1815232476139633092
+      Quene_walk_r_17: -4728122782533904919
+      Quene_walk_r_18: -7640519819000186008
+      Quene_walk_r_19: -6939488231646201556
+      Quene_walk_r_2: -161346064231664180
+      Quene_walk_r_20: -6872134673168354784
+      Quene_walk_r_21: -7057837826795347662
+      Quene_walk_r_22: -6760130895585428047
+      Quene_walk_r_23: 8806128654874164624
+      Quene_walk_r_24: 6002577291675868063
+      Quene_walk_r_25: -5818512246611660730
+      Quene_walk_r_26: 7037204438049758201
+      Quene_walk_r_27: -1703063998939560412
+      Quene_walk_r_28: -8571667602066240632
+      Quene_walk_r_29: 3461222839903719902
+      Quene_walk_r_3: 5442656453187037837
+      Quene_walk_r_30: 1860278908503684563
+      Quene_walk_r_31: -7464461659679051482
+      Quene_walk_r_32: -5361416006482612114
+      Quene_walk_r_33: -1162410334585271552
+      Quene_walk_r_34: 8590755430400832444
+      Quene_walk_r_35: 8695195274591193442
+      Quene_walk_r_36: 2499278292689257622
+      Quene_walk_r_37: 551121964129977389
+      Quene_walk_r_38: 5647676507542972275
+      Quene_walk_r_39: -58877874197619434
+      Quene_walk_r_4: -8183124328864552695
+      Quene_walk_r_40: -1551179876300174598
+      Quene_walk_r_41: 3124370783084195350
+      Quene_walk_r_42: 2534967955951014868
+      Quene_walk_r_43: -6194816967562987781
+      Quene_walk_r_44: 4241521154430667126
+      Quene_walk_r_45: -1737605159346051776
+      Quene_walk_r_46: 2648986193440194994
+      Quene_walk_r_47: 6293810609179983451
+      Quene_walk_r_48: -8672666088564984777
+      Quene_walk_r_49: -5989405606955396908
+      Quene_walk_r_5: 2124653382931100958
+      Quene_walk_r_50: 3897420692375992307
+      Quene_walk_r_51: -6069622716284463405
+      Quene_walk_r_52: -6310832885706878560
+      Quene_walk_r_53: -7902752640942606892
+      Quene_walk_r_54: 8573984964585292591
+      Quene_walk_r_55: 8406566605600335799
+      Quene_walk_r_56: -2352076841316982032
+      Quene_walk_r_57: 3683775074355444215
+      Quene_walk_r_58: -1222743777911845265
+      Quene_walk_r_59: -3661467378217205605
+      Quene_walk_r_6: 6566459855366539877
+      Quene_walk_r_60: -5303817184192207848
+      Quene_walk_r_61: 723231051544131546
+      Quene_walk_r_62: 5636908852109778334
+      Quene_walk_r_63: -2786634625816283954
+      Quene_walk_r_64: 4242956758421331814
+      Quene_walk_r_65: -1846622443692908155
+      Quene_walk_r_66: 4150322039675749370
+      Quene_walk_r_67: 7558553494981401991
+      Quene_walk_r_68: 5025272458868557116
+      Quene_walk_r_69: -3361815524014194521
+      Quene_walk_r_7: -418542146238562662
+      Quene_walk_r_70: 5004070066128840890
+      Quene_walk_r_71: -4928992355119268802
+      Quene_walk_r_72: 7306310775962485878
+      Quene_walk_r_73: -2861897504679115604
+      Quene_walk_r_74: 6792418164155682631
+      Quene_walk_r_75: 1061598192441595981
+      Quene_walk_r_76: 895672075259906535
+      Quene_walk_r_77: 5141248916144016702
+      Quene_walk_r_78: -432199673869864255
+      Quene_walk_r_79: 8221671924555661156
+      Quene_walk_r_8: -2484078576459058053
+      Quene_walk_r_80: 6951908572255462039
+      Quene_walk_r_81: 5758723956063193303
+      Quene_walk_r_82: -4590390339857618031
+      Quene_walk_r_83: -2227158677918274850
+      Quene_walk_r_84: -8534040124324220523
+      Quene_walk_r_85: -6462240678068949208
+      Quene_walk_r_86: 5992151071537318898
+      Quene_walk_r_87: 3652905568235096900
+      Quene_walk_r_88: 5079890113754163530
+      Quene_walk_r_89: 5152435867838584451
+      Quene_walk_r_9: -943050035841155364
+      Quene_walk_r_90: -4524209966426750644
+      Quene_walk_r_91: 310058583802294962
+      Quene_walk_r_92: -764429115257369845
+      Quene_walk_r_93: 9113818754510959941
+      Quene_walk_r_94: 3823690215860671213
+      Quene_walk_r_95: -556227207091335087
+      Quene_walk_r_96: -1534940660413764387
+      Quene_walk_r_97: 198632881929446339
+      Quene_walk_r_98: 9025028453099267691
+      Quene_walk_r_99: 6644226998011206422
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -15,7 +15,7 @@ MonoBehaviour:
   augmentId: aug_gold_arcane
   displayName: Soul Flame Overdrive
   description: 'Infuses blade with Soul Flame: +35% Melee Damage and +10% Lifesteal.'
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8005067a4422c2341b243adfa3e45150, type: 3}
   tier: 2
   category: 3
   effectType: 25

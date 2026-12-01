@@ -186,7 +186,13 @@ namespace FindTheLover.Combat
             animator.SetInteger("ComboStep", attackData.comboStep);
             OnAttackSwingStarted?.Invoke(attackData.comboStep, facing2D);
 
-            if (!string.IsNullOrEmpty(attackData.animatorTrigger))
+            // Use dedicated Empty-Handed OverheadSwing animation when chopping with Axe [2] or mining with Pickaxe [3]
+            var eqType = _playerEquipment != null ? _playerEquipment.CurrentEquipmentType : FindTheLover.Equipment.Data.EquipmentType.None;
+            if (eqType == FindTheLover.Equipment.Data.EquipmentType.Axe || eqType == FindTheLover.Equipment.Data.EquipmentType.Pickaxe)
+            {
+                animator.SetTrigger("OverheadSwing");
+            }
+            else if (!string.IsNullOrEmpty(attackData.animatorTrigger))
             {
                 animator.SetTrigger(attackData.animatorTrigger);
             }

@@ -15,7 +15,7 @@ MonoBehaviour:
   augmentId: aug_silver_shield
   displayName: Guardian Soul Shell
   description: Generates a 30 HP protective barrier that refreshes every 20 seconds.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c2b7d25cb84e6474994258e7cc177da4, type: 3}
   tier: 1
   category: 0
   effectType: 12

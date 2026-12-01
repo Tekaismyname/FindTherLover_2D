@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Immortal Lover Bond
   description: 'Defies death once: automatically revives with 60% HP and 3 seconds
     of invincibility.'
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 4ec93b1c0b1a47c468c9f3b029da4473, type: 3}
   tier: 2
   category: 2
   effectType: 20
