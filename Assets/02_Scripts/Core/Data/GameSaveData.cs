@@ -15,6 +15,7 @@ namespace FindTheLover.Core.Data
         public float normalizedTime = 0.25f;
         public int shrinesActivated = 0;
         public int totalDownedCount = 0;
+        public bool hasCompletedIntroCutscene = false;
     }
 
     /// <summary>

@@ -70,7 +70,13 @@ namespace FindTheLover.UI
             if (_isGameOverOpen) return;
             if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
 
-            // Do not open Pause Menu on top of Crafting Forge or TFT Augment Selection
+            // Do not open Pause Menu on top of Main Menu, Intro Cutscene, Crafting Forge, or TFT Augment Selection
+            if ((MainMenuModalUI.Instance != null && MainMenuModalUI.Instance.IsOpen) ||
+                (IntroCutsceneController.Instance != null && IntroCutsceneController.Instance.IsPlaying))
+            {
+                return;
+            }
+
             if (_augmentModal == null) _augmentModal = Object.FindAnyObjectByType<AugmentSelectionModalUI>(FindObjectsInactive.Include);
             if (_craftingModal == null) _craftingModal = Object.FindAnyObjectByType<CraftingModalUI>(FindObjectsInactive.Include);
 
