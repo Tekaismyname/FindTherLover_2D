@@ -567,7 +567,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -598,19 +598,19 @@ TextureImporter:
       name: Quene_walk_bw_l_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 28
         y: 0
-        width: 256
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 223
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49775785, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76ac5aef2db514d448d6a627329ffecd
+      spriteID: 86ba6783d09f59449927b894e1a56df7
       internalID: -8980911971844428049
       vertices: []
       indices: 
@@ -620,19 +620,19 @@ TextureImporter:
       name: Quene_walk_bw_l_1
       rect:
         serializedVersion: 2
-        x: 256
+        x: 297
         y: 0
-        width: 256
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 227
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49779737, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 319ff08544ff00542b85c1ecf0749783
+      spriteID: 0da1ff20cf6e2bc4183dc7807166b7c4
       internalID: -7957850054846388613
       vertices: []
       indices: 
@@ -642,19 +642,19 @@ TextureImporter:
       name: Quene_walk_bw_l_2
       rect:
         serializedVersion: 2
-        x: 512
+        x: 569
         y: 0
-        width: 256
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 225
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4977778, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9f272e4616144b498779864b3b5b1ed
+      spriteID: c9c188acf8425e942b34cc959009325e
       internalID: -6367864548427786852
       vertices: []
       indices: 
@@ -664,19 +664,19 @@ TextureImporter:
       name: Quene_walk_bw_l_3
       rect:
         serializedVersion: 2
-        x: 768
+        x: 839
         y: 0
-        width: 256
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 227
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49779737, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27f8ee204b39c1f47adfffe6d525f857
+      spriteID: 1b685c61c16964e4b84d8c7c7ecba14e
       internalID: 2567333161029354652
       vertices: []
       indices: 
@@ -686,19 +686,19 @@ TextureImporter:
       name: Quene_walk_bw_l_4
       rect:
         serializedVersion: 2
-        x: 1024
+        x: 1117
         y: 0
-        width: 256
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 220
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49772727, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 708384d9f69b6d04980de0ba2ff0637b
+      spriteID: 4ce5a4295d760b149bd7343e12046c05
       internalID: -8139779506716631712
       vertices: []
       indices: 
@@ -708,19 +708,19 @@ TextureImporter:
       name: Quene_walk_bw_l_5
       rect:
         serializedVersion: 2
-        x: 1280
+        x: 1383
         y: 0
-        width: 256
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 227
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49779737, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c94c39175b13d7e4aba929cab270b9de
+      spriteID: 3234e656e2b32764181a2cc37ee68f1c
       internalID: -1555728252079649750
       vertices: []
       indices: 
@@ -730,19 +730,19 @@ TextureImporter:
       name: Quene_walk_bw_l_6
       rect:
         serializedVersion: 2
-        x: 1536
+        x: 1653
         y: 0
-        width: 256
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 227
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49779737, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a256f3d564249da44b2cd0dda67be0a4
+      spriteID: ce1a1b35a56ce5440b1e4f7fb8621fca
       internalID: -1401580462030731835
       vertices: []
       indices: 
@@ -752,19 +752,19 @@ TextureImporter:
       name: Quene_walk_bw_l_7
       rect:
         serializedVersion: 2
-        x: 1792
+        x: 1941
         y: 0
-        width: 256
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 209
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49760765, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25a570675aea5994e849ae8e362c7f3c
+      spriteID: d920090567d3b73428af060fafd20263
       internalID: -4102647540777510948
       vertices: []
       indices: 

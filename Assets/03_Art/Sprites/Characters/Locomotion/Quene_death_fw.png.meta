@@ -189,7 +189,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -220,19 +220,19 @@ TextureImporter:
       name: Quene_death_fw_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 53
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 224
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49776787, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 729a7f188d9dad442938fe5237cfd808
+      spriteID: 4acf000b21fe72449aa581d74971aef2
       internalID: 1051988253
       vertices: []
       indices: 
@@ -242,19 +242,19 @@ TextureImporter:
       name: Quene_death_fw_1
       rect:
         serializedVersion: 2
-        x: 341
+        x: 342
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 218
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4977064, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a20f0f2388e0f24bbbbc3decc0bce6b
+      spriteID: 3a53a429d67372240a1de1e660333490
       internalID: 1643780983
       vertices: []
       indices: 
@@ -264,19 +264,19 @@ TextureImporter:
       name: Quene_death_fw_2
       rect:
         serializedVersion: 2
-        x: 682
+        x: 620
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 241
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4979253, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7452676064e259345a0d82ac4530627b
+      spriteID: 560e9a431291fb441a1d2f0646b22730
       internalID: -1488461991
       vertices: []
       indices: 
@@ -286,19 +286,19 @@ TextureImporter:
       name: Quene_death_fw_3
       rect:
         serializedVersion: 2
-        x: 1023
+        x: 894
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 340
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4985294, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6fb2b1ef59191624586f758808e46bc1
+      spriteID: 154af64053de0f940b5504e8554403f6
       internalID: -1481326842
       vertices: []
       indices: 
@@ -308,19 +308,19 @@ TextureImporter:
       name: Quene_death_fw_4
       rect:
         serializedVersion: 2
-        x: 1364
+        x: 1267
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 419
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988067, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f3a5afe40c10344eb435ea7f3dd3e55
+      spriteID: af1255c3f352f6a44bd62036d8572142
       internalID: 1718002490
       vertices: []
       indices: 
@@ -330,19 +330,19 @@ TextureImporter:
       name: Quene_death_fw_5
       rect:
         serializedVersion: 2
-        x: 1705
+        x: 1721
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 420
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49880952, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95c49515b244dcb4d84815563af90e3a
+      spriteID: 3153519fb4267d543a4a763a9a41210a
       internalID: 1877118191
       vertices: []
       indices: 

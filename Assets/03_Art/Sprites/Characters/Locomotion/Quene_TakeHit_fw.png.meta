@@ -471,7 +471,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -502,19 +502,19 @@ TextureImporter:
       name: Quene_TakeHit_fw_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 80
         y: 0
-        width: 512
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 376
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49867022, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28d8b93d063cd644294ee0db92104d89
+      spriteID: d0e822a38bdfa494b83e4d3a34c40cd3
       internalID: -5393199207672294595
       vertices: []
       indices: 
@@ -524,19 +524,19 @@ TextureImporter:
       name: Quene_TakeHit_fw_1
       rect:
         serializedVersion: 2
-        x: 512
+        x: 606
         y: 0
-        width: 512
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 403
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4987593, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c148986200cd2ac47a79aedc283ecc9d
+      spriteID: 082e6b85921b5e443a5a062ac5e3807d
       internalID: -1616022933745919609
       vertices: []
       indices: 
@@ -546,19 +546,19 @@ TextureImporter:
       name: Quene_TakeHit_fw_2
       rect:
         serializedVersion: 2
-        x: 1024
+        x: 1165
         y: 0
-        width: 512
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 387
+        height: 724
+      alignment: 9
+      pivot: {x: 0.498708, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 89662dbb389063d44aac1217c4535208
+      spriteID: 5cfcf57e9d7c10f4184b6f2f1012407a
       internalID: -7862985118177484224
       vertices: []
       indices: 
@@ -568,19 +568,19 @@ TextureImporter:
       name: Quene_TakeHit_fw_3
       rect:
         serializedVersion: 2
-        x: 1536
+        x: 1750
         y: 0
-        width: 512
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 307
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49837133, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e2a1df8067fdc34b9a74bbe87ae8ee8
+      spriteID: be6ffa6aa1db14b48983ecb90d79ebd6
       internalID: 5850351223234042151
       vertices: []
       indices: 

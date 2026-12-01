@@ -87,7 +87,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -118,19 +118,19 @@ TextureImporter:
       name: Quene_Overhead_Swing_bw_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 58
         y: 0
-        width: 261
+        width: 118
         height: 260
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.4957627, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7fcf7c2260e087e4db4eedbc4dd13835
+      spriteID: 070a9550fdf40e54e8e52cedcd78510c
       internalID: -8059561135915633097
       vertices: []
       indices: 
@@ -140,19 +140,19 @@ TextureImporter:
       name: Quene_Overhead_Swing_bw_1
       rect:
         serializedVersion: 2
-        x: 261
+        x: 333
         y: 0
-        width: 261
+        width: 95
         height: 260
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.49473685, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8058a7b1866b4684aa71bbe36a1c25f2
+      spriteID: 948dd31b6cdc61b4fb4b31e7788a43ed
       internalID: 6184000957892876812
       vertices: []
       indices: 
@@ -162,19 +162,19 @@ TextureImporter:
       name: Quene_Overhead_Swing_bw_2
       rect:
         serializedVersion: 2
-        x: 522
+        x: 606
         y: 0
-        width: 261
+        width: 88
         height: 260
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.4943182, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30145db0ab724f84e87e2c2518453e8d
+      spriteID: 85e6f67988abce141892ecdc44dee763
       internalID: -5028368009738644896
       vertices: []
       indices: 
@@ -184,19 +184,19 @@ TextureImporter:
       name: Quene_Overhead_Swing_bw_3
       rect:
         serializedVersion: 2
-        x: 783
+        x: 860
         y: 0
-        width: 261
+        width: 119
         height: 260
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.49579832, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b645165c0abcb54ba50596f3f0ea3e5
+      spriteID: 88c3015ce3cb1914fbb73336bc633823
       internalID: -5958996972152715097
       vertices: []
       indices: 
@@ -206,19 +206,19 @@ TextureImporter:
       name: Quene_Overhead_Swing_bw_4
       rect:
         serializedVersion: 2
-        x: 1044
+        x: 1130
         y: 0
-        width: 261
+        width: 119
         height: 260
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.49579832, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a29603583824857428968f4d337f40e2
+      spriteID: 170c2404c9e08be47a21fdb3288028b3
       internalID: -499536042368845189
       vertices: []
       indices: 
@@ -228,19 +228,19 @@ TextureImporter:
       name: Quene_Overhead_Swing_bw_5
       rect:
         serializedVersion: 2
-        x: 1305
+        x: 1408
         y: 0
-        width: 261
+        width: 118
         height: 260
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.4957627, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 961e6f0bb1050c64e908eb369c2c79b4
+      spriteID: b492e4aa0424bde449337fbee837adae
       internalID: 6365035212595203527
       vertices: []
       indices: 

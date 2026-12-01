@@ -99,6 +99,7 @@ namespace FindTheLover.EditorTools
             TextureImporter ti = AssetImporter.GetAtPath(assetPath) as TextureImporter;
             if (ti == null) return System.Array.Empty<Sprite>();
 
+            // CRITICAL: Prevent Unity from downscaling 2172x724 strips to 2048x683!
             ti.textureType = TextureImporterType.Sprite;
             ti.spriteImportMode = SpriteImportMode.Multiple;
             ti.spritePixelsPerUnit = targetPpu;
@@ -106,31 +107,114 @@ namespace FindTheLover.EditorTools
             ti.textureCompression = TextureImporterCompression.Uncompressed;
             ti.alphaIsTransparency = true;
             ti.mipmapEnabled = false;
+            ti.npotScale = TextureImporterNPOTScale.None;
+            ti.maxTextureSize = 4096;
             ti.isReadable = true;
             ti.SaveAndReimport();
 
             Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
             if (tex == null) return System.Array.Empty<Sprite>();
 
-            // Slice using exact equal horizontal cells with FULL height (0..tex.height) & center pivot (0.5, 0.5)
-            // so the ground feet baseline stays 100% aligned with Quene_idle_fw even when kneeling/dying/raising arms!
+            int w = tex.width;
+            int h = tex.height;
+            Color32[] pixels = tex.GetPixels32();
+
+            // 1. Scan every column to detect exact non-transparent character islands
+            bool[] colHasPixel = new bool[w];
+            for (int x = 0; x < w; x++)
+            {
+                for (int y = 0; y < h; y++)
+                {
+                    if (pixels[y * w + x].a > 16)
+                    {
+                        colHasPixel[x] = true;
+                        break;
+                    }
+                }
+            }
+
+            // 2. Group contiguous columns into frame islands (merging tiny internal pixel gaps <= 4px)
+            var islands = new List<Vector2Int>();
+            int startX = -1;
+            int gap = 0;
+            for (int x = 0; x < w; x++)
+            {
+                if (colHasPixel[x])
+                {
+                    if (startX < 0) startX = x;
+                    gap = 0;
+                }
+                else if (startX >= 0)
+                {
+                    gap++;
+                    if (gap > 4)
+                    {
+                        int endX = x - gap;
+                        if (endX - startX >= 24) islands.Add(new Vector2Int(startX, endX));
+                        startX = -1;
+                        gap = 0;
+                    }
+                }
+            }
+            if (startX >= 0)
+            {
+                int endX = w - 1 - gap;
+                if (endX - startX >= 24) islands.Add(new Vector2Int(startX, endX));
+            }
+
+            // If AI generated slightly more tiny noise specs, keep the expectedFrames widest islands sorted left-to-right
+            if (islands.Count > expectedFrames)
+            {
+                islands.Sort((a, b) => (b.y - b.x).CompareTo(a.y - a.x));
+                islands = islands.GetRange(0, expectedFrames);
+                islands.Sort((a, b) => a.x.CompareTo(b.x));
+            }
+            else if (islands.Count < expectedFrames)
+            {
+                // Fallback if two frames touched: divide evenly across total foreground bounding range [firstFgX..lastFgX]
+                int firstFg = 0, lastFg = w - 1;
+                while (firstFg < w && !colHasPixel[firstFg]) firstFg++;
+                while (lastFg > firstFg && !colHasPixel[lastFg]) lastFg--;
+                int spanW = Mathf.Max(expectedFrames, lastFg - firstFg + 1);
+                float step = (float)spanW / expectedFrames;
+                islands.Clear();
+                for (int i = 0; i < expectedFrames; i++)
+                {
+                    int sx = Mathf.RoundToInt(firstFg + i * step);
+                    int ex = Mathf.RoundToInt(firstFg + (i + 1) * step) - 1;
+                    islands.Add(new Vector2Int(Mathf.Clamp(sx, 0, w - 1), Mathf.Clamp(ex, 0, w - 1)));
+                }
+            }
+
+            // 3. Build exact SpriteRects with 2px breathing room clamped cleanly at midpoints between neighbors!
+            // Keep FULL strip height (0..h) & center pivot (0.5, 0.5) so feet baseline never drifts or bounces!
             var factory = new SpriteDataProviderFactories();
             factory.Init();
             ISpriteEditorDataProvider dataProvider = factory.GetSpriteEditorDataProviderFromObject(ti);
             dataProvider.InitSpriteEditorDataProvider();
 
-            int cellW = tex.width / expectedFrames;
             string baseName = Path.GetFileNameWithoutExtension(assetPath);
-            var rects = new SpriteRect[expectedFrames];
+            var rects = new SpriteRect[islands.Count];
 
-            for (int i = 0; i < expectedFrames; i++)
+            for (int i = 0; i < islands.Count; i++)
             {
+                int leftLimit = i == 0 ? 0 : (islands[i - 1].y + islands[i].x) / 2;
+                int rightLimit = i == islands.Count - 1 ? w - 1 : (islands[i].y + islands[i + 1].x) / 2;
+
+                int rectMinX = Mathf.Max(leftLimit, islands[i].x - 4);
+                int rectMaxX = Mathf.Min(rightLimit, islands[i].y + 4);
+                int rectW = Mathf.Max(4, rectMaxX - rectMinX + 1);
+
+                // Compute exact horizontal center of character pixels inside rect so pivot eliminates X-jitter!
+                float charCenterX = (islands[i].x + islands[i].y) * 0.5f;
+                float normPivotX = Mathf.Clamp01((charCenterX - rectMinX) / rectW);
+
                 rects[i] = new SpriteRect
                 {
                     name = $"{baseName}_{i}",
-                    rect = new Rect(i * cellW, 0, cellW, tex.height),
-                    alignment = SpriteAlignment.Center,
-                    pivot = new Vector2(0.5f, 0.5f),
+                    rect = new Rect(rectMinX, 0, rectW, h),
+                    alignment = SpriteAlignment.Custom,
+                    pivot = new Vector2(normPivotX, 0.5f),
                     spriteID = GUID.Generate()
                 };
             }

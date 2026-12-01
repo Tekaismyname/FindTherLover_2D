@@ -240,7 +240,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -271,19 +271,19 @@ TextureImporter:
       name: Quene_death_r_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 21
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 357
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5042017, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40f963c3776c82b4d98057af7b475522
+      spriteID: a9d53f6923d43a341b13ff1169f31303
       internalID: 6544299847271761242
       vertices: []
       indices: 
@@ -293,11 +293,11 @@ TextureImporter:
       name: Quene_death_r_1
       rect:
         serializedVersion: 2
-        x: 341
+        x: 377
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
+        width: 354
+        height: 724
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -305,7 +305,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2396dfeb493914d46b76ab6a00829e85
+      spriteID: f987e2e4ac94d0a45ab541cbba265c90
       internalID: 8917991466949698410
       vertices: []
       indices: 
@@ -315,11 +315,11 @@ TextureImporter:
       name: Quene_death_r_2
       rect:
         serializedVersion: 2
-        x: 682
+        x: 730
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
+        width: 354
+        height: 724
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -327,7 +327,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f7e5849236fc1824daed61517858b536
+      spriteID: 18317b952c23acb428e19d2d161d500c
       internalID: -7498761234109157503
       vertices: []
       indices: 
@@ -337,11 +337,11 @@ TextureImporter:
       name: Quene_death_r_3
       rect:
         serializedVersion: 2
-        x: 1023
+        x: 1083
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
+        width: 353
+        height: 724
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -349,7 +349,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38af53b398da84b4eb619b1a6d048e28
+      spriteID: 89c3720117d456c4492eceb64571be73
       internalID: -2662731552395280716
       vertices: []
       indices: 
@@ -359,11 +359,11 @@ TextureImporter:
       name: Quene_death_r_4
       rect:
         serializedVersion: 2
-        x: 1364
+        x: 1435
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
+        width: 354
+        height: 724
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -371,7 +371,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 978adb7bffa3f1942b31b0ca85744247
+      spriteID: 0e8911e0bb61dff499a4d9383024ee80
       internalID: -2344929326450594797
       vertices: []
       indices: 
@@ -381,19 +381,19 @@ TextureImporter:
       name: Quene_death_r_5
       rect:
         serializedVersion: 2
-        x: 1705
+        x: 1788
         y: 0
-        width: 341
-        height: 683
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 358
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4944134, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6eb1e87beb0c08549bc9c78f709f6d3d
+      spriteID: 1e3024fe897188746ad0bc733c8ef149
       internalID: -7293784785722868881
       vertices: []
       indices: 
