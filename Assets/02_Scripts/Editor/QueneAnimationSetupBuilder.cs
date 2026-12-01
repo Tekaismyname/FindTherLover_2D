@@ -21,6 +21,8 @@ namespace FindTheLover.EditorTools
         private const string ControllerPath = "Assets/03_Art/Animations/Player_Locomotions.controller";
         private const float BaseIdlePpu = 112f;
         private const float BaseIdleHeightPx = 724f;
+        private const float CompactStripPpu = 44f;       // Keeps 260px strips (charH ~212px) identical to 724px Walk (~4.82m)
+        private const float TargetFeetWorldY = -2.32f;   // Locks every sprite's solid sneaker bottom cleanly onto ground plane!
         private static readonly string[] EightDirs = { "fw", "fw_r", "r", "bw_r", "bw", "bw_l", "l", "fw_l" };
 
         [MenuItem("Tools/Find The Lover/Setup All Quene Animations (Idle + Walk + Run + Slash + Swing + Heal)")]
@@ -187,11 +189,37 @@ namespace FindTheLover.EditorTools
             int w = tex.width;
             int h = tex.height;
 
-            // Auto-calibrate PPU by strip height so 260px strips (PPU 40) and 724px strips (PPU 112) share identical 6.46m world height!
-            float resolvedPpu = targetPpu > 0f ? targetPpu : Mathf.Round(BaseIdlePpu * (h / BaseIdleHeightPx));
+            // Auto-calibrate PPU by strip height so 260px strips (PPU 44, charH ~212px -> 4.82m) match 724px Walk (~4.85m)!
+            float resolvedPpu = targetPpu > 0f
+                ? targetPpu
+                : (h <= 320 ? CompactStripPpu : Mathf.Round(BaseIdlePpu * (h / BaseIdleHeightPx)));
             ti.spritePixelsPerUnit = Mathf.Max(8f, resolvedPpu);
 
             Color32[] pixels = tex.GetPixels32();
+
+            // 0. Measure exact solid-pixel bottom row (sneaker sole) across the strip so feet NEVER sink into terrain!
+            int feetYpx = h - 1;
+            for (int y = 0; y < h; y++)
+            {
+                bool rowHasSolid = false;
+                int rowOffset = y * w;
+                for (int x = 0; x < w; x++)
+                {
+                    if (pixels[rowOffset + x].a > 128)
+                    {
+                        rowHasSolid = true;
+                        break;
+                    }
+                }
+                if (rowHasSolid)
+                {
+                    feetYpx = y;
+                    break;
+                }
+            }
+            if (feetYpx >= h - 1) feetYpx = 0;
+            // Solve (feetYpx - normPivotY * h) / resolvedPpu = TargetFeetWorldY (-2.32m)
+            float normPivotY = Mathf.Clamp((feetYpx - TargetFeetWorldY * resolvedPpu) / h, 0.05f, 0.95f);
 
             // 1. Scan every column to detect exact non-transparent character islands
             bool[] colHasPixel = new bool[w];
@@ -288,7 +316,7 @@ namespace FindTheLover.EditorTools
                     name = $"{baseName}_{i}",
                     rect = new Rect(rectMinX, 0, rectW, h),
                     alignment = SpriteAlignment.Custom,
-                    pivot = new Vector2(normPivotX, 0.5f),
+                    pivot = new Vector2(normPivotX, normPivotY),
                     spriteID = GUID.Generate()
                 };
             }
@@ -335,16 +363,9 @@ namespace FindTheLover.EditorTools
             }
             AnimationUtility.SetObjectReferenceCurve(clip, spriteBinding, keyframes);
 
-            // Explicit FlipX curve on EVERY clip (1 for _l mirrored clips, 0 for native clips)
-            // so SpriteRenderer.flipX NEVER stays stuck after playing a mirrored Left action!
-            EditorCurveBinding flipBinding = EditorCurveBinding.DiscreteCurve("", typeof(SpriteRenderer), "m_FlipX");
-            float endTime = Mathf.Max(1f / fps, (sprites.Length - 1) / fps);
-            float flipVal = flipX ? 1f : 0f;
-            AnimationCurve flipCurve = new AnimationCurve(
-                new Keyframe(0f, flipVal, float.PositiveInfinity, float.PositiveInfinity),
-                new Keyframe(endTime, flipVal, float.PositiveInfinity, float.PositiveInfinity)
-            );
-            AnimationUtility.SetEditorCurve(clip, flipBinding, flipCurve);
+            // NOTE: Do NOT write m_FlipX curves into BlendTree clips!
+            // Unity's 2D BlendTree cannot reliably blend discrete boolean m_FlipX across directions.
+            // PlayerEquipment.LateUpdate() drives SpriteRenderer.flipX deterministically per active state.
 
             AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
             settings.loopTime = loop;

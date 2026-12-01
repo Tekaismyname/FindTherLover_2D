@@ -47,6 +47,27 @@ namespace FindTherLover.Player
             Assert.AreEqual(Vector2.zero, safePose.localPosition);
             Assert.AreEqual(0f, safePose.localZAngle, 0.001f);
         }
+
+        [Test]
+        public void ShouldFlipSpriteForState_FlipsLeftOnlyOnMirroredActionStates()
+        {
+            int idleHash = Animator.StringToHash("Idle_Blend");
+            int moveHash = Animator.StringToHash("Move_Blend");
+            int slashHash = Animator.StringToHash("OneHandSlash_Blend");
+            int overheadHash = Animator.StringToHash("OverheadSwing_Blend");
+            int healHash = Animator.StringToHash("EatHeal_Blend");
+
+            // Native 8-way Idle/Move must NEVER flip even when facing Left
+            Assert.IsFalse(PlayerEquipment.ShouldFlipSpriteForState(idleHash, PlayerEquipment.FacingDirection2D.Left));
+            Assert.IsFalse(PlayerEquipment.ShouldFlipSpriteForState(moveHash, PlayerEquipment.FacingDirection2D.Left));
+
+            // 3-view Action states MUST flip when facing Left, and NEVER flip when facing Right/Front/Back
+            Assert.IsTrue(PlayerEquipment.ShouldFlipSpriteForState(slashHash, PlayerEquipment.FacingDirection2D.Left));
+            Assert.IsTrue(PlayerEquipment.ShouldFlipSpriteForState(overheadHash, PlayerEquipment.FacingDirection2D.Left));
+            Assert.IsTrue(PlayerEquipment.ShouldFlipSpriteForState(healHash, PlayerEquipment.FacingDirection2D.Left));
+            Assert.IsFalse(PlayerEquipment.ShouldFlipSpriteForState(slashHash, PlayerEquipment.FacingDirection2D.Right));
+            Assert.IsFalse(PlayerEquipment.ShouldFlipSpriteForState(slashHash, PlayerEquipment.FacingDirection2D.Front));
+        }
     }
 }
 #endif

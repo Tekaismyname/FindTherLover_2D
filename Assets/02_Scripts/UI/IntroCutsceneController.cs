@@ -268,7 +268,8 @@ namespace FindTheLover.UI
             if (owner != null)
             {
                 float groundY = owner.SampleHeight(targetPos) + owner.transform.position.y;
-                targetPos.y = groundY + 1.1f;
+                // Align with Quene's standardized -2.32m sprite feet baseline so sneakers rest cleanly on the beach
+                targetPos.y = groundY + 2.38f;
             }
 
             GameObject quene = GameObject.Find("Quene_Player") ?? GameObject.FindGameObjectWithTag("Player");

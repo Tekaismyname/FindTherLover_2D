@@ -423,7 +423,7 @@ TextureImporter:
         width: 224
         height: 724
       alignment: 9
-      pivot: {x: 0.49776787, y: 0.5}
+      pivot: {x: 0.49776787, y: 0.480442}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,7 +445,7 @@ TextureImporter:
         width: 218
         height: 724
       alignment: 9
-      pivot: {x: 0.4977064, y: 0.5}
+      pivot: {x: 0.4977064, y: 0.480442}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,7 +467,7 @@ TextureImporter:
         width: 211
         height: 724
       alignment: 9
-      pivot: {x: 0.49763033, y: 0.5}
+      pivot: {x: 0.49763033, y: 0.480442}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,7 +489,7 @@ TextureImporter:
         width: 218
         height: 724
       alignment: 9
-      pivot: {x: 0.4977064, y: 0.5}
+      pivot: {x: 0.4977064, y: 0.480442}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,7 +511,7 @@ TextureImporter:
         width: 214
         height: 724
       alignment: 9
-      pivot: {x: 0.49766356, y: 0.5}
+      pivot: {x: 0.49766356, y: 0.480442}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,7 +533,7 @@ TextureImporter:
         width: 215
         height: 724
       alignment: 9
-      pivot: {x: 0.4976744, y: 0.5}
+      pivot: {x: 0.4976744, y: 0.480442}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,7 +555,7 @@ TextureImporter:
         width: 219
         height: 724
       alignment: 9
-      pivot: {x: 0.4977169, y: 0.5}
+      pivot: {x: 0.4977169, y: 0.480442}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,7 +577,7 @@ TextureImporter:
         width: 221
         height: 724
       alignment: 9
-      pivot: {x: 0.49773756, y: 0.5}
+      pivot: {x: 0.49773756, y: 0.480442}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

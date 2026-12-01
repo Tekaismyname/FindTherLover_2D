@@ -246,7 +246,7 @@ TextureImporter:
         width: 226
         height: 724
       alignment: 9
-      pivot: {x: 0.49778762, y: 0.5}
+      pivot: {x: 0.49778762, y: 0.485967}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -268,7 +268,7 @@ TextureImporter:
         width: 242
         height: 724
       alignment: 9
-      pivot: {x: 0.4979339, y: 0.5}
+      pivot: {x: 0.4979339, y: 0.485967}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -290,7 +290,7 @@ TextureImporter:
         width: 230
         height: 724
       alignment: 9
-      pivot: {x: 0.4978261, y: 0.5}
+      pivot: {x: 0.4978261, y: 0.485967}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -312,7 +312,7 @@ TextureImporter:
         width: 234
         height: 724
       alignment: 9
-      pivot: {x: 0.49786323, y: 0.5}
+      pivot: {x: 0.49786323, y: 0.485967}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -334,7 +334,7 @@ TextureImporter:
         width: 243
         height: 724
       alignment: 9
-      pivot: {x: 0.4979424, y: 0.5}
+      pivot: {x: 0.4979424, y: 0.485967}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -356,7 +356,7 @@ TextureImporter:
         width: 235
         height: 724
       alignment: 9
-      pivot: {x: 0.49787235, y: 0.5}
+      pivot: {x: 0.49787235, y: 0.485967}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -378,7 +378,7 @@ TextureImporter:
         width: 233
         height: 724
       alignment: 9
-      pivot: {x: 0.49785408, y: 0.5}
+      pivot: {x: 0.49785408, y: 0.485967}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -400,7 +400,7 @@ TextureImporter:
         width: 232
         height: 724
       alignment: 9
-      pivot: {x: 0.49784482, y: 0.5}
+      pivot: {x: 0.49784482, y: 0.485967}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

@@ -137,11 +137,17 @@ namespace FindTherLover.Player
         private HealthSystem _healthSystem;
         private SpriteRenderer _itemSpriteRenderer;
 
-        // Pre-hashed Animator state identifiers for zero-allocation frame tracking
+        // Pre-hashed Animator state identifiers for zero-allocation frame & flipX tracking
+        private static readonly int StateIdleHash = Animator.StringToHash("Idle_Blend");
+        private static readonly int StateMoveHash = Animator.StringToHash("Move_Blend");
         private static readonly int StateOneHandSlashHash = Animator.StringToHash("OneHandSlash_Blend");
         private static readonly int StateOverheadSwingHash = Animator.StringToHash("OverheadSwing_Blend");
         private static readonly int StateEatHealHash = Animator.StringToHash("EatHeal_Blend");
+        private static readonly int StateTakeHitHash = Animator.StringToHash("TakeHit_Blend");
         private static readonly int StateDeathHash = Animator.StringToHash("Death_Blend");
+        private static readonly int StateAttack01Hash = Animator.StringToHash("Attack01_Blend");
+        private static readonly int StateAttack02Hash = Animator.StringToHash("Attack02_Blend");
+        private static readonly int StateAttack03Hash = Animator.StringToHash("Attack03_Blend");
 
         // Runtime equipment state
         private EquipmentItemDataSO currentData;
@@ -421,14 +427,35 @@ namespace FindTherLover.Player
         }
 
         /// <summary>
+        /// Pure deterministic SpriteRenderer.flipX resolver eliminating Unity 2D BlendTree boolean blending bugs.
+        /// Native 8-way states (Idle_Blend, Move_Blend) NEVER flip; 3-view action states (OneHandSlash, OverheadSwing,
+        /// EatHeal, TakeHit, Death, legacy Attack) ALWAYS flip cleanly when facing Left.
+        /// </summary>
+        public static bool ShouldFlipSpriteForState(int stateShortNameHash, FacingDirection2D facingDir)
+        {
+            if (facingDir != FacingDirection2D.Left) return false;
+            if (stateShortNameHash == StateIdleHash || stateShortNameHash == StateMoveHash) return false;
+
+            return stateShortNameHash == StateOneHandSlashHash
+                || stateShortNameHash == StateOverheadSwingHash
+                || stateShortNameHash == StateEatHealHash
+                || stateShortNameHash == StateTakeHitHash
+                || stateShortNameHash == StateDeathHash
+                || stateShortNameHash == StateAttack01Hash
+                || stateShortNameHash == StateAttack02Hash
+                || stateShortNameHash == StateAttack03Hash;
+        }
+
+        /// <summary>
         /// Dynamically positions the Modular Hand Socket for all 4 character facing views (Front, Back, Left, Right).
-        /// During OneHandSlash_Blend (Sword) and OverheadSwing_Blend (Axe/Pickaxe), snaps frame-by-frame to exact
-        /// animated fist coordinates synchronized with Animator normalizedTime; hides socket during Death & EatHeal.
+        /// Deterministically drives SpriteRenderer.flipX for mirrored Left action states, snaps frame-by-frame to exact
+        /// animated fist coordinates during OneHandSlash_Blend & OverheadSwing_Blend, and hides socket during Death & EatHeal.
         /// </summary>
         public void UpdateSortingAndFlipping()
         {
             if (_playerLocomotion == null || _playerSpriteRenderer == null || beltSocket == null) return;
 
+            int activeStateHash = 0;
             bool isActionStateSlash = false;
             bool isActionStateOverhead = false;
             bool isHiddenAnimState = false;
@@ -437,21 +464,31 @@ namespace FindTherLover.Player
             if (_animator != null && _animator.isActiveAndEnabled && _animator.runtimeAnimatorController != null)
             {
                 AnimatorStateInfo st = _animator.GetCurrentAnimatorStateInfo(0);
-                int nameHash = st.shortNameHash;
+                activeStateHash = st.shortNameHash;
                 animNormalizedTime = st.normalizedTime;
 
-                if (nameHash == StateDeathHash || nameHash == StateEatHealHash)
+                if (activeStateHash == StateDeathHash || activeStateHash == StateEatHealHash)
                 {
                     isHiddenAnimState = true;
                 }
-                else if (nameHash == StateOneHandSlashHash)
+                else if (activeStateHash == StateOneHandSlashHash)
                 {
                     isActionStateSlash = true;
                 }
-                else if (nameHash == StateOverheadSwingHash)
+                else if (activeStateHash == StateOverheadSwingHash)
                 {
                     isActionStateOverhead = true;
                 }
+            }
+
+            Vector2 facing = _playerLocomotion.LastFacingDirection;
+            FacingDirection2D facingDir = ResolveFacingDirection(facing);
+
+            // 0. Deterministic flipX override in LateUpdate (runs AFTER Animator so BlendTree can never block Left flip!)
+            bool desiredFlipX = ShouldFlipSpriteForState(activeStateHash, facingDir);
+            if (_playerSpriteRenderer.flipX != desiredFlipX)
+            {
+                _playerSpriteRenderer.flipX = desiredFlipX;
             }
 
             // Hide Modular Hand Socket cleanly while Quene is Dead or Eating/Healing berries
@@ -461,9 +498,6 @@ namespace FindTherLover.Player
                 beltSocket.gameObject.SetActive(shouldShowSocket);
             }
             if (!shouldShowSocket) return;
-
-            Vector2 facing = _playerLocomotion.LastFacingDirection;
-            FacingDirection2D facingDir = ResolveFacingDirection(facing);
 
             bool isFacingLeft = facingDir == FacingDirection2D.Left;
             bool isFacingBack = facingDir == FacingDirection2D.Back;
@@ -548,64 +582,69 @@ namespace FindTherLover.Player
         }
 
         /// <summary>
-        /// Applies pixel-calibrated 6-frame Hand Socket pose tables for Sword OneHandSlash and Axe/Pickaxe OverheadSwing
-        /// so serialized scene instances always start from exact fist coordinates.
+        /// Applies pixel-calibrated 6-frame Hand Socket pose tables and grounded resting hand offsets
+        /// matched to the standardized -2.32m feet baseline (PPU=44 for 260px strips, PPU=112 for 724px strips).
         /// </summary>
         private void ApplyCalibratedDefaultPoses()
         {
+            // Resting 4-way hand anchors aligned to lifted -2.32m feet baseline
+            handOffsetRight = new Vector2(0.68f, -0.36f);
+            handOffsetSide  = new Vector2(0.36f, -0.38f);
+            handOffsetBack  = new Vector2(0.58f, -0.32f);
+
             slashFrontFrames = new HandFramePose[]
             {
-                new HandFramePose(-0.82f, -0.68f,  145f,  2),
-                new HandFramePose(-0.66f, -0.10f,  100f,  2),
-                new HandFramePose(-1.04f,  0.18f,   72f,  2),
-                new HandFramePose( 0.28f, -0.02f,  -38f,  2),
-                new HandFramePose( 0.64f, -0.02f,  -68f,  2),
-                new HandFramePose(-0.82f, -0.68f,  140f,  2)
+                new HandFramePose(-0.82f, -0.59f,  145f,  2),
+                new HandFramePose(-0.66f, -0.01f,  100f,  2),
+                new HandFramePose(-1.04f,  0.27f,   72f,  2),
+                new HandFramePose( 0.28f,  0.07f,  -38f,  2),
+                new HandFramePose( 0.64f,  0.07f,  -68f,  2),
+                new HandFramePose(-0.82f, -0.59f,  140f,  2)
             };
             slashSideFrames = new HandFramePose[]
             {
-                new HandFramePose( 0.20f, -0.58f,  -20f,  2),
-                new HandFramePose( 0.02f, -0.14f,   32f,  2),
-                new HandFramePose(-0.42f,  0.06f,   95f,  2),
-                new HandFramePose( 0.70f, -0.04f,  -42f,  2),
-                new HandFramePose( 0.66f, -0.56f,  -92f,  2),
-                new HandFramePose( 0.20f, -0.58f,  -20f,  2)
+                new HandFramePose( 0.20f, -0.49f,  -20f,  2),
+                new HandFramePose( 0.02f, -0.05f,   32f,  2),
+                new HandFramePose(-0.42f,  0.15f,   95f,  2),
+                new HandFramePose( 0.70f,  0.05f,  -42f,  2),
+                new HandFramePose( 0.66f, -0.47f,  -92f,  2),
+                new HandFramePose( 0.20f, -0.49f,  -20f,  2)
             };
             slashBackFrames = new HandFramePose[]
             {
-                new HandFramePose( 0.74f, -0.78f,  -30f, -1),
-                new HandFramePose( 0.68f, -0.12f,   18f, -1),
-                new HandFramePose( 0.88f,  0.22f,   42f, -1),
-                new HandFramePose(-0.68f, -0.08f,  135f, -1),
-                new HandFramePose( 0.74f, -0.68f,  -85f, -1),
-                new HandFramePose( 0.74f, -0.78f,  -30f, -1)
+                new HandFramePose( 0.74f, -0.69f,  -30f, -1),
+                new HandFramePose( 0.68f, -0.03f,   18f, -1),
+                new HandFramePose( 0.88f,  0.31f,   42f, -1),
+                new HandFramePose(-0.68f,  0.01f,  135f, -1),
+                new HandFramePose( 0.74f, -0.59f,  -85f, -1),
+                new HandFramePose( 0.74f, -0.69f,  -30f, -1)
             };
             overheadFrontFrames = new HandFramePose[]
             {
-                new HandFramePose(-0.82f, -0.42f,   30f,  2),
-                new HandFramePose( 0.00f, -0.35f,   45f,  2),
-                new HandFramePose( 0.00f,  1.70f,   48f,  2),
-                new HandFramePose( 0.00f, -1.10f, -128f,  2),
-                new HandFramePose( 0.00f, -1.42f, -132f,  2),
-                new HandFramePose(-0.82f, -0.42f,   25f,  2)
+                new HandFramePose(-0.74f,  0.00f,   30f,  2),
+                new HandFramePose( 0.00f,  0.06f,   45f,  2),
+                new HandFramePose( 0.00f,  1.92f,   48f,  2),
+                new HandFramePose( 0.00f, -0.62f, -128f,  2),
+                new HandFramePose( 0.00f, -0.91f, -132f,  2),
+                new HandFramePose(-0.74f,  0.00f,   25f,  2)
             };
             overheadSideFrames = new HandFramePose[]
             {
-                new HandFramePose( 0.16f, -0.76f,  -15f,  2),
-                new HandFramePose( 0.44f, -0.40f,   22f,  2),
-                new HandFramePose( 0.34f,  1.55f,   68f,  2),
-                new HandFramePose( 0.78f,  0.06f,  -45f,  2),
-                new HandFramePose( 0.62f, -1.16f, -108f,  2),
-                new HandFramePose( 0.16f, -0.76f,  -15f,  2)
+                new HandFramePose( 0.15f, -0.31f,  -15f,  2),
+                new HandFramePose( 0.40f,  0.02f,   22f,  2),
+                new HandFramePose( 0.31f,  1.79f,   68f,  2),
+                new HandFramePose( 0.71f,  0.43f,  -45f,  2),
+                new HandFramePose( 0.56f, -0.67f, -108f,  2),
+                new HandFramePose( 0.15f, -0.31f,  -15f,  2)
             };
             overheadBackFrames = new HandFramePose[]
             {
-                new HandFramePose( 0.74f, -0.58f,  -15f, -1),
-                new HandFramePose( 0.00f, -0.18f,   40f, -1),
-                new HandFramePose( 0.00f,  1.68f,   48f, -1),
-                new HandFramePose( 0.00f, -0.88f, -118f, -1),
-                new HandFramePose( 0.00f, -1.25f, -130f, -1),
-                new HandFramePose( 0.74f, -0.58f,  -15f, -1)
+                new HandFramePose( 0.67f, -0.15f,  -15f, -1),
+                new HandFramePose( 0.00f,  0.22f,   40f, -1),
+                new HandFramePose( 0.00f,  1.90f,   48f, -1),
+                new HandFramePose( 0.00f, -0.42f, -118f, -1),
+                new HandFramePose( 0.00f, -0.76f, -130f, -1),
+                new HandFramePose( 0.67f, -0.15f,  -15f, -1)
             };
         }
 

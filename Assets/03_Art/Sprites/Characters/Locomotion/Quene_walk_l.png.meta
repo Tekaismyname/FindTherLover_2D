@@ -381,7 +381,7 @@ TextureImporter:
         width: 221
         height: 724
       alignment: 9
-      pivot: {x: 0.49773756, y: 0.5}
+      pivot: {x: 0.49773756, y: 0.514972}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -403,7 +403,7 @@ TextureImporter:
         width: 245
         height: 724
       alignment: 9
-      pivot: {x: 0.4979592, y: 0.5}
+      pivot: {x: 0.4979592, y: 0.514972}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -425,7 +425,7 @@ TextureImporter:
         width: 224
         height: 724
       alignment: 9
-      pivot: {x: 0.49776787, y: 0.5}
+      pivot: {x: 0.49776787, y: 0.514972}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -447,7 +447,7 @@ TextureImporter:
         width: 225
         height: 724
       alignment: 9
-      pivot: {x: 0.4977778, y: 0.5}
+      pivot: {x: 0.4977778, y: 0.514972}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -469,7 +469,7 @@ TextureImporter:
         width: 224
         height: 724
       alignment: 9
-      pivot: {x: 0.49776787, y: 0.5}
+      pivot: {x: 0.49776787, y: 0.514972}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -491,7 +491,7 @@ TextureImporter:
         width: 232
         height: 724
       alignment: 9
-      pivot: {x: 0.49784482, y: 0.5}
+      pivot: {x: 0.49784482, y: 0.514972}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -513,7 +513,7 @@ TextureImporter:
         width: 222
         height: 724
       alignment: 9
-      pivot: {x: 0.49774775, y: 0.5}
+      pivot: {x: 0.49774775, y: 0.514972}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -535,7 +535,7 @@ TextureImporter:
         width: 223
         height: 724
       alignment: 9
-      pivot: {x: 0.49775785, y: 0.5}
+      pivot: {x: 0.49775785, y: 0.514972}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
