@@ -9,9 +9,10 @@ using UnityEngine;
 namespace FindTheLover.EditorTools
 {
     /// <summary>
-    /// Slices all newly added Quene animation spritesheets (8-Way Walk, TakeHit, Death, OverheadSwing),
-    /// auto-calibrates PPU to match Quene_idle_fw world height (6.47m), generates AnimationClips (.anim),
-    /// and wires every BlendTree & transition inside Player_Locomotions.controller.
+    /// Slices all Quene animation spritesheets (8-Way Idle, 8-Way Walk, 8-Way Run, OneHandSlash,
+    /// OverheadSwing, EatHeal, TakeHit, Death), auto-calibrates PPU by strip height so world height stays
+    /// 100% uniform (~6.46m), generates AnimationClips (.anim), and wires every BlendTree & transition
+    /// inside Player_Locomotions.controller.
     /// </summary>
     public static class QueneAnimationSetupBuilder
     {
@@ -20,46 +21,58 @@ namespace FindTheLover.EditorTools
         private const string ControllerPath = "Assets/03_Art/Animations/Player_Locomotions.controller";
         private const float BaseIdlePpu = 112f;
         private const float BaseIdleHeightPx = 724f;
+        private static readonly string[] EightDirs = { "fw", "fw_r", "r", "bw_r", "bw", "bw_l", "l", "fw_l" };
 
-        [MenuItem("Tools/Find The Lover/Setup Quene Animations (8-Way Walk + TakeHit + Death + OverheadSwing)")]
+        [MenuItem("Tools/Find The Lover/Setup All Quene Animations (Idle + Walk + Run + Slash + Swing + Heal)")]
         public static string SetupAllNewQueneAnimations()
         {
             Directory.CreateDirectory(Path.GetFullPath(ClipOutDir));
             var log = new System.Text.StringBuilder();
 
-            // 1. Slice & build 8-Way Walking Clips (8 frames, 10 FPS, Loop, PPU 112)
-            var walkClips = new Dictionary<string, AnimationClip>();
-            string[] walkDirs = { "fw", "fw_r", "r", "bw_r", "bw", "bw_l", "l", "fw_l" };
-            foreach (string dir in walkDirs)
-            {
-                string texPath = $"{SpriteDir}/Quene_walk_{dir}.png";
-                Sprite[] sprites = SliceHorizontalGrid(texPath, expectedFrames: 8, targetPpu: BaseIdlePpu);
-                if (sprites.Length > 0)
-                {
-                    walkClips[dir] = CreateOrUpdateClip($"{ClipOutDir}/Quene_Walk_{dir}.anim", sprites, fps: 10f, loop: true, flipX: false);
-                }
-            }
+            // 1. Slice & build 8-Way Idle Clips (8 frames, 8 FPS, Loop, Auto-PPU 40 for 260px height)
+            var idleClips = Build8WayClips("Quene_idle", "Quene_Idle", expectedFrames: 8, fps: 8f, loop: true);
+            log.AppendLine($"Idle clips built: {idleClips.Count}/8");
+
+            // 2. Slice & build 8-Way Walking Clips (8 frames, 10 FPS, Loop, Auto-PPU 112 for 724px height)
+            var walkClips = Build8WayClips("Quene_walk", "Quene_Walk", expectedFrames: 8, fps: 10f, loop: true);
             log.AppendLine($"Walk clips built: {walkClips.Count}/8");
 
-            // 2. Slice & build TakeHit Clips (4 frames, 12 FPS, Non-Loop, PPU 112)
-            var hitClips = Build4WayFrom3Views("Quene_TakeHit", "Quene_TakeHit", expectedFrames: 4, fps: 12f, loop: false, targetPpu: BaseIdlePpu);
+            // 3. Slice & build 8-Way Running Clips (8 frames, 14 FPS, Loop, Auto-PPU 40 for 260px height)
+            var runClips = Build8WayClips("Quene_run", "Quene_Run", expectedFrames: 8, fps: 14f, loop: true);
+            log.AppendLine($"Run clips built: {runClips.Count}/8");
+
+            // 4. Slice & build OneHandSlash Clips (6 frames, 15 FPS, Non-Loop, Auto-PPU 112)
+            // Handles filename variant "Quene_OneHand_Slash_fww.png" automatically.
+            var slashClips = Build4WayFrom3Views(
+                "Quene_OneHand_Slash",
+                "Quene_OneHandSlash",
+                expectedFrames: 6,
+                fps: 15f,
+                loop: false,
+                fwFileOverride: "Quene_OneHand_Slash_fww.png");
+            log.AppendLine($"OneHandSlash clips built: {slashClips.Count}/4");
+
+            // 5. Slice & build OverheadSwing Clips (6 frames, 14 FPS, Non-Loop, Auto-PPU 40 for 260px height)
+            var overheadClips = Build4WayFrom3Views("Quene_Overhead_Swing", "Quene_OverheadSwing", expectedFrames: 6, fps: 14f, loop: false);
+            log.AppendLine($"OverheadSwing clips built: {overheadClips.Count}/4");
+
+            // 6. Slice & build EatHeal Clips (6 frames, 10 FPS, Non-Loop, Auto-PPU 112, wide gapMergePx=28 to keep floating '+' sparkles inside frames!)
+            var healClips = Build4WayFrom3Views("Quene_Healing", "Quene_EatHeal", expectedFrames: 6, fps: 10f, loop: false, gapMergePx: 28);
+            log.AppendLine($"EatHeal clips built: {healClips.Count}/4");
+
+            // 7. Slice & build TakeHit Clips (4 frames, 12 FPS, Non-Loop, Auto-PPU 112)
+            var hitClips = Build4WayFrom3Views("Quene_TakeHit", "Quene_TakeHit", expectedFrames: 4, fps: 12f, loop: false);
             log.AppendLine($"TakeHit clips built: {hitClips.Count}/4");
 
-            // 3. Slice & build Death Clips (6 frames, 10 FPS, Non-Loop, PPU 112)
-            var deathClips = Build4WayFrom3Views("Quene_death", "Quene_Death", expectedFrames: 6, fps: 10f, loop: false, targetPpu: BaseIdlePpu);
+            // 8. Slice & build Death Clips (6 frames, 10 FPS, Non-Loop, Auto-PPU 112)
+            var deathClips = Build4WayFrom3Views("Quene_death", "Quene_Death", expectedFrames: 6, fps: 10f, loop: false);
             log.AppendLine($"Death clips built: {deathClips.Count}/4");
 
-            // 4. Slice & build OverheadSwing Clips (6 frames, 14 FPS, Non-Loop, PPU auto-scaled for 260px strip height!)
-            // 260 / 724 * 112 = 40.22 -> keeps Quene's world height 100% identical to Idle/Walk/Run!
-            float overheadPpu = Mathf.Round(BaseIdlePpu * (260f / BaseIdleHeightPx));
-            var overheadClips = Build4WayFrom3Views("Quene_Overhead_Swing", "Quene_OverheadSwing", expectedFrames: 6, fps: 14f, loop: false, targetPpu: overheadPpu);
-            log.AppendLine($"OverheadSwing clips built: {overheadClips.Count}/4 (PPU={overheadPpu})");
-
-            // 5. Wire Player_Locomotions.controller cleanly
+            // 9. Wire Player_Locomotions.controller cleanly
             AnimatorController ctrl = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             if (ctrl != null)
             {
-                WireAnimatorController(ctrl, walkClips, hitClips, deathClips, overheadClips);
+                WireAnimatorController(ctrl, idleClips, walkClips, runClips, slashClips, overheadClips, healClips, hitClips, deathClips);
                 EditorUtility.SetDirty(ctrl);
                 log.AppendLine("Wired Player_Locomotions.controller successfully!");
             }
@@ -74,12 +87,45 @@ namespace FindTheLover.EditorTools
             return log.ToString();
         }
 
-        private static Dictionary<string, AnimationClip> Build4WayFrom3Views(string filePrefix, string clipPrefix, int expectedFrames, float fps, bool loop, float targetPpu)
+        private static Dictionary<string, AnimationClip> Build8WayClips(string filePrefix, string clipPrefix, int expectedFrames, float fps, bool loop)
         {
             var dict = new Dictionary<string, AnimationClip>();
-            Sprite[] fw = SliceHorizontalGrid($"{SpriteDir}/{filePrefix}_fw.png", expectedFrames, targetPpu);
-            Sprite[] r = SliceHorizontalGrid($"{SpriteDir}/{filePrefix}_r.png", expectedFrames, targetPpu);
-            Sprite[] bw = SliceHorizontalGrid($"{SpriteDir}/{filePrefix}_bw.png", expectedFrames, targetPpu);
+            foreach (string dir in EightDirs)
+            {
+                string texPath = ResolveSpriteAssetPath($"{filePrefix}_{dir}.png");
+                if (string.IsNullOrEmpty(texPath)) continue;
+
+                Sprite[] sprites = SliceHorizontalGrid(texPath, expectedFrames, targetPpu: 0f, gapMergePx: 4);
+                if (sprites.Length > 0)
+                {
+                    dict[dir] = CreateOrUpdateClip($"{ClipOutDir}/{clipPrefix}_{dir}.anim", sprites, fps, loop, flipX: false);
+                }
+            }
+            return dict;
+        }
+
+        private static Dictionary<string, AnimationClip> Build4WayFrom3Views(
+            string filePrefix,
+            string clipPrefix,
+            int expectedFrames,
+            float fps,
+            bool loop,
+            float targetPpu = 0f,
+            int gapMergePx = 4,
+            string fwFileOverride = null)
+        {
+            var dict = new Dictionary<string, AnimationClip>();
+            string fwPath = !string.IsNullOrEmpty(fwFileOverride)
+                ? ResolveSpriteAssetPath(fwFileOverride)
+                : ResolveSpriteAssetPath($"{filePrefix}_fw.png");
+            if (string.IsNullOrEmpty(fwPath)) fwPath = ResolveSpriteAssetPath($"{filePrefix}_fw.png");
+
+            string rPath = ResolveSpriteAssetPath($"{filePrefix}_r.png");
+            string bwPath = ResolveSpriteAssetPath($"{filePrefix}_bw.png");
+
+            Sprite[] fw = !string.IsNullOrEmpty(fwPath) ? SliceHorizontalGrid(fwPath, expectedFrames, targetPpu, gapMergePx) : System.Array.Empty<Sprite>();
+            Sprite[] r = !string.IsNullOrEmpty(rPath) ? SliceHorizontalGrid(rPath, expectedFrames, targetPpu, gapMergePx) : System.Array.Empty<Sprite>();
+            Sprite[] bw = !string.IsNullOrEmpty(bwPath) ? SliceHorizontalGrid(bwPath, expectedFrames, targetPpu, gapMergePx) : System.Array.Empty<Sprite>();
 
             if (fw.Length > 0) dict["fw"] = CreateOrUpdateClip($"{ClipOutDir}/{clipPrefix}_fw.anim", fw, fps, loop, flipX: false);
             if (r.Length > 0)
@@ -92,9 +138,33 @@ namespace FindTheLover.EditorTools
             return dict;
         }
 
-        private static Sprite[] SliceHorizontalGrid(string assetPath, int expectedFrames, float targetPpu)
+        /// <summary>
+        /// Case-insensitive asset path resolver inside SpriteDir so mixed-case filenames
+        /// (e.g., Quene_Idle_bw_l.png) always match their exact Unity AssetDatabase path.
+        /// </summary>
+        private static string ResolveSpriteAssetPath(string fileName)
         {
-            if (!File.Exists(Path.GetFullPath(assetPath))) return System.Array.Empty<Sprite>();
+            string directPath = $"{SpriteDir}/{fileName}";
+            if (File.Exists(Path.GetFullPath(directPath)))
+            {
+                // Resolve actual filename casing on disk so AssetImporter.GetAtPath succeeds consistently
+                string fullDir = Path.GetFullPath(SpriteDir);
+                foreach (string file in Directory.GetFiles(fullDir, "*.png"))
+                {
+                    string diskName = Path.GetFileName(file);
+                    if (string.Equals(diskName, fileName, System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        return $"{SpriteDir}/{diskName}";
+                    }
+                }
+                return directPath;
+            }
+            return null;
+        }
+
+        private static Sprite[] SliceHorizontalGrid(string assetPath, int expectedFrames, float targetPpu = 0f, int gapMergePx = 4)
+        {
+            if (string.IsNullOrEmpty(assetPath) || !File.Exists(Path.GetFullPath(assetPath))) return System.Array.Empty<Sprite>();
 
             TextureImporter ti = AssetImporter.GetAtPath(assetPath) as TextureImporter;
             if (ti == null) return System.Array.Empty<Sprite>();
@@ -102,7 +172,6 @@ namespace FindTheLover.EditorTools
             // CRITICAL: Prevent Unity from downscaling 2172x724 strips to 2048x683!
             ti.textureType = TextureImporterType.Sprite;
             ti.spriteImportMode = SpriteImportMode.Multiple;
-            ti.spritePixelsPerUnit = targetPpu;
             ti.filterMode = FilterMode.Point;
             ti.textureCompression = TextureImporterCompression.Uncompressed;
             ti.alphaIsTransparency = true;
@@ -117,6 +186,11 @@ namespace FindTheLover.EditorTools
 
             int w = tex.width;
             int h = tex.height;
+
+            // Auto-calibrate PPU by strip height so 260px strips (PPU 40) and 724px strips (PPU 112) share identical 6.46m world height!
+            float resolvedPpu = targetPpu > 0f ? targetPpu : Mathf.Round(BaseIdlePpu * (h / BaseIdleHeightPx));
+            ti.spritePixelsPerUnit = Mathf.Max(8f, resolvedPpu);
+
             Color32[] pixels = tex.GetPixels32();
 
             // 1. Scan every column to detect exact non-transparent character islands
@@ -133,7 +207,7 @@ namespace FindTheLover.EditorTools
                 }
             }
 
-            // 2. Group contiguous columns into frame islands (merging tiny internal pixel gaps <= 4px)
+            // 2. Group contiguous columns into frame islands (merging small gaps like floating '+' sparkles)
             var islands = new List<Vector2Int>();
             int startX = -1;
             int gap = 0;
@@ -147,7 +221,7 @@ namespace FindTheLover.EditorTools
                 else if (startX >= 0)
                 {
                     gap++;
-                    if (gap > 4)
+                    if (gap > gapMergePx)
                     {
                         int endX = x - gap;
                         if (endX - startX >= 24) islands.Add(new Vector2Int(startX, endX));
@@ -261,17 +335,16 @@ namespace FindTheLover.EditorTools
             }
             AnimationUtility.SetObjectReferenceCurve(clip, spriteBinding, keyframes);
 
-            // Explicit FlipX curve so _l clips mirror cleanly without ever leaving stale flipX on _fw/_r/_bw!
-            if (flipX)
-            {
-                EditorCurveBinding flipBinding = EditorCurveBinding.DiscreteCurve("", typeof(SpriteRenderer), "m_FlipX");
-                float endTime = Mathf.Max(1f / fps, (sprites.Length - 1) / fps);
-                AnimationCurve flipCurve = new AnimationCurve(
-                    new Keyframe(0f, 1f, float.PositiveInfinity, float.PositiveInfinity),
-                    new Keyframe(endTime, 1f, float.PositiveInfinity, float.PositiveInfinity)
-                );
-                AnimationUtility.SetEditorCurve(clip, flipBinding, flipCurve);
-            }
+            // Explicit FlipX curve on EVERY clip (1 for _l mirrored clips, 0 for native clips)
+            // so SpriteRenderer.flipX NEVER stays stuck after playing a mirrored Left action!
+            EditorCurveBinding flipBinding = EditorCurveBinding.DiscreteCurve("", typeof(SpriteRenderer), "m_FlipX");
+            float endTime = Mathf.Max(1f / fps, (sprites.Length - 1) / fps);
+            float flipVal = flipX ? 1f : 0f;
+            AnimationCurve flipCurve = new AnimationCurve(
+                new Keyframe(0f, flipVal, float.PositiveInfinity, float.PositiveInfinity),
+                new Keyframe(endTime, flipVal, float.PositiveInfinity, float.PositiveInfinity)
+            );
+            AnimationUtility.SetEditorCurve(clip, flipBinding, flipCurve);
 
             AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
             settings.loopTime = loop;
@@ -284,69 +357,99 @@ namespace FindTheLover.EditorTools
 
         private static void WireAnimatorController(
             AnimatorController ctrl,
+            Dictionary<string, AnimationClip> idleClips,
             Dictionary<string, AnimationClip> walkClips,
+            Dictionary<string, AnimationClip> runClips,
+            Dictionary<string, AnimationClip> slashClips,
+            Dictionary<string, AnimationClip> overheadClips,
+            Dictionary<string, AnimationClip> healClips,
             Dictionary<string, AnimationClip> hitClips,
-            Dictionary<string, AnimationClip> deathClips,
-            Dictionary<string, AnimationClip> overheadClips)
+            Dictionary<string, AnimationClip> deathClips)
         {
             EnsureParam(ctrl, "TakeHit", AnimatorControllerParameterType.Trigger);
             EnsureParam(ctrl, "IsDead", AnimatorControllerParameterType.Bool);
+            EnsureParam(ctrl, "OneHandSlash", AnimatorControllerParameterType.Trigger);
             EnsureParam(ctrl, "OverheadSwing", AnimatorControllerParameterType.Trigger);
+            EnsureParam(ctrl, "EatHeal", AnimatorControllerParameterType.Trigger);
 
             AnimatorStateMachine sm = ctrl.layers[0].stateMachine;
             AnimatorState idleState = FindState(sm, "Idle_Blend");
             AnimatorState moveState = FindState(sm, "Move_Blend");
 
-            // 1. Update Move_Blend with ALL 8 new Walk directions (radius 1.0) + preserve existing 4 Run clips (radius 2.0)
+            const float diag = 0.7071f;
+            var eightDirCoords = new (string key, Vector2 pos)[]
+            {
+                ("fw",   new Vector2(0f, -1f)),
+                ("fw_r", new Vector2(diag, -diag)),
+                ("r",    new Vector2(1f, 0f)),
+                ("bw_r", new Vector2(diag, diag)),
+                ("bw",   new Vector2(0f, 1f)),
+                ("bw_l", new Vector2(-diag, diag)),
+                ("l",    new Vector2(-1f, 0f)),
+                ("fw_l", new Vector2(-diag, -diag))
+            };
+
+            // 1. Update Idle_Blend with ALL 8 new Idle directions (radius 1.0)
+            if (idleState != null && idleState.motion is BlendTree idleTree)
+            {
+                idleTree.blendType = BlendTreeType.FreeformDirectional2D;
+                idleTree.blendParameter = "PosX";
+                idleTree.blendParameterY = "PosY";
+                idleTree.children = System.Array.Empty<ChildMotion>();
+
+                foreach (var dc in eightDirCoords)
+                {
+                    if (idleClips.TryGetValue(dc.key, out AnimationClip c) && c != null)
+                    {
+                        idleTree.AddChild(c, dc.pos);
+                    }
+                }
+                EditorUtility.SetDirty(idleTree);
+            }
+
+            // 2. Update Move_Blend with ALL 8 Walk (radius 1.0) + ALL 8 Run (radius 2.0) = 16 motions!
             if (moveState != null && moveState.motion is BlendTree moveTree)
             {
-                var existingRunMotions = new List<(Vector2 pos, Motion motion)>();
-                foreach (var ch in moveTree.children)
-                {
-                    if (ch.motion != null && ch.position.magnitude > 1.5f)
-                    {
-                        existingRunMotions.Add((ch.position, ch.motion));
-                    }
-                }
-
+                moveTree.blendType = BlendTreeType.FreeformDirectional2D;
+                moveTree.blendParameter = "PosX";
+                moveTree.blendParameterY = "PosY";
                 moveTree.children = System.Array.Empty<ChildMotion>();
-                const float diag = 0.7071f;
-                var walkCoords = new (string key, Vector2 pos)[]
-                {
-                    ("fw",   new Vector2(0f, -1f)),
-                    ("fw_r", new Vector2(diag, -diag)),
-                    ("r",    new Vector2(1f, 0f)),
-                    ("bw_r", new Vector2(diag, diag)),
-                    ("bw",   new Vector2(0f, 1f)),
-                    ("bw_l", new Vector2(-diag, diag)),
-                    ("l",    new Vector2(-1f, 0f)),
-                    ("fw_l", new Vector2(-diag, -diag))
-                };
 
-                foreach (var wc in walkCoords)
+                foreach (var dc in eightDirCoords)
                 {
-                    if (walkClips.TryGetValue(wc.key, out AnimationClip c) && c != null)
+                    if (walkClips.TryGetValue(dc.key, out AnimationClip wc) && wc != null)
                     {
-                        moveTree.AddChild(c, wc.pos);
+                        moveTree.AddChild(wc, dc.pos);
                     }
                 }
 
-                foreach (var rm in existingRunMotions)
+                foreach (var dc in eightDirCoords)
                 {
-                    moveTree.AddChild(rm.motion, rm.pos);
+                    if (runClips.TryGetValue(dc.key, out AnimationClip rc) && rc != null)
+                    {
+                        moveTree.AddChild(rc, dc.pos * 2.0f);
+                    }
                 }
                 EditorUtility.SetDirty(moveTree);
             }
 
-            // 2. Create/Update OverheadSwing_Blend (Axe Chop & Pickaxe Mine!)
+            // 3. Create/Update OneHandSlash_Blend (Sword 1-Handed Slash!)
+            AnimatorState slashState = Upsert4WayBlendState(ctrl, sm, "OneHandSlash_Blend", slashClips, new Vector3(360, 140, 0));
+            WireAnyStateTrigger(sm, slashState, idleState, "OneHandSlash", requireAlive: true, autoExitToIdle: true);
+
+            // 4. Create/Update OverheadSwing_Blend (Axe Chop & Pickaxe Mine!)
             AnimatorState overheadState = Upsert4WayBlendState(ctrl, sm, "OverheadSwing_Blend", overheadClips, new Vector3(360, 220, 0));
             WireAnyStateTrigger(sm, overheadState, idleState, "OverheadSwing", requireAlive: true, autoExitToIdle: true);
 
-            // 3. Create/Update TakeHit_Blend (Damage Flinch!)
+            // 5. Create/Update EatHeal_Blend (Consumable Berry/Food Heal with '+' sparkles!)
+            AnimatorState healState = Upsert4WayBlendState(ctrl, sm, "EatHeal_Blend", healClips, new Vector3(360, 460, 0));
+            WireAnyStateTrigger(sm, healState, idleState, "EatHeal", requireAlive: true, autoExitToIdle: true);
+
+            // 6. Create/Update TakeHit_Blend (Damage Flinch!)
             AnimatorState hitState = Upsert4WayBlendState(ctrl, sm, "TakeHit_Blend", hitClips, new Vector3(360, 300, 0));
             WireAnyStateTrigger(sm, hitState, idleState, "TakeHit", requireAlive: true, autoExitToIdle: true);
 
-            // 4. Create/Update Death_Blend (Collapse & hold final frame until revived!)
+            // 7. Create/Update Death_Blend (Collapse & hold final frame until revived!)
             AnimatorState deathState = Upsert4WayBlendState(ctrl, sm, "Death_Blend", deathClips, new Vector3(360, 380, 0));
             WireDeathTransitions(sm, deathState, idleState);
         }

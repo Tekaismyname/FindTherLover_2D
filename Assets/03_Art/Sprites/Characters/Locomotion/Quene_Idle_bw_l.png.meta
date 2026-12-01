@@ -1,0 +1,325 @@
+fileFormatVersion: 2
+guid: a14a33a3b0ca2bb4ebef781ee7e66634
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -190589187666011477
+    second: Quene_Idle_bw_l_0
+  - first:
+      213: 3016523630215525881
+    second: Quene_Idle_bw_l_1
+  - first:
+      213: -3808996758699784423
+    second: Quene_Idle_bw_l_2
+  - first:
+      213: -2089333730685922442
+    second: Quene_Idle_bw_l_3
+  - first:
+      213: 211669384712435028
+    second: Quene_Idle_bw_l_4
+  - first:
+      213: 7572369101907478087
+    second: Quene_Idle_bw_l_5
+  - first:
+      213: 2341076387576466693
+    second: Quene_Idle_bw_l_6
+  - first:
+      213: 5476175384859022218
+    second: Quene_Idle_bw_l_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 40
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quene_Idle_bw_l_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 92
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49456522, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2b1f4d979d4e684482d5965079a487e
+      internalID: -190589187666011477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Idle_bw_l_1
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 0
+        width: 92
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49456522, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c7172c0a311a77429578cd50288d28a
+      internalID: 3016523630215525881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Idle_bw_l_2
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 0
+        width: 92
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49456522, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c6769e74ab37f043b625f112dc5535e
+      internalID: -3808996758699784423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Idle_bw_l_3
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 0
+        width: 92
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49456522, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85a75d4ec588fae4ca467fcbc02fd88a
+      internalID: -2089333730685922442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Idle_bw_l_4
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 0
+        width: 92
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49456522, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69cba89ac6882014cbd1337a5f26b768
+      internalID: 211669384712435028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Idle_bw_l_5
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 0
+        width: 92
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49456522, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 499aed07e413bbc458819ccd529716de
+      internalID: 7572369101907478087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Idle_bw_l_6
+      rect:
+        serializedVersion: 2
+        x: 1684
+        y: 0
+        width: 92
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49456522, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd04f85b7f822c448b21a92ab0c1b5d9
+      internalID: 2341076387576466693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Idle_bw_l_7
+      rect:
+        serializedVersion: 2
+        x: 1954
+        y: 0
+        width: 92
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49456522, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 447f7af6daed46e4ea0e53f01fd6683c
+      internalID: 5476175384859022218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 481d5f38feb80e1419b02f7a0e5d75da
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quene_Idle_bw_l_0: -190589187666011477
+      Quene_Idle_bw_l_1: 3016523630215525881
+      Quene_Idle_bw_l_2: -3808996758699784423
+      Quene_Idle_bw_l_3: -2089333730685922442
+      Quene_Idle_bw_l_4: 211669384712435028
+      Quene_Idle_bw_l_5: 7572369101907478087
+      Quene_Idle_bw_l_6: 2341076387576466693
+      Quene_Idle_bw_l_7: 5476175384859022218
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

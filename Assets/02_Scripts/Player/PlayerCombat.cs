@@ -165,20 +165,14 @@ namespace FindTheLover.Combat
             worldFacing.y = 0f;
             if (worldFacing.sqrMagnitude < 0.01f) worldFacing = Vector3.back;
             worldFacing.Normalize();
-            // Gửi tọa độ vào BlendTree của đòn đánh
+            // Send facing coordinates into the active attack BlendTree
             animator.SetFloat(PosXHash, facing2D.x);
             animator.SetFloat(PosYHash, facing2D.y);
-            // Reset flipX cleanly on Front/Back swings; only mirror on horizontal left swings
-            if (spriteRenderer != null)
+
+            // Reset any residual flipX; mirrored _l clips animate m_FlipX=1 natively inside the AnimationClip
+            if (spriteRenderer != null && spriteRenderer.flipX)
             {
-                if (Mathf.Abs(facing2D.x) >= Mathf.Abs(facing2D.y) && facing2D.x < -0.15f)
-                {
-                    spriteRenderer.flipX = true;
-                }
-                else
-                {
-                    spriteRenderer.flipX = false;
-                }
+                spriteRenderer.flipX = false;
             }
 
             // 1. Send ComboStep (1, 2, 3) and Trigger to Animator & Modular Hand Socket
@@ -186,9 +180,13 @@ namespace FindTheLover.Combat
             animator.SetInteger("ComboStep", attackData.comboStep);
             OnAttackSwingStarted?.Invoke(attackData.comboStep, facing2D);
 
-            // Use dedicated Empty-Handed OverheadSwing animation when chopping with Axe [2] or mining with Pickaxe [3]
+            // Route dedicated weapon animations: Sword -> OneHandSlash, Axe/Pickaxe -> OverheadSwing
             var eqType = _playerEquipment != null ? _playerEquipment.CurrentEquipmentType : FindTheLover.Equipment.Data.EquipmentType.None;
-            if (eqType == FindTheLover.Equipment.Data.EquipmentType.Axe || eqType == FindTheLover.Equipment.Data.EquipmentType.Pickaxe)
+            if (eqType == FindTheLover.Equipment.Data.EquipmentType.Sword)
+            {
+                animator.SetTrigger("OneHandSlash");
+            }
+            else if (eqType == FindTheLover.Equipment.Data.EquipmentType.Axe || eqType == FindTheLover.Equipment.Data.EquipmentType.Pickaxe)
             {
                 animator.SetTrigger("OverheadSwing");
             }

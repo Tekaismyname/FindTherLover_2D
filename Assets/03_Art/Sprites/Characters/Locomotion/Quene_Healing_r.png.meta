@@ -1,0 +1,441 @@
+fileFormatVersion: 2
+guid: a4922201f627d794294870e0d1c825d4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3774058402036545006
+    second: Quene_Healing_r_0
+  - first:
+      213: -3600755397238027963
+    second: Quene_Healing_r_1
+  - first:
+      213: 4692506577471503638
+    second: Quene_Healing_r_2
+  - first:
+      213: -4612983739833314438
+    second: Quene_Healing_r_3
+  - first:
+      213: -4685459265614376486
+    second: Quene_Healing_r_4
+  - first:
+      213: 2891540644257747762
+    second: Quene_Healing_r_5
+  - first:
+      213: -4085373691617705548
+    second: Quene_Healing_r_6
+  - first:
+      213: -9064755529184548408
+    second: Quene_Healing_r_7
+  - first:
+      213: 4679640016732526570
+    second: Quene_Healing_r_8
+  - first:
+      213: 6660940084386354201
+    second: Quene_Healing_r_9
+  - first:
+      213: -1800302606738869675
+    second: Quene_Healing_r_10
+  - first:
+      213: -4676034455667949763
+    second: Quene_Healing_r_11
+  - first:
+      213: -9099168814412445646
+    second: Quene_Healing_r_12
+  - first:
+      213: 5281716221855044719
+    second: Quene_Healing_r_13
+  - first:
+      213: 4803356216223536343
+    second: Quene_Healing_r_14
+  - first:
+      213: 5169190254631538939
+    second: Quene_Healing_r_15
+  - first:
+      213: -4144401426199426072
+    second: Quene_Healing_r_16
+  - first:
+      213: -7348257325625285001
+    second: Quene_Healing_r_17
+  - first:
+      213: 8204911515038447323
+    second: Quene_Healing_r_18
+  - first:
+      213: 3352455562545820195
+    second: Quene_Healing_r_19
+  - first:
+      213: 2809017417055045469
+    second: Quene_Healing_r_20
+  - first:
+      213: 2721364106803153444
+    second: Quene_Healing_r_21
+  - first:
+      213: 1257611766746682819
+    second: Quene_Healing_r_22
+  - first:
+      213: 3601492468025172031
+    second: Quene_Healing_r_23
+  - first:
+      213: -2717464886884368701
+    second: Quene_Healing_r_24
+  - first:
+      213: 2633869403401539124
+    second: Quene_Healing_r_25
+  - first:
+      213: -2595342527876940614
+    second: Quene_Healing_r_26
+  - first:
+      213: 6914689017774320116
+    second: Quene_Healing_r_27
+  - first:
+      213: -2876689631053283000
+    second: Quene_Healing_r_28
+  - first:
+      213: -1504992965744805586
+    second: Quene_Healing_r_29
+  - first:
+      213: 8973783650342441568
+    second: Quene_Healing_r_30
+  - first:
+      213: 4539817726263141911
+    second: Quene_Healing_r_31
+  - first:
+      213: -1679321256920350714
+    second: Quene_Healing_r_32
+  - first:
+      213: 8066817410598502216
+    second: Quene_Healing_r_33
+  - first:
+      213: 7153591757386503189
+    second: Quene_Healing_r_34
+  - first:
+      213: 163811119020249285
+    second: Quene_Healing_r_35
+  - first:
+      213: -4148512803149389331
+    second: Quene_Healing_r_36
+  - first:
+      213: -6054886630907006744
+    second: Quene_Healing_r_37
+  - first:
+      213: 5104574317220034424
+    second: Quene_Healing_r_38
+  - first:
+      213: -8064370556565204698
+    second: Quene_Healing_r_39
+  - first:
+      213: -3814220479770619687
+    second: Quene_Healing_r_40
+  - first:
+      213: -6780287931241336910
+    second: Quene_Healing_r_41
+  - first:
+      213: -554662808950597706
+    second: Quene_Healing_r_42
+  - first:
+      213: -6314154372717617469
+    second: Quene_Healing_r_43
+  - first:
+      213: 3499944699062413870
+    second: Quene_Healing_r_44
+  - first:
+      213: -3589143616343037127
+    second: Quene_Healing_r_45
+  - first:
+      213: 8671471257076682350
+    second: Quene_Healing_r_46
+  - first:
+      213: -5478235527648404629
+    second: Quene_Healing_r_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 112
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quene_Healing_r_0
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 0
+        width: 260
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49807692, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d91d76e08a184fe40a3bb711ac026a72
+      internalID: 3774058402036545006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Healing_r_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 259
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4980695, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b5e3cb083556934781096c6efc0430f
+      internalID: -3600755397238027963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Healing_r_2
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 0
+        width: 260
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49807692, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3017b5a36325a4246b88106dcca0abd5
+      internalID: 4692506577471503638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Healing_r_3
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 0
+        width: 300
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49833333, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bc35b840f7e592418842118df03c2e6
+      internalID: -4612983739833314438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Healing_r_4
+      rect:
+        serializedVersion: 2
+        x: 1501
+        y: 0
+        width: 274
+        height: 724
+      alignment: 9
+      pivot: {x: 0.49817517, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 676fac94734b2d348869d43ac1600dc3
+      internalID: -4685459265614376486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Healing_r_5
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 0
+        width: 258
+        height: 724
+      alignment: 9
+      pivot: {x: 0.498062, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 404aa796dc0575a47ae312e868963519
+      internalID: 2891540644257747762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ce46d4c34c127f24a9f69607f60f583f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quene_Healing_r_0: 3774058402036545006
+      Quene_Healing_r_1: -3600755397238027963
+      Quene_Healing_r_10: -1800302606738869675
+      Quene_Healing_r_11: -4676034455667949763
+      Quene_Healing_r_12: -9099168814412445646
+      Quene_Healing_r_13: 5281716221855044719
+      Quene_Healing_r_14: 4803356216223536343
+      Quene_Healing_r_15: 5169190254631538939
+      Quene_Healing_r_16: -4144401426199426072
+      Quene_Healing_r_17: -7348257325625285001
+      Quene_Healing_r_18: 8204911515038447323
+      Quene_Healing_r_19: 3352455562545820195
+      Quene_Healing_r_2: 4692506577471503638
+      Quene_Healing_r_20: 2809017417055045469
+      Quene_Healing_r_21: 2721364106803153444
+      Quene_Healing_r_22: 1257611766746682819
+      Quene_Healing_r_23: 3601492468025172031
+      Quene_Healing_r_24: -2717464886884368701
+      Quene_Healing_r_25: 2633869403401539124
+      Quene_Healing_r_26: -2595342527876940614
+      Quene_Healing_r_27: 6914689017774320116
+      Quene_Healing_r_28: -2876689631053283000
+      Quene_Healing_r_29: -1504992965744805586
+      Quene_Healing_r_3: -4612983739833314438
+      Quene_Healing_r_30: 8973783650342441568
+      Quene_Healing_r_31: 4539817726263141911
+      Quene_Healing_r_32: -1679321256920350714
+      Quene_Healing_r_33: 8066817410598502216
+      Quene_Healing_r_34: 7153591757386503189
+      Quene_Healing_r_35: 163811119020249285
+      Quene_Healing_r_36: -4148512803149389331
+      Quene_Healing_r_37: -6054886630907006744
+      Quene_Healing_r_38: 5104574317220034424
+      Quene_Healing_r_39: -8064370556565204698
+      Quene_Healing_r_4: -4685459265614376486
+      Quene_Healing_r_40: -3814220479770619687
+      Quene_Healing_r_41: -6780287931241336910
+      Quene_Healing_r_42: -554662808950597706
+      Quene_Healing_r_43: -6314154372717617469
+      Quene_Healing_r_44: 3499944699062413870
+      Quene_Healing_r_45: -3589143616343037127
+      Quene_Healing_r_46: 8671471257076682350
+      Quene_Healing_r_47: -5478235527648404629
+      Quene_Healing_r_5: 2891540644257747762
+      Quene_Healing_r_6: -4085373691617705548
+      Quene_Healing_r_7: -9064755529184548408
+      Quene_Healing_r_8: 4679640016732526570
+      Quene_Healing_r_9: 6660940084386354201
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

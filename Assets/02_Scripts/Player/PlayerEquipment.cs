@@ -39,19 +39,109 @@ namespace FindTherLover.Player
         [SerializeField] private EquipmentItemDataSO initialEquipment;
 
         [Header("Procedural Slash Juice")]
-        [Tooltip("Forward thrust push distance during a melee swing.")]
+        [Tooltip("Forward thrust push distance during a fallback procedural melee swing.")]
         [SerializeField] private float swingForwardReach = 0.65f;
 
         [Tooltip("Temporary scale punch peak during weapon swing.")]
         [SerializeField] private float swingScalePunch = 1.18f;
 
+        /// <summary>
+        /// Single discrete animation frame pose anchoring the Modular Hand Socket directly to Quene's pixel fist.
+        /// </summary>
+        [Serializable]
+        public struct HandFramePose
+        {
+            public Vector2 localPosition;
+            public float localZAngle;
+            public int sortingOffset;
+
+            public HandFramePose(float x, float y, float zAngle, int sortingOffset = 2)
+            {
+                this.localPosition = new Vector2(x, y);
+                this.localZAngle = zAngle;
+                this.sortingOffset = sortingOffset;
+            }
+        }
+
+        [Header("Frame-by-Frame Hand Socket Poses (OneHandSlash - Sword, 6 Frames)")]
+        [Tooltip("Enable to lock your manual Inspector tweaks; leave unchecked to auto-sync calibrated pixel-exact poses.")]
+        [SerializeField] private bool useCustomInspectorPoses = false;
+
+        [SerializeField] private HandFramePose[] slashFrontFrames = new HandFramePose[]
+        {
+            new HandFramePose(-0.82f, -0.68f,  145f,  2), // F0: Ready low left
+            new HandFramePose(-0.66f, -0.10f,  100f,  2), // F1: Cocking near left chest
+            new HandFramePose(-1.04f,  0.18f,   72f,  2), // F2: High left wind-up apex
+            new HandFramePose( 0.28f, -0.02f,  -38f,  2), // F3: Explosive mid-slash across right chest
+            new HandFramePose( 0.64f, -0.02f,  -68f,  2), // F4: Extended right follow-through
+            new HandFramePose(-0.82f, -0.68f,  140f,  2)  // F5: Recovery to ready stance
+        };
+
+        [SerializeField] private HandFramePose[] slashSideFrames = new HandFramePose[]
+        {
+            new HandFramePose( 0.20f, -0.58f,  -20f,  2), // F0: Ready fist at hip
+            new HandFramePose( 0.02f, -0.14f,   32f,  2), // F1: Lifting blade to chest
+            new HandFramePose(-0.42f,  0.06f,   95f,  2), // F2: Coiled wind-up behind shoulder
+            new HandFramePose( 0.70f, -0.04f,  -42f,  2), // F3: Explosive forward horizontal slash
+            new HandFramePose( 0.66f, -0.56f,  -92f,  2), // F4: Low downward follow-through
+            new HandFramePose( 0.20f, -0.58f,  -20f,  2)  // F5: Recovery back to ready
+        };
+
+        [SerializeField] private HandFramePose[] slashBackFrames = new HandFramePose[]
+        {
+            new HandFramePose( 0.74f, -0.78f,  -30f, -1), // F0: Ready low right behind back
+            new HandFramePose( 0.68f, -0.12f,   18f, -1), // F1: Raising right hand
+            new HandFramePose( 0.88f,  0.22f,   42f, -1), // F2: High right wind-up
+            new HandFramePose(-0.68f, -0.08f,  135f, -1), // F3: Swept across far left
+            new HandFramePose( 0.74f, -0.68f,  -85f, -1), // F4: Follow-through lower right
+            new HandFramePose( 0.74f, -0.78f,  -30f, -1)  // F5: Recovery
+        };
+
+        [Header("Frame-by-Frame Hand Socket Poses (OverheadSwing - Axe/Pickaxe, 6 Frames)")]
+        [SerializeField] private HandFramePose[] overheadFrontFrames = new HandFramePose[]
+        {
+            new HandFramePose(-0.82f, -0.42f,   30f,  2), // F0: Tool ready at side
+            new HandFramePose( 0.00f, -0.35f,   45f,  2), // F1: Two-handed lift at chest
+            new HandFramePose( 0.00f,  1.70f,   48f,  2), // F2: High overhead apex
+            new HandFramePose( 0.00f, -1.10f, -128f,  2), // F3: Explosive vertical cleave downward
+            new HandFramePose( 0.00f, -1.42f, -132f,  2), // F4: Low ground impact recoil
+            new HandFramePose(-0.82f, -0.42f,   25f,  2)  // F5: Recovery to side
+        };
+
+        [SerializeField] private HandFramePose[] overheadSideFrames = new HandFramePose[]
+        {
+            new HandFramePose( 0.16f, -0.76f,  -15f,  2), // F0: Side ready
+            new HandFramePose( 0.44f, -0.40f,   22f,  2), // F1: Two-handed lift forward
+            new HandFramePose( 0.34f,  1.55f,   68f,  2), // F2: High overhead wind-up apex
+            new HandFramePose( 0.78f,  0.06f,  -45f,  2), // F3: Forward-downward cleave
+            new HandFramePose( 0.62f, -1.16f, -108f,  2), // F4: Deep ground impact
+            new HandFramePose( 0.16f, -0.76f,  -15f,  2)  // F5: Recovery
+        };
+
+        [SerializeField] private HandFramePose[] overheadBackFrames = new HandFramePose[]
+        {
+            new HandFramePose( 0.74f, -0.58f,  -15f, -1), // F0: Ready behind back
+            new HandFramePose( 0.00f, -0.18f,   40f, -1), // F1: Raising tool
+            new HandFramePose( 0.00f,  1.68f,   48f, -1), // F2: High overhead above silhouette
+            new HandFramePose( 0.00f, -0.88f, -118f, -1), // F3: Downward cleave
+            new HandFramePose( 0.00f, -1.25f, -130f, -1), // F4: Ground impact
+            new HandFramePose( 0.74f, -0.58f,  -15f, -1)  // F5: Recovery
+        };
+
         // Sibling component references
         private SpriteRenderer _playerSpriteRenderer;
+        private Animator _animator;
         private PlayerLocomotion _playerLocomotion;
         private PlayerCombat _playerCombat;
         private PlayerHarvestInteraction _harvestInteraction;
         private HealthSystem _healthSystem;
         private SpriteRenderer _itemSpriteRenderer;
+
+        // Pre-hashed Animator state identifiers for zero-allocation frame tracking
+        private static readonly int StateOneHandSlashHash = Animator.StringToHash("OneHandSlash_Blend");
+        private static readonly int StateOverheadSwingHash = Animator.StringToHash("OverheadSwing_Blend");
+        private static readonly int StateEatHealHash = Animator.StringToHash("EatHeal_Blend");
+        private static readonly int StateDeathHash = Animator.StringToHash("Death_Blend");
 
         // Runtime equipment state
         private EquipmentItemDataSO currentData;
@@ -115,10 +205,16 @@ namespace FindTherLover.Player
         private void Awake()
         {
             _playerSpriteRenderer = GetComponent<SpriteRenderer>();
+            _animator = GetComponent<Animator>();
             _playerLocomotion = GetComponent<PlayerLocomotion>();
             _playerCombat = GetComponent<PlayerCombat>();
             _harvestInteraction = GetComponent<PlayerHarvestInteraction>();
             _healthSystem = GetComponent<HealthSystem>();
+
+            if (!useCustomInspectorPoses)
+            {
+                ApplyCalibratedDefaultPoses();
+            }
 
             if (beltSocket != null)
             {
@@ -298,16 +394,68 @@ namespace FindTherLover.Player
         }
 
         /// <summary>
-        /// Dynamically positions the Modular Hand Socket for all 4 character facing views (Front, Back, Left, Right),
-        /// applies Z-depth separation to eliminate 3D billboard Z-fighting during horizontal camera orbits,
-        /// drives procedural Ease-Out Cubic swing arcs, and adjusts 2.5D SortingOrder.
+        /// Pure deterministic mapper converting Animator normalizedTime [0..1] into a clamped discrete frame index [0..frameCount-1].
+        /// </summary>
+        public static int ResolveFrameIndex(float normalizedTime, int frameCount)
+        {
+            if (frameCount <= 1) return 0;
+            float clamped = Mathf.Clamp01(normalizedTime);
+            return Mathf.Clamp(Mathf.FloorToInt(clamped * frameCount), 0, frameCount - 1);
+        }
+
+        /// <summary>
+        /// Pure deterministic frame-by-frame pose evaluator with automatic Left-side horizontal & angular mirroring.
+        /// </summary>
+        public static HandFramePose EvaluateFramePose(HandFramePose[] table, float normalizedTime, bool mirrorHorizontal)
+        {
+            if (table == null || table.Length == 0)
+            {
+                return new HandFramePose(0f, 0f, 0f, 2);
+            }
+
+            int idx = ResolveFrameIndex(normalizedTime, table.Length);
+            HandFramePose raw = table[idx];
+            if (!mirrorHorizontal) return raw;
+
+            return new HandFramePose(-raw.localPosition.x, raw.localPosition.y, -raw.localZAngle, raw.sortingOffset);
+        }
+
+        /// <summary>
+        /// Dynamically positions the Modular Hand Socket for all 4 character facing views (Front, Back, Left, Right).
+        /// During OneHandSlash_Blend (Sword) and OverheadSwing_Blend (Axe/Pickaxe), snaps frame-by-frame to exact
+        /// animated fist coordinates synchronized with Animator normalizedTime; hides socket during Death & EatHeal.
         /// </summary>
         public void UpdateSortingAndFlipping()
         {
             if (_playerLocomotion == null || _playerSpriteRenderer == null || beltSocket == null) return;
 
-            // Hide Modular Hand Socket cleanly while Quene is collapsed in Death animation
-            bool shouldShowSocket = _healthSystem == null || !_healthSystem.IsDead;
+            bool isActionStateSlash = false;
+            bool isActionStateOverhead = false;
+            bool isHiddenAnimState = false;
+            float animNormalizedTime = 0f;
+
+            if (_animator != null && _animator.isActiveAndEnabled && _animator.runtimeAnimatorController != null)
+            {
+                AnimatorStateInfo st = _animator.GetCurrentAnimatorStateInfo(0);
+                int nameHash = st.shortNameHash;
+                animNormalizedTime = st.normalizedTime;
+
+                if (nameHash == StateDeathHash || nameHash == StateEatHealHash)
+                {
+                    isHiddenAnimState = true;
+                }
+                else if (nameHash == StateOneHandSlashHash)
+                {
+                    isActionStateSlash = true;
+                }
+                else if (nameHash == StateOverheadSwingHash)
+                {
+                    isActionStateOverhead = true;
+                }
+            }
+
+            // Hide Modular Hand Socket cleanly while Quene is Dead or Eating/Healing berries
+            bool shouldShowSocket = (_healthSystem == null || !_healthSystem.IsDead) && !isHiddenAnimState;
             if (beltSocket.gameObject.activeSelf != shouldShowSocket)
             {
                 beltSocket.gameObject.SetActive(shouldShowSocket);
@@ -317,17 +465,46 @@ namespace FindTherLover.Player
             Vector2 facing = _playerLocomotion.LastFacingDirection;
             FacingDirection2D facingDir = ResolveFacingDirection(facing);
 
-            // Prevent stale flipX left over from side attacks when walking Front/Back
-            if ((facingDir == FacingDirection2D.Front || facingDir == FacingDirection2D.Back) && _playerSpriteRenderer.flipX)
-            {
-                _playerSpriteRenderer.flipX = false;
-            }
-
             bool isFacingLeft = facingDir == FacingDirection2D.Left;
             bool isFacingBack = facingDir == FacingDirection2D.Back;
             bool isSideProfile = facingDir == FacingDirection2D.Left || facingDir == FacingDirection2D.Right;
+            float dirSign = isFacingLeft ? -1f : 1f;
 
-            // 1. Dynamic 2.5D Sorting Order & Physical Z-depth separation (fixes Z-fighting during camera yaw!)
+            // DynamicBillboard faces away from camera along +Z (LookRotation(camForward)),
+            // so negative local Z is closer to the camera (in front of Quene), positive local Z is behind Quene.
+            float localZ = isFacingBack ? Mathf.Abs(depthLayerZOffset) : -Mathf.Abs(depthLayerZOffset);
+
+            // A. Frame-by-Frame Precision Socket Sync for OneHandSlash (Sword) & OverheadSwing (Axe/Pickaxe)
+            if (isActionStateSlash || isActionStateOverhead)
+            {
+                HandFramePose[] activeTable = isActionStateSlash
+                    ? (facingDir == FacingDirection2D.Back ? slashBackFrames : (isSideProfile ? slashSideFrames : slashFrontFrames))
+                    : (facingDir == FacingDirection2D.Back ? overheadBackFrames : (isSideProfile ? overheadSideFrames : overheadFrontFrames));
+
+                bool mirrorSide = isFacingLeft;
+                HandFramePose pose = EvaluateFramePose(activeTable, animNormalizedTime, mirrorSide);
+                float frameScaleSign = mirrorSide ? -1f : 1f;
+                int frameIdx = ResolveFrameIndex(animNormalizedTime, activeTable != null ? activeTable.Length : 6);
+                // Subtle scale impact punch on active hit frames (F3 & F4)
+                float hitPunch = (frameIdx == 3 || frameIdx == 4) ? swingScalePunch : 1f;
+
+                if (_itemSpriteRenderer != null)
+                {
+                    _itemSpriteRenderer.sortingOrder = _playerSpriteRenderer.sortingOrder + pose.sortingOffset;
+                }
+
+                float poseZ = pose.sortingOffset < 0 ? Mathf.Abs(depthLayerZOffset) : -Mathf.Abs(depthLayerZOffset);
+                beltSocket.localPosition = new Vector3(pose.localPosition.x, pose.localPosition.y, poseZ);
+                beltSocket.localRotation = Quaternion.Euler(0f, 0f, pose.localZAngle);
+                beltSocket.localScale = new Vector3(
+                    Mathf.Abs(initialSocketScale.x) * frameScaleSign * hitPunch,
+                    Mathf.Abs(initialSocketScale.y) * hitPunch,
+                    Mathf.Abs(initialSocketScale.z)
+                );
+                return;
+            }
+
+            // B. Standard 4-Way Idle / Walk / Run Resting Pose (plus fallback procedural swing for non-baked tools)
             if (_itemSpriteRenderer != null)
             {
                 _itemSpriteRenderer.sortingOrder = isFacingBack
@@ -335,7 +512,6 @@ namespace FindTherLover.Player
                     : _playerSpriteRenderer.sortingOrder + 2;
             }
 
-            // 2. Compute current swing progress, angle, forward thrust, and scale punch
             float zAngle = isFacingBack ? idleTiltAngle * 0.6f : idleTiltAngle;
             float reachX = 0f;
             float reachY = 0f;
@@ -345,14 +521,12 @@ namespace FindTherLover.Player
             {
                 float progress = Mathf.Clamp01(_swingElapsed / _activeSwingDuration);
                 zAngle = EvaluateSwingAngle(_activeStartAngle, _activeEndAngle, progress);
-                float punchCurve = Mathf.Sin(progress * Mathf.PI); // Peaks cleanly at mid-swing (0.5)
+                float punchCurve = Mathf.Sin(progress * Mathf.PI);
                 reachX = punchCurve * swingForwardReach;
                 reachY = punchCurve * (isFacingBack ? 0.25f : 0.10f);
                 scaleMult = Mathf.Lerp(1f, swingScalePunch, punchCurve);
             }
 
-            // 3. Select exact 4-way hand anchor offset + local Z separation
-            float dirSign = isFacingLeft ? -1f : 1f;
             Vector2 baseAnchor = facingDir switch
             {
                 FacingDirection2D.Back => handOffsetBack,
@@ -361,11 +535,6 @@ namespace FindTherLover.Player
                 _ => handOffsetRight
             };
 
-            // DynamicBillboard faces away from camera along +Z (LookRotation(camForward)),
-            // so negative local Z is closer to the camera (in front of Quene), positive local Z is behind Quene.
-            float localZ = isFacingBack ? Mathf.Abs(depthLayerZOffset) : -Mathf.Abs(depthLayerZOffset);
-
-            // Mirror X cleanly when facing Left; keep Back hand tucked behind Quene's right side
             float anchoredX = (baseAnchor.x + (isSideProfile ? reachX : reachX * 0.55f)) * dirSign;
             float anchoredY = baseAnchor.y + reachY;
 
@@ -376,6 +545,68 @@ namespace FindTherLover.Player
                 Mathf.Abs(initialSocketScale.y) * scaleMult,
                 Mathf.Abs(initialSocketScale.z)
             );
+        }
+
+        /// <summary>
+        /// Applies pixel-calibrated 6-frame Hand Socket pose tables for Sword OneHandSlash and Axe/Pickaxe OverheadSwing
+        /// so serialized scene instances always start from exact fist coordinates.
+        /// </summary>
+        private void ApplyCalibratedDefaultPoses()
+        {
+            slashFrontFrames = new HandFramePose[]
+            {
+                new HandFramePose(-0.82f, -0.68f,  145f,  2),
+                new HandFramePose(-0.66f, -0.10f,  100f,  2),
+                new HandFramePose(-1.04f,  0.18f,   72f,  2),
+                new HandFramePose( 0.28f, -0.02f,  -38f,  2),
+                new HandFramePose( 0.64f, -0.02f,  -68f,  2),
+                new HandFramePose(-0.82f, -0.68f,  140f,  2)
+            };
+            slashSideFrames = new HandFramePose[]
+            {
+                new HandFramePose( 0.20f, -0.58f,  -20f,  2),
+                new HandFramePose( 0.02f, -0.14f,   32f,  2),
+                new HandFramePose(-0.42f,  0.06f,   95f,  2),
+                new HandFramePose( 0.70f, -0.04f,  -42f,  2),
+                new HandFramePose( 0.66f, -0.56f,  -92f,  2),
+                new HandFramePose( 0.20f, -0.58f,  -20f,  2)
+            };
+            slashBackFrames = new HandFramePose[]
+            {
+                new HandFramePose( 0.74f, -0.78f,  -30f, -1),
+                new HandFramePose( 0.68f, -0.12f,   18f, -1),
+                new HandFramePose( 0.88f,  0.22f,   42f, -1),
+                new HandFramePose(-0.68f, -0.08f,  135f, -1),
+                new HandFramePose( 0.74f, -0.68f,  -85f, -1),
+                new HandFramePose( 0.74f, -0.78f,  -30f, -1)
+            };
+            overheadFrontFrames = new HandFramePose[]
+            {
+                new HandFramePose(-0.82f, -0.42f,   30f,  2),
+                new HandFramePose( 0.00f, -0.35f,   45f,  2),
+                new HandFramePose( 0.00f,  1.70f,   48f,  2),
+                new HandFramePose( 0.00f, -1.10f, -128f,  2),
+                new HandFramePose( 0.00f, -1.42f, -132f,  2),
+                new HandFramePose(-0.82f, -0.42f,   25f,  2)
+            };
+            overheadSideFrames = new HandFramePose[]
+            {
+                new HandFramePose( 0.16f, -0.76f,  -15f,  2),
+                new HandFramePose( 0.44f, -0.40f,   22f,  2),
+                new HandFramePose( 0.34f,  1.55f,   68f,  2),
+                new HandFramePose( 0.78f,  0.06f,  -45f,  2),
+                new HandFramePose( 0.62f, -1.16f, -108f,  2),
+                new HandFramePose( 0.16f, -0.76f,  -15f,  2)
+            };
+            overheadBackFrames = new HandFramePose[]
+            {
+                new HandFramePose( 0.74f, -0.58f,  -15f, -1),
+                new HandFramePose( 0.00f, -0.18f,   40f, -1),
+                new HandFramePose( 0.00f,  1.68f,   48f, -1),
+                new HandFramePose( 0.00f, -0.88f, -118f, -1),
+                new HandFramePose( 0.00f, -1.25f, -130f, -1),
+                new HandFramePose( 0.74f, -0.58f,  -15f, -1)
+            };
         }
 
         private void SyncToolWithHarvestSystem(EquipmentType eqType)

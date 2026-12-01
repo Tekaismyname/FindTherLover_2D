@@ -1,0 +1,325 @@
+fileFormatVersion: 2
+guid: 478d5b2c26c11684986507ef4bdc20ac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -700019368408440429
+    second: Quene_run_fw_l_0
+  - first:
+      213: 4100578517577343907
+    second: Quene_run_fw_l_1
+  - first:
+      213: -408429172368183543
+    second: Quene_run_fw_l_2
+  - first:
+      213: -6878326086158651707
+    second: Quene_run_fw_l_3
+  - first:
+      213: -9061347317651709158
+    second: Quene_run_fw_l_4
+  - first:
+      213: -7757393244927019860
+    second: Quene_run_fw_l_5
+  - first:
+      213: 2587476169789799331
+    second: Quene_run_fw_l_6
+  - first:
+      213: 5430973919645752123
+    second: Quene_run_fw_l_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 40
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quene_run_fw_l_0
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 124
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49596775, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 033c7c315566eb4409198de79f2aa870
+      internalID: -700019368408440429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_run_fw_l_1
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 0
+        width: 126
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49603173, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b692716e06105447b92399ef77adf37
+      internalID: 4100578517577343907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_run_fw_l_2
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 0
+        width: 127
+        height: 260
+      alignment: 9
+      pivot: {x: 0.496063, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acc6d430c1e5ae04bb74987de16a1faa
+      internalID: -408429172368183543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_run_fw_l_3
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 0
+        width: 126
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49603173, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8271eb5e8e1d05489c6439ae84008af
+      internalID: -6878326086158651707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_run_fw_l_4
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 0
+        width: 124
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49596775, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0ede8bba3a118b43bcbef146c550232
+      internalID: -9061347317651709158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_run_fw_l_5
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 0
+        width: 127
+        height: 260
+      alignment: 9
+      pivot: {x: 0.496063, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cc6366e62dbe7140beecc89ede7e40d
+      internalID: -7757393244927019860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_run_fw_l_6
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 0
+        width: 130
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49615383, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78ceda041fa74614f8dd99fae5427e2d
+      internalID: 2587476169789799331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_run_fw_l_7
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 0
+        width: 126
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49603173, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f5fec251661d7f4a82cfa8d87bc171d
+      internalID: 5430973919645752123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0ccd2ef80dcb08e41b1f8bfcc2f177e5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quene_run_fw_l_0: -700019368408440429
+      Quene_run_fw_l_1: 4100578517577343907
+      Quene_run_fw_l_2: -408429172368183543
+      Quene_run_fw_l_3: -6878326086158651707
+      Quene_run_fw_l_4: -9061347317651709158
+      Quene_run_fw_l_5: -7757393244927019860
+      Quene_run_fw_l_6: 2587476169789799331
+      Quene_run_fw_l_7: 5430973919645752123
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

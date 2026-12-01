@@ -1,34 +1,31 @@
 fileFormatVersion: 2
-guid: 1ff4a2a41497e4e438f6cf01ff7eeeb1
+guid: 6c22827134695734784dfaeb1719198b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3703309504993032336
-    second: Quene_run_r_01_0
+      213: 1092889756158433256
+    second: Quene_idle_fw_l_0
   - first:
-      213: -983146698952966748
-    second: Quene_run_r_01_1
+      213: 2227515582359955125
+    second: Quene_idle_fw_l_1
   - first:
-      213: 8030611010252373387
-    second: Quene_run_r_01_2
+      213: -8281710205527138355
+    second: Quene_idle_fw_l_2
   - first:
-      213: 213983260632527404
-    second: Quene_run_r_01_3
+      213: -1791852069791050548
+    second: Quene_idle_fw_l_3
   - first:
-      213: -2795456283772667945
-    second: Quene_run_r_01_4
+      213: -7568823323578969930
+    second: Quene_idle_fw_l_4
   - first:
-      213: 616280879454680672
-    second: Quene_run_r_01_5
+      213: 3098220511647366625
+    second: Quene_idle_fw_l_5
   - first:
-      213: 3678120452705430992
-    second: Quene_run_r_01_6
+      213: 135811816405151047
+    second: Quene_idle_fw_l_6
   - first:
-      213: 2382883784064710900
-    second: Quene_run_r_01_7
-  - first:
-      213: 5670921854801591274
-    second: Quene_run_r_01_8
+      213: 7806344356687405076
+    second: Quene_idle_fw_l_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -75,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 86
+  spritePixelsToUnits: 40
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -96,7 +93,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -124,177 +121,177 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Quene_run_r_01_0
+      name: Quene_idle_fw_l_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 61
         y: 0
-        width: 282
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 97
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 077009d40a33b9cc0800000000000000
-      internalID: -3703309504993032336
+      spriteID: c1c0d12fe06fa3e4682db36c3f395996
+      internalID: 1092889756158433256
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quene_run_r_01_1
+      name: Quene_idle_fw_l_1
       rect:
         serializedVersion: 2
-        x: 278
+        x: 331
         y: 0
-        width: 264
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 97
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4ad7fc649492b52f0800000000000000
-      internalID: -983146698952966748
+      spriteID: 132c2995233957741b7893f21cdce538
+      internalID: 2227515582359955125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quene_run_r_01_2
+      name: Quene_idle_fw_l_2
       rect:
         serializedVersion: 2
-        x: 542
+        x: 601
         y: 0
-        width: 271
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 97
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8dfe637a26727f60800000000000000
-      internalID: 8030611010252373387
+      spriteID: 2d0f3c05328723d488bf449d122668de
+      internalID: -8281710205527138355
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quene_run_r_01_3
+      name: Quene_idle_fw_l_3
       rect:
         serializedVersion: 2
-        x: 813
+        x: 871
         y: 0
-        width: 271
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 97
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c22b1ed44a838f200800000000000000
-      internalID: 213983260632527404
+      spriteID: d1f7638c6bfbd5b47a2d25c6e6046ef6
+      internalID: -1791852069791050548
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quene_run_r_01_4
+      name: Quene_idle_fw_l_4
       rect:
         serializedVersion: 2
-        x: 1084
+        x: 1141
         y: 0
-        width: 271
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 97
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d7b894225b8439d0800000000000000
-      internalID: -2795456283772667945
+      spriteID: 6202e8dcbd4388f45befac9fea5e13de
+      internalID: -7568823323578969930
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quene_run_r_01_5
+      name: Quene_idle_fw_l_5
       rect:
         serializedVersion: 2
-        x: 1355
+        x: 1411
         y: 0
-        width: 271
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 97
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 066f2c5d1387d8800800000000000000
-      internalID: 616280879454680672
+      spriteID: 7d0401a38f318ad44a4d8329b78e49ce
+      internalID: 3098220511647366625
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quene_run_r_01_6
+      name: Quene_idle_fw_l_6
       rect:
         serializedVersion: 2
-        x: 1626
+        x: 1681
         y: 0
-        width: 271
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 97
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0dd2b90701f4b0330800000000000000
-      internalID: 3678120452705430992
+      spriteID: 4f742cbd7b119b341962e397f5cf3507
+      internalID: 135811816405151047
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quene_run_r_01_7
+      name: Quene_idle_fw_l_7
       rect:
         serializedVersion: 2
-        x: 1897
+        x: 1951
         y: 0
-        width: 271
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 97
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49484536, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f837323d24b11120800000000000000
-      internalID: 2382883784064710900
+      spriteID: a3a88b59fd487c044ad23f8a53b2ce38
+      internalID: 7806344356687405076
       vertices: []
       indices: 
       edges: []
@@ -303,7 +300,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ac1320635f1bcfc4e8e9092fcde75bd4
+    spriteID: 8209c272754a06a4984d36a6d6c85278
     internalID: 0
     vertices: []
     indices: 
@@ -311,18 +308,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":271.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      Quene_run_r_01_0: -3703309504993032336
-      Quene_run_r_01_1: -983146698952966748
-      Quene_run_r_01_2: 8030611010252373387
-      Quene_run_r_01_3: 213983260632527404
-      Quene_run_r_01_4: -2795456283772667945
-      Quene_run_r_01_5: 616280879454680672
-      Quene_run_r_01_6: 3678120452705430992
-      Quene_run_r_01_7: 2382883784064710900
+      Quene_idle_fw_l_0: 1092889756158433256
+      Quene_idle_fw_l_1: 2227515582359955125
+      Quene_idle_fw_l_2: -8281710205527138355
+      Quene_idle_fw_l_3: -1791852069791050548
+      Quene_idle_fw_l_4: -7568823323578969930
+      Quene_idle_fw_l_5: 3098220511647366625
+      Quene_idle_fw_l_6: 135811816405151047
+      Quene_idle_fw_l_7: 7806344356687405076
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

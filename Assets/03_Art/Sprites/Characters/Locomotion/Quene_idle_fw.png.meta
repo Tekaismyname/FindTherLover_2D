@@ -5,6 +5,27 @@ TextureImporter:
   - first:
       213: 6809055083727013752
     second: Quene_idle_fw_0
+  - first:
+      213: 7742012829186189054
+    second: Quene_idle_fw_1
+  - first:
+      213: -3849521785419770127
+    second: Quene_idle_fw_2
+  - first:
+      213: 5425165317679874271
+    second: Quene_idle_fw_3
+  - first:
+      213: -5844370294018544770
+    second: Quene_idle_fw_4
+  - first:
+      213: 767037010791270221
+    second: Quene_idle_fw_5
+  - first:
+      213: -3940910122652213871
+    second: Quene_idle_fw_6
+  - first:
+      213: -1339877217431616481
+    second: Quene_idle_fw_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 112
+  spritePixelsToUnits: 40
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -72,7 +93,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -103,19 +124,19 @@ TextureImporter:
       name: Quene_idle_fw_0
       rect:
         serializedVersion: 2
-        x: 29
+        x: 62
         y: 0
-        width: 362
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 96
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 43d847a58ba6429419efdad19f7c4602
+      spriteID: 0a356ae13aefdbd4a8fa4e6179fb9391
       internalID: 6809055083727013752
       vertices: []
       indices: 
@@ -125,20 +146,20 @@ TextureImporter:
       name: Quene_idle_fw_1
       rect:
         serializedVersion: 2
-        x: 380
+        x: 332
         y: 0
-        width: 362
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 96
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c929411a5c7b9e6408cba79bdda6fb0a
-      internalID: 304615756
+      spriteID: 26c116c2ff65df845a890683e15fba00
+      internalID: 7742012829186189054
       vertices: []
       indices: 
       edges: []
@@ -147,20 +168,20 @@ TextureImporter:
       name: Quene_idle_fw_2
       rect:
         serializedVersion: 2
-        x: 728
+        x: 602
         y: 0
-        width: 362
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 96
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 070cc022205442746857fc7332672107
-      internalID: -759965633
+      spriteID: d97bb5daf6a175049b3b5056d9e5599c
+      internalID: -3849521785419770127
       vertices: []
       indices: 
       edges: []
@@ -169,20 +190,20 @@ TextureImporter:
       name: Quene_idle_fw_3
       rect:
         serializedVersion: 2
-        x: 1072
+        x: 872
         y: 0
-        width: 362
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 96
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 37618c9e61f347c4abfe3e1a79271a74
-      internalID: -1338248676
+      spriteID: 083d5e7e72bf3c1498a001aa78f01768
+      internalID: 5425165317679874271
       vertices: []
       indices: 
       edges: []
@@ -191,20 +212,20 @@ TextureImporter:
       name: Quene_idle_fw_4
       rect:
         serializedVersion: 2
-        x: 1427
+        x: 1142
         y: 0
-        width: 362
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 96
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0ebf0b04ea3f68408c7edc46c6638cd
-      internalID: 2015252836
+      spriteID: ec725dcc44708f54d9ed24009fcf07ca
+      internalID: -5844370294018544770
       vertices: []
       indices: 
       edges: []
@@ -213,20 +234,64 @@ TextureImporter:
       name: Quene_idle_fw_5
       rect:
         serializedVersion: 2
-        x: 1779
+        x: 1412
         y: 0
-        width: 362
-        height: 724
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 96
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc18fe52c2aedc444a692e57f77aef16
-      internalID: 1169839972
+      spriteID: 6f3def00c1a0a5f4db07383c80606884
+      internalID: 767037010791270221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_idle_fw_6
+      rect:
+        serializedVersion: 2
+        x: 1682
+        y: 0
+        width: 96
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 951aca746116af149acef87424c130ec
+      internalID: -3940910122652213871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_idle_fw_7
+      rect:
+        serializedVersion: 2
+        x: 1952
+        y: 0
+        width: 96
+        height: 260
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b83556dc1bd16a4aa7702c2ec3e2b82
+      internalID: -1339877217431616481
       vertices: []
       indices: 
       edges: []
@@ -235,7 +300,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 3b0096d65f81ae2439ebedd9b7123b62
+    spriteID: d6952178d1bc93d4284d0125ac497ae2
     internalID: 0
     vertices: []
     indices: 
@@ -243,16 +308,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":362.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
       Quene_idle_fw_0: 6809055083727013752
-      Quene_idle_fw_1: 304615756
-      Quene_idle_fw_2: -759965633
-      Quene_idle_fw_3: -1338248676
-      Quene_idle_fw_4: 2015252836
-      Quene_idle_fw_5: 1169839972
+      Quene_idle_fw_1: 7742012829186189054
+      Quene_idle_fw_2: -3849521785419770127
+      Quene_idle_fw_3: 5425165317679874271
+      Quene_idle_fw_4: -5844370294018544770
+      Quene_idle_fw_5: 767037010791270221
+      Quene_idle_fw_6: -3940910122652213871
+      Quene_idle_fw_7: -1339877217431616481
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -30,6 +30,8 @@ namespace FindTheLover.Player
         private InventorySystem _inventory;
         private HealthSystem _healthSystem;
         private PlayerTorchController _torchController;
+        private Animator _animator;
+        private static readonly int EatHealHash = Animator.StringToHash("EatHeal");
 
         private int _activeSlotIndex = 0;
 
@@ -46,6 +48,7 @@ namespace FindTheLover.Player
             _inventory = GetComponent<InventorySystem>();
             _healthSystem = GetComponent<HealthSystem>();
             _torchController = GetComponent<PlayerTorchController>();
+            _animator = GetComponent<Animator>();
         }
 
         private void Start()
@@ -134,6 +137,10 @@ namespace FindTheLover.Player
             if (_inventory.RemoveItem(_consumableHealItem, 1))
             {
                 _healthSystem.Heal(_consumableHealAmount);
+                if (_animator != null)
+                {
+                    _animator.SetTrigger(EatHealHash);
+                }
                 FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnDamage(_consumableHealAmount, transform.position + Vector3.up * 1.4f, FindTheLover.UI.Data.DamagePopupStyle.Heal);
                 OnHotbarChanged?.Invoke(_activeSlotIndex);
                 return true;
