@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using FindTheLover.Equipment.Data;
+using FindTherLover.Player;
 
 namespace FindTheLover.Player
 {
@@ -14,14 +16,15 @@ namespace FindTheLover.Player
     }
 
     /// <summary>
-    /// Logic & Presentation Layer: Manages the 40-second burn decay of the player's torch,
-    /// flame type transitions (Normal vs Soul Flame), and dynamic light/color feedback.
+    /// Logic & Presentation Layer: Manages the burn decay of the player's torch (55s balanced for Zone 2),
+    /// flame type transitions (Normal vs Soul Flame), and dynamic light/color feedback strictly scoped
+    /// to the equipped Torch visual (never tinting Sword, Axe, or Pickaxe sprites).
     /// </summary>
     public class PlayerTorchController : MonoBehaviour
     {
         [Header("Torch Decay Configuration")]
-        [Tooltip("Maximum burn duration in seconds when fully lit (GDD: 40 seconds)")]
-        [SerializeField] private float maxBurnDuration = 40.0f;
+        [Tooltip("Maximum burn duration in seconds when fully lit (balanced at 55s for 115m Zone 2 relay)")]
+        [SerializeField] private float maxBurnDuration = 55.0f;
 
         [Tooltip("Whether the torch starts lit when entering the scene")]
         [SerializeField] private bool startLit = true;
@@ -42,13 +45,42 @@ namespace FindTheLover.Player
         // Runtime state
         private TorchFlameType _currentFlameType = TorchFlameType.Unlit;
         private float _remainingBurnTime = 0f;
-        private float _baseMaxBurnDuration = 40.0f;
+        private float _baseMaxBurnDuration = 55.0f;
         private Light _torchLight;
         private SpriteRenderer _torchSpriteRenderer;
+        private PlayerEquipment _playerEquipment;
 
         private void Awake()
         {
+            // Ensure legacy serialized 40s scenes receive the balanced 55s Zone 2 minimum
+            if (maxBurnDuration < 55f) maxBurnDuration = 55f;
             _baseMaxBurnDuration = maxBurnDuration;
+            _playerEquipment = GetComponent<PlayerEquipment>();
+        }
+
+        private void OnEnable()
+        {
+            if (_playerEquipment != null)
+            {
+                _playerEquipment.OnEquipmentChanged += HandleEquipmentChanged;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_playerEquipment != null)
+            {
+                _playerEquipment.OnEquipmentChanged -= HandleEquipmentChanged;
+            }
+        }
+
+        private void HandleEquipmentChanged(EquipmentItemDataSO newEquip)
+        {
+            // Invalidate cached socket references so switching to Sword/Axe/Pickaxe NEVER inherits torch tint!
+            _torchLight = null;
+            _torchSpriteRenderer = null;
+            RefreshSocketVisualReferences();
+            UpdateVisualFeedback();
         }
 
         /// <summary>
@@ -94,6 +126,9 @@ namespace FindTheLover.Player
 
         private void Update()
         {
+            // Never burn torch fuel while player is in Main Menu, Intro Cutscene, Pause Menu, or Game Over
+            if (FindTheLover.UI.GameModalState.IsWorldClockPaused) return;
+
             // Automatically refill torch when standing inside the main Campfire Sanctuary
             if (Environment.CampfireSanctuary.Instance != null &&
                 Environment.CampfireSanctuary.Instance.IsPositionInSanctuary(transform.position))
@@ -193,10 +228,18 @@ namespace FindTheLover.Player
         }
 
         /// <summary>
-        /// Locates the Point Light and SpriteRenderer inside the Belt_Socket equipment instance.
+        /// Locates the Point Light and SpriteRenderer strictly when the Torch equipment is actively held,
+        /// preventing torch tinting from ever overwriting Sword, Axe, or Pickaxe material colors!
         /// </summary>
         private void RefreshSocketVisualReferences()
         {
+            bool isHoldingTorch = _playerEquipment == null || _playerEquipment.CurrentEquipmentType == EquipmentType.Torch;
+            if (!isHoldingTorch)
+            {
+                _torchSpriteRenderer = null;
+                return;
+            }
+
             if (_torchLight != null && _torchSpriteRenderer != null) return;
 
             Transform belt = transform.Find("Belt_Socket");
@@ -216,6 +259,7 @@ namespace FindTheLover.Player
             RefreshSocketVisualReferences();
 
             bool lit = IsFlameActive;
+            bool isHoldingTorch = _playerEquipment == null || _playerEquipment.CurrentEquipmentType == EquipmentType.Torch;
             Color targetColor = (_currentFlameType == TorchFlameType.SoulFlame) ? soulFlameColor : normalFlameColor;
 
             if (_torchLight != null)
@@ -230,9 +274,10 @@ namespace FindTheLover.Player
                 }
             }
 
-            if (_torchSpriteRenderer != null)
+            // Strictly tint sprite ONLY when the active Belt_Socket item is actually the Torch
+            if (isHoldingTorch && _torchSpriteRenderer != null)
             {
-                _torchSpriteRenderer.color = lit ? targetColor : new Color(0.35f, 0.35f, 0.35f, 1.0f);
+                _torchSpriteRenderer.color = lit ? targetColor : new Color(0.42f, 0.42f, 0.42f, 1.0f);
             }
         }
     }

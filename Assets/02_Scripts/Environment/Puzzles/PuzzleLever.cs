@@ -91,6 +91,7 @@ namespace FindTheLover.Environment.Puzzles
             {
                 interactAction.action.Disable();
             }
+            FindTheLover.UI.InteractPromptUI.HidePrompt(this);
         }
 
         private void Update()
@@ -130,17 +131,25 @@ namespace FindTheLover.Environment.Puzzles
             if (inRange != isPlayerInRange)
             {
                 isPlayerInRange = inRange;
+                bool canUse = isPlayerInRange && (isReusable || !isActivated);
                 if (interactPrompt != null)
                 {
-                    // Only show prompt if lever can still be used
-                    interactPrompt.SetActive(isPlayerInRange && (isReusable || !isActivated));
+                    interactPrompt.SetActive(canUse);
+                }
+                if (canUse)
+                {
+                    FindTheLover.UI.InteractPromptUI.ShowPrompt(this, "[E] PULL ANCIENT LEVER", new Color(1.0f, 0.85f, 0.30f, 1f));
+                }
+                else
+                {
+                    FindTheLover.UI.InteractPromptUI.HidePrompt(this);
                 }
             }
         }
 
         private void HandleInput()
         {
-            if (!isPlayerInRange) return;
+            if (!isPlayerInRange || FindTheLover.UI.GameModalState.IsAnyModalBlockingGameplay) return;
             if (!isReusable && isActivated) return;
 
             bool wasPressed = false;

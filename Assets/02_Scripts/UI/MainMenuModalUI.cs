@@ -265,7 +265,7 @@ namespace FindTheLover.UI
                 Transform ch = hudCanvas.transform.GetChild(i);
                 string n = ch.name;
                 if (n == "MainMenu_Root" || n == "IntroCutscene_Root" || n == "SurvivalFlowUI_Root" ||
-                    n == "CraftingModal_Root" || n == "AugmentSelectionModal_Root")
+                    n == "CraftingModal_Root" || n == "AugmentSelectionModal_Root" || n == "InteractPrompt_Root")
                 {
                     continue;
                 }

@@ -72,9 +72,10 @@ namespace FindTheLover.Environment.Hazards
 
         private void Update()
         {
+            if (FindTheLover.UI.GameModalState.IsWorldClockPaused) return;
             if (_playerHealth == null || _playerHealth.IsDead || _playerTransform == null)
                 return;
-            // check if player is protected by an active torch Or a safe sanctuary light
+            // Check if player is protected by an active torch or a safe sanctuary light
             if (IsPlayerProtectedFromGas(_playerTransform.position))
             {
                 // Reset poison build-up while protected by fire
@@ -82,12 +83,20 @@ namespace FindTheLover.Environment.Hazards
                 return;
             }
 
-            // player is unprotected in the dark gas -> accumulate poison tick timer 
+            // Player is unprotected in the dark gas -> accumulate poison tick timer
             _tickTimer += Time.deltaTime;
             if (_tickTimer >= tickInterval)
             {
                 _tickTimer -= tickInterval;
                 _playerHealth.TakeDamage(damagePerTick, _playerTransform.position, Vector3.up);
+                FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnDamage(
+                    damagePerTick,
+                    _playerTransform.position + Vector3.up * 1.4f,
+                    FindTheLover.UI.Data.DamagePopupStyle.PlayerHurt);
+                FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnText(
+                    "TOXIC GAS! [4] TORCH!",
+                    _playerTransform.position + Vector3.up * 2.1f,
+                    FindTheLover.UI.Data.DamagePopupStyle.Blocked);
                 Debug.Log($"<color=lime>[PoisonGasZone] Toxic gas dealt {damagePerTick} damage! Light your torch quickly!</color>");
             }
         }
@@ -97,16 +106,16 @@ namespace FindTheLover.Environment.Hazards
         /// </summary>
         public bool IsPlayerProtectedFromGas(Vector3 playerPosition)
         {
-            //1. protected if holding a burn torch (Normal flame or soul flame)
+            // 1. Protected if holding a burning torch (Normal flame or Soul flame)
             if (_playerTorch != null && _playerTorch.IsFlameActive)
             {
                 return true;
             }
 
-            //2. protected if standing inside the main Campfire Sanctuary
+            // 2. Protected if standing inside the main Campfire Sanctuary
             if (CampfireSanctuary.Instance != null && CampfireSanctuary.Instance.IsPositionInSanctuary(playerPosition))
             {
-                return false;
+                return true;
             }
 
             // 3. Protected if standing inside the safe radius of any lit Ancient Brazier

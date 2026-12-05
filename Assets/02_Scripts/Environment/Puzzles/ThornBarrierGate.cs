@@ -43,9 +43,18 @@ namespace FindTheLover.Environment.Puzzles
             _initialScale = transform.localScale;
         }
 
+        private void OnDisable()
+        {
+            FindTheLover.UI.InteractPromptUI.HidePrompt(this);
+        }
+
         private void Update()
         {
-            if (_isBurned || _isBurning) return;
+            if (_isBurned || _isBurning)
+            {
+                FindTheLover.UI.InteractPromptUI.HidePrompt(this);
+                return;
+            }
 
             EnsurePlayerReference();
             if (_playerTransform == null || _playerTorch == null) return;
@@ -54,9 +63,25 @@ namespace FindTheLover.Environment.Puzzles
             Vector2 playerXZ = new Vector2(_playerTransform.position.x, _playerTransform.position.z);
             float distXZ = Vector2.Distance(gateXZ, playerXZ);
 
-            if (distXZ <= interactRadius && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+            bool inRange = distXZ <= interactRadius && !FindTheLover.UI.GameModalState.IsAnyModalBlockingGameplay;
+            if (inRange)
             {
-                TryBurnBarrier(_playerTorch);
+                string prompt = _playerTorch.HasSoulFlame
+                    ? "[E] BURN THORN BARRIER (SOUL FLAME)"
+                    : "SEALED — NEED CYAN SOUL FLAME!";
+                Color accent = _playerTorch.HasSoulFlame
+                    ? new Color(0.15f, 0.95f, 1.0f, 1f)
+                    : new Color(0.95f, 0.35f, 0.30f, 1f);
+                FindTheLover.UI.InteractPromptUI.ShowPrompt(this, prompt, accent);
+
+                if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                {
+                    TryBurnBarrier(_playerTorch);
+                }
+            }
+            else
+            {
+                FindTheLover.UI.InteractPromptUI.HidePrompt(this);
             }
         }
 

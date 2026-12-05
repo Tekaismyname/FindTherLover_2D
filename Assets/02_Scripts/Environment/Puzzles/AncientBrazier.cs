@@ -87,6 +87,7 @@ namespace FindTheLover.Environment.Puzzles
         private void OnDisable()
         {
             ActiveBraziers.Remove(this);
+            FindTheLover.UI.InteractPromptUI.HidePrompt(this);
         }
 
         private void Update()
@@ -109,10 +110,33 @@ namespace FindTheLover.Environment.Puzzles
                 }
             }
 
-            // 2. Check interaction key E within interactRadius
-            if (distXZ <= interactRadius && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+            // 2. Contextual [E] interact prompt & guarded interaction input
+            bool inInteractRange = distXZ <= interactRadius && !FindTheLover.UI.GameModalState.IsAnyModalBlockingGameplay;
+            if (inInteractRange)
             {
-                TryInteract(_playerTorch);
+                if (brazierRole == BrazierRole.SoulFlameAltar)
+                {
+                    FindTheLover.UI.InteractPromptUI.ShowPrompt(this, "[E] CLAIM CYAN SOUL FLAME", new Color(0.15f, 0.95f, 1.0f, 1f));
+                }
+                else if (!_isLit)
+                {
+                    string msg = _playerTorch.IsFlameActive ? "[E] LIGHT ANCIENT BRAZIER" : "NEED LIT TORCH [4] TO LIGHT";
+                    Color col = _playerTorch.IsFlameActive ? new Color(1.0f, 0.72f, 0.25f, 1f) : new Color(0.95f, 0.35f, 0.30f, 1f);
+                    FindTheLover.UI.InteractPromptUI.ShowPrompt(this, msg, col);
+                }
+                else
+                {
+                    FindTheLover.UI.InteractPromptUI.ShowPrompt(this, "[E] REFILL TORCH FLAME", new Color(1.0f, 0.78f, 0.32f, 1f));
+                }
+
+                if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                {
+                    TryInteract(_playerTorch);
+                }
+            }
+            else
+            {
+                FindTheLover.UI.InteractPromptUI.HidePrompt(this);
             }
 
             // 3. Subtle flame light flicker when lit
@@ -135,6 +159,10 @@ namespace FindTheLover.Environment.Puzzles
                 playerTorch.IgniteSoulFlame();
                 PlayIgniteAudio();
                 OnBrazierIgnited?.Invoke();
+                FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnText(
+                    "SOUL FLAME ACQUIRED!",
+                    transform.position + Vector3.up * 2.2f,
+                    FindTheLover.UI.Data.DamagePopupStyle.Heal);
                 Debug.Log($"<color=cyan>[AncientBrazier] {gameObject.name} bestowed the SOUL FLAME upon Player!</color>");
                 return true;
             }
@@ -147,14 +175,22 @@ namespace FindTheLover.Environment.Puzzles
                 {
                     _isLit = true;
                     ApplyVisualState();
-                    playerTorch.IgniteNormalFlame(); // Also top up player's torch to full 40s
+                    playerTorch.IgniteNormalFlame(); // Also top up player's torch to full duration
                     PlayIgniteAudio();
                     OnBrazierIgnited?.Invoke();
+                    FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnText(
+                        "BRAZIER LIT!",
+                        transform.position + Vector3.up * 2.0f,
+                        FindTheLover.UI.Data.DamagePopupStyle.Critical);
                     Debug.Log($"<color=yellow>[AncientBrazier] {gameObject.name} IGNITED permanently! Safe zone active.</color>");
                     return true;
                 }
                 else
                 {
+                    FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnText(
+                        "TORCH UNLIT!",
+                        transform.position + Vector3.up * 2.0f,
+                        FindTheLover.UI.Data.DamagePopupStyle.Blocked);
                     Debug.LogWarning($"[AncientBrazier] Cannot light {gameObject.name} because your torch is extinguished!");
                     return false;
                 }
@@ -164,6 +200,10 @@ namespace FindTheLover.Environment.Puzzles
                 // Brazier is already lit -> re-ignite or refill player's extinguished torch!
                 playerTorch.IgniteNormalFlame();
                 PlayIgniteAudio();
+                FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnText(
+                    "TORCH REFILLED!",
+                    transform.position + Vector3.up * 2.0f,
+                    FindTheLover.UI.Data.DamagePopupStyle.Heal);
                 Debug.Log($"<color=yellow>[AncientBrazier] Re-ignited player's torch from {gameObject.name}!</color>");
                 return true;
             }

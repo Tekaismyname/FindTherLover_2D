@@ -46,6 +46,9 @@ namespace FindTheLover.UI
 
         private bool _isRaidAlertVisible;
         private bool _isCalamityAlert;
+        private int _lastDisplayedDay = -1;
+        private int _lastDisplayedSecond = -1;
+        private bool _lastDisplayedIsNight;
 
         private void Start()
         {
@@ -98,27 +101,39 @@ namespace FindTheLover.UI
             DayNightCycleManager cycle = DayNightCycleManager.Instance;
             if (cycle == null) return;
 
-            int targetDays = NightRaidDirector.Instance != null ? NightRaidDirector.Instance.TargetSurvivalDays : 20;
-
-            if (_dayCounterText != null)
-            {
-                _dayCounterText.text = $"DAY {cycle.CurrentDay} / {targetDays}";
-            }
-
-            float secondsLeft = cycle.GetSecondsUntilNextPhase();
-            int mins = Mathf.FloorToInt(secondsLeft / 60f);
-            int secs = Mathf.FloorToInt(secondsLeft % 60f);
-
-            if (_phaseCountdownText != null)
-            {
-                string phaseLabel = cycle.IsNight ? "DAWN IN" : "NIGHT IN";
-                _phaseCountdownText.text = $"{phaseLabel} {mins:00}:{secs:00}";
-            }
-
             if (_phaseProgressBar != null)
             {
                 _phaseProgressBar.fillAmount = cycle.NormalizedTime;
                 _phaseProgressBar.color = cycle.IsNight ? _nightBarColor : _dayBarColor;
+            }
+
+            int currentDay = cycle.CurrentDay;
+            if (currentDay != _lastDisplayedDay)
+            {
+                _lastDisplayedDay = currentDay;
+                int targetDays = NightRaidDirector.Instance != null ? NightRaidDirector.Instance.TargetSurvivalDays : 20;
+                if (_dayCounterText != null)
+                {
+                    _dayCounterText.text = $"DAY {currentDay} / {targetDays}";
+                }
+            }
+
+            // Zero-GC optimization: only rebuild countdown string when whole second or phase flips (1x/sec vs 60x/sec)
+            float secondsLeft = cycle.GetSecondsUntilNextPhase();
+            int totalWholeSecs = Mathf.FloorToInt(secondsLeft);
+            if (totalWholeSecs != _lastDisplayedSecond || cycle.IsNight != _lastDisplayedIsNight)
+            {
+                _lastDisplayedSecond = totalWholeSecs;
+                _lastDisplayedIsNight = cycle.IsNight;
+
+                int mins = totalWholeSecs / 60;
+                int secs = totalWholeSecs % 60;
+
+                if (_phaseCountdownText != null)
+                {
+                    string phaseLabel = cycle.IsNight ? "DAWN IN" : "NIGHT IN";
+                    _phaseCountdownText.text = $"{phaseLabel} {mins:00}:{secs:00}";
+                }
             }
         }
 
