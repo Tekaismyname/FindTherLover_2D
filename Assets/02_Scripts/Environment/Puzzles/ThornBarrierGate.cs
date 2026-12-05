@@ -71,6 +71,10 @@ namespace FindTheLover.Environment.Puzzles
             if (!playerTorch.HasSoulFlame)
             {
                 Debug.LogWarning("<color=orange>[ThornBarrierGate] Normal fire cannot burn these ancient cursed thorns! Find the Cyan SOUL FLAME!</color>");
+                FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnText(
+                    "NEED SOUL FLAME!",
+                    transform.position + Vector3.up * 2.2f,
+                    FindTheLover.UI.Data.DamagePopupStyle.Blocked);
                 return false;
             }
 

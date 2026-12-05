@@ -64,7 +64,7 @@ namespace FindTheLover.Environment
 
         private void Awake()
         {
-            if (Instance != null && Instance != deathInstanceCheck(this))
+            if (Instance != null && Instance != this)
             {
                 Destroy(gameObject);
                 return;
@@ -72,11 +72,9 @@ namespace FindTheLover.Environment
             Instance = this;
         }
 
-        private bool deathInstanceCheck(DayNightCycleManager target) => Instance != target;
-
         private void Start()
         {
-            // Enable Unity global redering
+            // Enable Unity global rendering
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
 
@@ -86,6 +84,9 @@ namespace FindTheLover.Environment
         private void Update()
         {
             if (_config == null || _config.dayDurationInSeconds <= 0f) return;
+
+            // Hold world clock while sitting in Main Menu, Intro Cutscene, Pause Menu, or Game Over
+            if (FindTheLover.UI.GameModalState.IsWorldClockPaused) return;
 
             // Advance normalized time propotionally to delta time
             float timeStep = Time.deltaTime / _config.dayDurationInSeconds;

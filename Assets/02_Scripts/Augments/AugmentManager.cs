@@ -56,7 +56,9 @@ namespace FindTheLover.Augments
         private void Update()
         {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (_enableDebugOfferHotkey && !_isSelectionPending && Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
+            if (_enableDebugOfferHotkey && !_isSelectionPending &&
+                !FindTheLover.UI.GameModalState.IsAnyModalBlockingGameplay &&
+                Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
             {
                 OfferAugmentSelection(null);
             }

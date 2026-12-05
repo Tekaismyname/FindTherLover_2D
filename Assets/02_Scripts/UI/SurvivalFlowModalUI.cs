@@ -37,8 +37,6 @@ namespace FindTheLover.UI
 
         private HealthSystem _playerHealth;
         private PlayerRespawnController _respawnController;
-        private AugmentSelectionModalUI _augmentModal;
-        private CraftingModalUI _craftingModal;
 
         private bool _isPaused;
         private bool _isGameOverOpen;
@@ -63,6 +61,8 @@ namespace FindTheLover.UI
             UnbindButtons();
             if (_playerHealth != null) _playerHealth.OnDeath -= HandlePlayerDeath;
             if (_isPaused || _isGameOverOpen) Time.timeScale = 1f;
+            GameModalState.IsPauseMenuOpen = false;
+            GameModalState.IsGameOverOpen = false;
         }
 
         private void Update()
@@ -71,19 +71,7 @@ namespace FindTheLover.UI
             if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
 
             // Do not open Pause Menu on top of Main Menu, Intro Cutscene, Crafting Forge, or TFT Augment Selection
-            if ((MainMenuModalUI.Instance != null && MainMenuModalUI.Instance.IsOpen) ||
-                (IntroCutsceneController.Instance != null && IntroCutsceneController.Instance.IsPlaying))
-            {
-                return;
-            }
-
-            if (_augmentModal == null) _augmentModal = Object.FindAnyObjectByType<AugmentSelectionModalUI>(FindObjectsInactive.Include);
-            if (_craftingModal == null) _craftingModal = Object.FindAnyObjectByType<CraftingModalUI>(FindObjectsInactive.Include);
-
-            if ((_augmentModal != null && _augmentModal.IsOpen) || (_craftingModal != null && _craftingModal.IsOpen))
-            {
-                return;
-            }
+            if (!GameModalState.CanOpenPauseMenu()) return;
 
             if (_isPaused) ResumeGame();
             else OpenPauseMenu();
@@ -91,9 +79,10 @@ namespace FindTheLover.UI
 
         public void OpenPauseMenu()
         {
-            if (_pauseBackdrop == null || _isGameOverOpen) return;
+            if (_pauseBackdrop == null || _isGameOverOpen || !GameModalState.CanOpenPauseMenu()) return;
 
             _isPaused = true;
+            GameModalState.IsPauseMenuOpen = true;
             _pauseBackdrop.SetActive(true);
             RefreshSummaryText(_pauseStatsText);
             if (_pauseFeedbackText != null) _pauseFeedbackText.text = string.Empty;
@@ -108,6 +97,7 @@ namespace FindTheLover.UI
         public void ResumeGame()
         {
             _isPaused = false;
+            GameModalState.IsPauseMenuOpen = false;
             if (_pauseBackdrop != null) _pauseBackdrop.SetActive(false);
 
             Time.timeScale = 1f;
@@ -120,9 +110,11 @@ namespace FindTheLover.UI
             if (_gameOverBackdrop == null) return;
 
             _isPaused = false;
+            GameModalState.IsPauseMenuOpen = false;
             if (_pauseBackdrop != null) _pauseBackdrop.SetActive(false);
 
             _isGameOverOpen = true;
+            GameModalState.IsGameOverOpen = true;
             _gameOverBackdrop.SetActive(true);
             RefreshSummaryText(_gameOverStatsText);
 
@@ -136,6 +128,7 @@ namespace FindTheLover.UI
         public void CloseGameOverScreen()
         {
             _isGameOverOpen = false;
+            GameModalState.IsGameOverOpen = false;
             if (_gameOverBackdrop != null) _gameOverBackdrop.SetActive(false);
             Time.timeScale = 1f;
             Cursor.lockState = _prevCursorLock;
@@ -177,16 +170,21 @@ namespace FindTheLover.UI
         {
             if (GameDataManager.Instance != null)
             {
-                Time.timeScale = 1f;
+                // Verify save exists before unpausing so failed load NEVER unfreezes TimeScale behind Pause Menu
                 bool ok = GameDataManager.Instance.LoadFromDisk();
                 if (ok)
                 {
+                    Time.timeScale = 1f;
                     CloseGameOverScreen();
                     ResumeGame();
                 }
-                else if (_pauseFeedbackText != null)
+                else
                 {
-                    _pauseFeedbackText.text = "<color=#FFAA44>NO SAVE FILE FOUND YET.</color>";
+                    if (_isPaused || _isGameOverOpen) Time.timeScale = 0f;
+                    if (_pauseFeedbackText != null)
+                    {
+                        _pauseFeedbackText.text = "<color=#FFAA44>NO SAVE FILE FOUND YET.</color>";
+                    }
                 }
             }
         }

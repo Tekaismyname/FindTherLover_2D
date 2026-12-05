@@ -43,6 +43,9 @@ namespace FindTheLover.Combat
         {
             if (duration <= 0f) return;
 
+            // Never override Time.timeScale while a Pause, Game Over, or Augment modal owns time control
+            if (!FindTheLover.UI.GameModalState.ShouldRestoreTimeScaleAfterHitStop()) return;
+
             // Cancel any pending unfreeze to smoothly extend or refresh hit stop
             if (_hitStopCoroutine != null)
             {
@@ -51,15 +54,19 @@ namespace FindTheLover.Combat
 
             _hitStopCoroutine = StartCoroutine(HitStopRoutine(duration));
         }
-        
+
         private IEnumerator HitStopRoutine(float duration)
         {
             Time.timeScale = 0f;
 
-            // WaitForSecondRealtime continues ticking even when Time.timeScale is 0
+            // WaitForSecondsRealtime continues ticking even when Time.timeScale is 0
             yield return new WaitForSecondsRealtime(duration);
 
-            Time.timeScale = 1f;
+            // Guard restoration so opening Pause/Augment during HitStop is NEVER accidentally unpaused!
+            if (FindTheLover.UI.GameModalState.ShouldRestoreTimeScaleAfterHitStop())
+            {
+                Time.timeScale = 1f;
+            }
             _hitStopCoroutine = null;
         }
     }

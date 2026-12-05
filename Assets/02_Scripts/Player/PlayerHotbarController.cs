@@ -58,6 +58,8 @@ namespace FindTheLover.Player
 
         private void Update()
         {
+            // Block hotbar keys (1-5) & scroll wheel whenever Main Menu, Cutscene, Pause, Crafting, or TFT Augment modal is open
+            if (FindTheLover.UI.GameModalState.IsAnyModalBlockingGameplay) return;
             if (Keyboard.current == null) return;
 
             if (Keyboard.current.digit1Key.wasPressedThisFrame) SelectSlot(0);

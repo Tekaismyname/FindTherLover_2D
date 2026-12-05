@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 namespace FindTheLover.Combat
 {
     /// <summary>
-    /// Debug testing utility to simulate damage and healing using keyboard keys.
-    /// Press K to take 20 damage, Press H to heal 20 health.
+    /// Debug testing utility to simulate damage and healing using non-conflicting function keys.
+    /// Press F7 to take 20 damage, Press F8 to heal 20 health (Editor & Development Builds only).
     /// </summary>
     public class HealthTestInput : MonoBehaviour
     {
@@ -23,16 +23,16 @@ namespace FindTheLover.Combat
         private void Update()
         {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (_healthSystem == null) return;
+            if (_healthSystem == null || FindTheLover.UI.GameModalState.IsAnyModalBlockingGameplay) return;
 
-            // Press K: Simulate taking 20 damage (Editor & Development Builds only)
-            if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
+            // Press F7: Simulate taking 20 damage (replaces K to eliminate collision with AugmentManager QA hotkey)
+            if (Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame)
             {
                 _healthSystem.TakeDamage(20f, transform.position, Vector3.back);
             }
 
-            // Press H: Simulate healing 20 health (Editor & Development Builds only)
-            if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+            // Press F8: Simulate healing 20 health (Editor & Development Builds only)
+            if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame)
             {
                 _healthSystem.Heal(20f);
             }

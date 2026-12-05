@@ -77,7 +77,9 @@ namespace FindTheLover.Environment
         private void Update()
         {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (_enableRuntimeRandomizeHotkey && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+            if (_enableRuntimeRandomizeHotkey &&
+                !FindTheLover.UI.GameModalState.IsAnyModalBlockingGameplay &&
+                Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
             {
                 RegenerateWithRandomSeed();
             }

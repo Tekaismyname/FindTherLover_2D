@@ -70,6 +70,10 @@ namespace FindTheLover.UI
         private void OnDestroy()
         {
             UnbindButtons();
+            if (Instance == this)
+            {
+                GameModalState.IsMainMenuOpen = false;
+            }
         }
 
         private void LateUpdate()
@@ -92,6 +96,7 @@ namespace FindTheLover.UI
         public void OpenMainMenu()
         {
             _isOpen = true;
+            GameModalState.IsMainMenuOpen = true;
             if (_menuRootPanel != null) _menuRootPanel.SetActive(true);
             if (_controlsPanel != null) _controlsPanel.SetActive(false);
 
@@ -112,6 +117,7 @@ namespace FindTheLover.UI
         public void CloseMainMenu()
         {
             _isOpen = false;
+            GameModalState.IsMainMenuOpen = false;
             if (_menuRootPanel != null) _menuRootPanel.SetActive(false);
             if (_controlsPanel != null) _controlsPanel.SetActive(false);
         }
@@ -243,6 +249,9 @@ namespace FindTheLover.UI
 
             var camLook = Object.FindAnyObjectByType<CameraLookController>();
             if (camLook != null) camLook.enabled = enabled;
+
+            var hotbar = Object.FindAnyObjectByType<FindTheLover.Player.PlayerHotbarController>();
+            if (hotbar != null) hotbar.enabled = enabled;
         }
 
         public static void SetGameplayHudVisible(bool visible)

@@ -58,6 +58,7 @@ namespace FindTheLover.UI
 
             if (_isOpen)
             {
+                GameModalState.IsAugmentModalOpen = false;
                 Time.timeScale = 1f;
             }
         }
@@ -88,8 +89,10 @@ namespace FindTheLover.UI
             if (_modalRootPanel == null || _cardSlots == null) return;
 
             _isOpen = true;
+            GameModalState.IsAugmentModalOpen = true;
             _popProgress = 0f;
             _modalRootPanel.SetActive(true);
+            MainMenuModalUI.SetGameplayControlsEnabled(false);
 
             if (_cardsContainer != null)
             {
@@ -133,9 +136,15 @@ namespace FindTheLover.UI
         private void CloseModal()
         {
             _isOpen = false;
+            GameModalState.IsAugmentModalOpen = false;
             if (_modalRootPanel != null)
             {
                 _modalRootPanel.SetActive(false);
+            }
+
+            if (!GameModalState.IsAnyModalBlockingGameplay)
+            {
+                MainMenuModalUI.SetGameplayControlsEnabled(true);
             }
 
             Time.timeScale = 1f;

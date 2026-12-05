@@ -67,6 +67,7 @@ namespace FindTheLover.UI
         private void OnDestroy()
         {
             if (_skipButton != null) _skipButton.onClick.RemoveListener(RequestSkipAll);
+            if (Instance == this) GameModalState.IsCutscenePlaying = false;
         }
 
         private void Update()
@@ -92,6 +93,7 @@ namespace FindTheLover.UI
             _skipRequested = false;
             _advanceSlideRequested = false;
             _isPlaying = true;
+            GameModalState.IsCutscenePlaying = true;
             _activeRoutine = StartCoroutine(RunFullOpeningSequenceRoutine());
         }
 
@@ -240,6 +242,7 @@ namespace FindTheLover.UI
             if (_fadeOverlayGroup != null) _fadeOverlayGroup.alpha = 0f;
 
             _isPlaying = false;
+            GameModalState.IsCutscenePlaying = false;
             MainMenuModalUI.SetGameplayHudVisible(true);
             MainMenuModalUI.SetGameplayControlsEnabled(true);
             Cursor.lockState = CursorLockMode.Locked;

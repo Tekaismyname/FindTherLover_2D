@@ -49,6 +49,11 @@ namespace FindTheLover.UI
         {
             if (_closeButton != null) _closeButton.onClick.RemoveListener(CloseModal);
             if (_playerInventory != null) _playerInventory.OnInventoryChanged -= HandleInventoryChanged;
+            if (_isOpen)
+            {
+                GameModalState.IsCraftingOpen = false;
+                MainMenuModalUI.SetGameplayControlsEnabled(true);
+            }
         }
 
         private void Update()
@@ -57,8 +62,14 @@ namespace FindTheLover.UI
 
             if (Keyboard.current.cKey.wasPressedThisFrame)
             {
-                if (_isOpen) CloseModal();
-                else OpenModal();
+                if (_isOpen)
+                {
+                    CloseModal();
+                }
+                else if (GameModalState.CanOpenCraftingModal())
+                {
+                    OpenModal();
+                }
             }
             else if (_isOpen && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
@@ -68,12 +79,16 @@ namespace FindTheLover.UI
 
         public void OpenModal()
         {
-            if (_modalRootPanel == null) return;
+            if (_modalRootPanel == null || _isOpen || !GameModalState.CanOpenCraftingModal()) return;
             LocatePlayerComponents();
 
             _isOpen = true;
+            GameModalState.IsCraftingOpen = true;
             _modalRootPanel.SetActive(true);
             RebuildRecipeList();
+
+            // Suspend movement, melee attacks, camera orbit, and hotbar while interacting with Crafting UI
+            MainMenuModalUI.SetGameplayControlsEnabled(false);
 
             _prevCursorLock = Cursor.lockState;
             _prevCursorVisible = Cursor.visible;
@@ -83,8 +98,16 @@ namespace FindTheLover.UI
 
         public void CloseModal()
         {
+            if (!_isOpen) return;
             _isOpen = false;
+            GameModalState.IsCraftingOpen = false;
             if (_modalRootPanel != null) _modalRootPanel.SetActive(false);
+
+            // Re-enable gameplay controls only if no other blocking modal is active
+            if (!GameModalState.IsAnyModalBlockingGameplay)
+            {
+                MainMenuModalUI.SetGameplayControlsEnabled(true);
+            }
 
             Cursor.lockState = _prevCursorLock;
             Cursor.visible = _prevCursorVisible;
