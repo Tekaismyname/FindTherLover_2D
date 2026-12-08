@@ -14,11 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Crafting.Data.CraftingRecipeSO
   recipeId: recipe_14_survivaltorch
   displayName: Survival Torch
-  description: Forged stone blade (+12 melee DMG). Upgrades Hotbar Slot 1.
+  description: Hand-wrapped torch lighting dark nights and warding off Zone 2 toxic gas.
   tier: 0
   ingredients:
-  - item: {fileID: 11400000, guid: 1aa87ad4142c52a429766db61cf095ad, type: 2}
-    requiredAmount: 3
+  - item: {fileID: 11400000, guid: 170ebfd38a7170445a4610b65f1c48c7, type: 2}
+    requiredAmount: 2
+  - item: {fileID: 11400000, guid: cf5f494f01384bc4f8fa8ae58609dece, type: 2}
+    requiredAmount: 2
   resultEquipment: {fileID: 11400000, guid: 4dcc59da6ce9b864098418a5312f4cc0, type: 2}
   resultItem: {fileID: 0}
   resultItemQuantity: 1
+  requiresWorkbench: 0
+  spawnsWorkbenchOnCraft: 0

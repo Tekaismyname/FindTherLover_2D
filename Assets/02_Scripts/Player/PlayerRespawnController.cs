@@ -53,21 +53,27 @@ namespace FindTheLover.Player
         }
 
         /// <summary>
-        /// Immediately revives the player at full health beside the Campfire Sanctuary.
+        /// Immediately revives the player at full health beside the Campfire Sanctuary,
+        /// aligned accurately with Quene's standardized -2.32m sprite feet baseline.
         /// Invoked by SurvivalFlowModalUI when clicking "RESPAWN AT CAMPFIRE".
         /// </summary>
         public void RespawnNowAtCampfire()
         {
             if (_characterController != null) _characterController.enabled = false;
 
-            if (campfireSpawnPoint != null)
+            Vector3 targetPos = campfireSpawnPoint != null
+                ? campfireSpawnPoint.position
+                : new Vector3(0f, 10.2f, 0f);
+
+            Terrain owner = FindTerrainCovering(targetPos);
+            if (owner != null)
             {
-                transform.position = campfireSpawnPoint.position + Vector3.up * 0.1f;
+                float groundY = owner.SampleHeight(targetPos) + owner.transform.position.y;
+                // Match Quene's exact sneaker baseline (IntroCutsceneController standardized +2.38f offset)
+                targetPos.y = groundY + 2.38f;
             }
-            else
-            {
-                transform.position = new Vector3(0f, 10.2f, 0f);
-            }
+
+            transform.position = targetPos;
 
             if (_characterController != null) _characterController.enabled = true;
 
@@ -76,7 +82,24 @@ namespace FindTheLover.Player
                 healthSystem.SetMaxHealth(healthSystem.MaxHealth, resetCurrentHealth: true);
             }
 
-            Debug.Log("[PlayerRespawnController] Player safely revived at Campfire Sanctuary!");
+            Debug.Log($"[PlayerRespawnController] Player safely revived at Campfire Sanctuary ({targetPos})!");
+        }
+
+        private static Terrain FindTerrainCovering(Vector3 worldPos)
+        {
+            Terrain[] all = Terrain.activeTerrains;
+            for (int i = 0; i < all.Length; i++)
+            {
+                Terrain t = all[i];
+                if (t == null || t.terrainData == null) continue;
+                Vector3 tp = t.transform.position;
+                Vector3 ts = t.terrainData.size;
+                if (worldPos.x >= tp.x && worldPos.x <= tp.x + ts.x && worldPos.z >= tp.z && worldPos.z <= tp.z + ts.z)
+                {
+                    return t;
+                }
+            }
+            return Terrain.activeTerrain;
         }
 
         private IEnumerator RespawnRoutine(float delay)

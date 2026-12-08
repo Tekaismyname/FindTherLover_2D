@@ -62,6 +62,11 @@ namespace FindTheLover.Combat
                 Vector3 hitPoint = other.ClosestPoint(transform.position);
                 Vector3 hitNormal = transform.forward;
                 damageable.TakeDamage(impactDamage, hitPoint, hitNormal);
+                var knockbackable = other.GetComponentInChildren<Iknockbackable>() ?? other.GetComponentInParent<Iknockbackable>();
+                if (knockbackable != null && knockbackForce > 0f)
+                {
+                    knockbackable.ApplyKnockBack(transform.forward, knockbackForce);
+                }
                 TriggerImpact();
             }
             else if (other.gameObject.layer == LayerMask.NameToLayer("Default") || other.CompareTag("Obstacle"))

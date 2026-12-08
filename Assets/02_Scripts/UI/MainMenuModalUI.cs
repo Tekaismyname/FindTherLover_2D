@@ -4,7 +4,10 @@ using UnityEngine.UI;
 using FindTheLover.CameraSystem;
 using FindTheLover.Combat;
 using FindTheLover.Core;
+using FindTheLover.Crafting;
 using FindTheLover.Environment;
+using FindTheLover.Items;
+using FindTheLover.Player;
 
 namespace FindTheLover.UI
 {
@@ -56,6 +59,13 @@ namespace FindTheLover.UI
         {
             BindButtons();
             if (_controlsPanel != null) _controlsPanel.SetActive(false);
+
+            // Upgrade Main Menu Controls button into the unified Audio + Keyboard/Display Settings entry
+            if (_controlsButton != null)
+            {
+                TextMeshProUGUI ctrlLabel = _controlsButton.GetComponentInChildren<TextMeshProUGUI>();
+                if (ctrlLabel != null) ctrlLabel.text = "SETTINGS & CONTROLS";
+            }
 
             if (_showOnStart)
             {
@@ -166,6 +176,9 @@ namespace FindTheLover.UI
                 GameDataManager.Instance.CurrentData.world.hasCompletedIntroCutscene = false;
             }
 
+            // Muck-Style Bare-Handed New Survival Reset (Slots 1-4 empty, fresh inventory, fresh beach forageables)
+            PrepareBareHandedNewSurvival(chosenSeed);
+
             CloseMainMenu();
 
             // Hand off directly to the 3-part English Opening Cutscene & Southern Beach Spawn!
@@ -210,9 +223,49 @@ namespace FindTheLover.UI
             if (_seedInputField != null) _seedInputField.text = rnd.ToString();
         }
 
+        private static void PrepareBareHandedNewSurvival(int worldSeed)
+        {
+            PlayerHotbarController hotbar = Object.FindAnyObjectByType<PlayerHotbarController>(FindObjectsInactive.Include);
+            if (hotbar != null)
+            {
+                hotbar.ClearAllEquipmentSlotsForNewSurvival();
+            }
+
+            InventorySystem inv = hotbar != null
+                ? hotbar.GetComponent<InventorySystem>()
+                : Object.FindAnyObjectByType<InventorySystem>(FindObjectsInactive.Include);
+            if (inv != null)
+            {
+                inv.ClearAndLoadSlots(null);
+            }
+
+            HealthSystem hp = hotbar != null
+                ? hotbar.GetComponent<HealthSystem>()
+                : Object.FindAnyObjectByType<HealthSystem>(FindObjectsInactive.Include);
+            if (hp != null)
+            {
+                hp.SetMaxHealth(hp.MaxHealth, resetCurrentHealth: true);
+            }
+
+            if (DayNightCycleManager.Instance != null)
+            {
+                DayNightCycleManager.Instance.RestoreCycleState(1, 0.25f);
+            }
+
+            WorkbenchStation.ClearAllRuntimeWorkbenches();
+            if (GroundForageSpawner.Instance != null)
+            {
+                GroundForageSpawner.Instance.RespawnForageables(worldSeed);
+            }
+            if (ObjectiveTrackerUI.Instance != null)
+            {
+                ObjectiveTrackerUI.Instance.ResetMilestonesForNewSurvival();
+            }
+        }
+
         private void OnToggleControlsClicked()
         {
-            if (_controlsPanel != null) _controlsPanel.SetActive(!_controlsPanel.activeSelf);
+            SettingsModalUI.OpenSettings();
         }
 
         private void OnQuitClicked()
@@ -265,7 +318,8 @@ namespace FindTheLover.UI
                 Transform ch = hudCanvas.transform.GetChild(i);
                 string n = ch.name;
                 if (n == "MainMenu_Root" || n == "IntroCutscene_Root" || n == "SurvivalFlowUI_Root" ||
-                    n == "CraftingModal_Root" || n == "AugmentSelectionModal_Root" || n == "InteractPrompt_Root")
+                    n == "CraftingModal_Root" || n == "AugmentSelectionModal_Root" || n == "InteractPrompt_Root" ||
+                    n == "SettingsModal_Root")
                 {
                     continue;
                 }

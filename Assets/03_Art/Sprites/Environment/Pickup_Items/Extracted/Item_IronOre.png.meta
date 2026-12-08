@@ -1,10 +1,7 @@
 fileFormatVersion: 2
 guid: 113f658aaefc7dc4c8b4206fbe77e7ca
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 8046454618654797921
-    second: Item_IronOre_0
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,34 +95,12 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: Item_IronOre_0
-      rect:
-        serializedVersion: 2
-        x: 20
-        y: 7
-        width: 225
-        height: 252
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 160783ef7dfbaaf60800000000000000
-      internalID: 8046454618654797921
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 113f658aaefc7dc4c8b4206fbe77e7ca
     internalID: 0
     vertices: []
     indices: 
@@ -134,8 +109,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      Item_IronOre_0: 8046454618654797921
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

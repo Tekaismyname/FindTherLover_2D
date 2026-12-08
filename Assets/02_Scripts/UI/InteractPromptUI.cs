@@ -20,7 +20,7 @@ namespace FindTheLover.UI
             public Color AccentColor;
         }
 
-        private static readonly Dictionary<int, PromptEntry> ActivePrompts = new Dictionary<int, PromptEntry>();
+        private static readonly Dictionary<Object, PromptEntry> ActivePrompts = new Dictionary<Object, PromptEntry>();
         private static int _lastDisplayedHash;
 
         private GameObject _pillRoot;
@@ -42,7 +42,7 @@ namespace FindTheLover.UI
         {
             if (source == null || string.IsNullOrEmpty(message)) return;
             EnsureInstance();
-            ActivePrompts[source.GetInstanceID()] = new PromptEntry
+            ActivePrompts[source] = new PromptEntry
             {
                 Message = message,
                 AccentColor = accentColor
@@ -55,7 +55,7 @@ namespace FindTheLover.UI
         public static void HidePrompt(Object source)
         {
             if (source == null) return;
-            ActivePrompts.Remove(source.GetInstanceID());
+            ActivePrompts.Remove(source);
         }
 
         private static void EnsureInstance()
@@ -77,36 +77,26 @@ namespace FindTheLover.UI
             rootRect.anchorMin = new Vector2(0.5f, 0f);
             rootRect.anchorMax = new Vector2(0.5f, 0f);
             rootRect.pivot = new Vector2(0.5f, 0f);
-            rootRect.anchoredPosition = new Vector2(0f, 134f); // Cleanly sits above Hotbar (92px + 16px + 20px hint)
-            rootRect.sizeDelta = new Vector2(380f, 40f);
+            rootRect.anchoredPosition = new Vector2(0f, 152f); // Cleanly sits above Hotbar + Controls Hint strip
+            rootRect.sizeDelta = new Vector2(460f, 42f);
 
             _pillRoot = parent.gameObject;
             _pillBorder = parent.gameObject.AddComponent<Image>();
-            _pillBorder.color = new Color(1.0f, 0.82f, 0.30f, 0.95f);
-
-            GameObject inner = new GameObject("InnerBg", typeof(RectTransform));
-            inner.transform.SetParent(parent, false);
-            RectTransform ir = inner.GetComponent<RectTransform>();
-            ir.anchorMin = Vector2.zero;
-            ir.anchorMax = Vector2.one;
-            ir.offsetMin = new Vector2(2f, 2f);
-            ir.offsetMax = new Vector2(-2f, -2f);
-            Image bg = inner.AddComponent<Image>();
-            bg.color = new Color(0.08f, 0.10f, 0.16f, 0.92f);
+            IndieHUDTheme.ApplyWoodPanel(_pillBorder);
 
             GameObject textObj = new GameObject("PromptText", typeof(RectTransform));
-            textObj.transform.SetParent(inner.transform, false);
+            textObj.transform.SetParent(parent, false);
             RectTransform tr = textObj.GetComponent<RectTransform>();
             tr.anchorMin = Vector2.zero;
             tr.anchorMax = Vector2.one;
-            tr.offsetMin = new Vector2(10f, 0f);
-            tr.offsetMax = new Vector2(-10f, 0f);
+            tr.offsetMin = new Vector2(14f, 4f);
+            tr.offsetMax = new Vector2(-14f, -4f);
 
             _promptText = textObj.AddComponent<TextMeshProUGUI>();
             _promptText.alignment = TextAlignmentOptions.Center;
-            _promptText.fontSize = 16f;
+            _promptText.fontSize = 14.5f;
             _promptText.fontStyle = FontStyles.Bold;
-            _promptText.color = Color.white;
+            _promptText.color = new Color(1.0f, 0.93f, 0.72f, 1f);
 
             _pillRoot.SetActive(false);
         }

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab0c723e52a1b1538333dd94c6e2736, type: 3}
+  m_Name: Audio_Master_Catalog
+  m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Audio.Data.AudioCatalogSO
+  bgmDayIsland: {fileID: 8300000, guid: aa20274587b53aab9e17809e27b9133e, type: 3}
+  bgmNightSurvival: {fileID: 8300000, guid: 71d4ef4071748bba4c247defa310eee6, type: 3}
+  bgmCrossfadeDuration: 2.5
+  bgmBaseGain: 0.55
+  sfxEntries:
+  - id: 0
+    clip: {fileID: 8300000, guid: 1c370226b883e43bd6c32efb0d0a857a, type: 3}
+    volumeScale: 0.72
+    pitchVariance: 0.08
+  - id: 1
+    clip: {fileID: 8300000, guid: 5a8a9a40af4b2abfeda790b388a133b5, type: 3}
+    volumeScale: 0.85
+    pitchVariance: 0.08
+  - id: 2
+    clip: {fileID: 8300000, guid: 2bb8a674dc7f1391ab59eff99c7aaf55, type: 3}
+    volumeScale: 0.98
+    pitchVariance: 0.05
+  - id: 3
+    clip: {fileID: 8300000, guid: 52bd84e957c9ee9ad67a6d680e008e52, type: 3}
+    volumeScale: 0.84
+    pitchVariance: 0.1
+  - id: 4
+    clip: {fileID: 8300000, guid: 684d4c0b574e9ab9b2448cfb11628446, type: 3}
+    volumeScale: 0.82
+    pitchVariance: 0.1
+  - id: 5
+    clip: {fileID: 8300000, guid: 8cee93339c69dd87514bee4d11374bc4, type: 3}
+    volumeScale: 0.75
+    pitchVariance: 0.06
+  - id: 6
+    clip: {fileID: 8300000, guid: 573b8fae87058fc0be26b3ef094754b2, type: 3}
+    volumeScale: 0.78
+    pitchVariance: 0.09
+  - id: 7
+    clip: {fileID: 8300000, guid: 817e735d0da4ca24f813c6167bef9ef7, type: 3}
+    volumeScale: 0.86
+    pitchVariance: 0.06
+  - id: 8
+    clip: {fileID: 8300000, guid: 8a86a53694def3b4eee9e5545795282f, type: 3}
+    volumeScale: 0.92
+    pitchVariance: 0.04
+  - id: 9
+    clip: {fileID: 8300000, guid: f6cecb56491ea842109a3694e1af9e79, type: 3}
+    volumeScale: 0.9
+    pitchVariance: 0.04
+  - id: 10
+    clip: {fileID: 8300000, guid: b260b6bfb4f1382e608aea74543469e3, type: 3}
+    volumeScale: 0.82
+    pitchVariance: 0.05
+  - id: 11
+    clip: {fileID: 8300000, guid: d1410f83bf9599abc120ce8bba1c2d27, type: 3}
+    volumeScale: 0.88
+    pitchVariance: 0.06
+  - id: 12
+    clip: {fileID: 8300000, guid: 9b7dca8d8c9fb37dec665fb4cc4a773c, type: 3}
+    volumeScale: 0.82
+    pitchVariance: 0.08
+  - id: 13
+    clip: {fileID: 8300000, guid: 0a3cdbbd0884385699ed5aff48daf1c2, type: 3}
+    volumeScale: 0.92
+    pitchVariance: 0.03
+  - id: 14
+    clip: {fileID: 8300000, guid: 0436baafd8f09ac657a0575da466b9c3, type: 3}
+    volumeScale: 0.95
+    pitchVariance: 0.03

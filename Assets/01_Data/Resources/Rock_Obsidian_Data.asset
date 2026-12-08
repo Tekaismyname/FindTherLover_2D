@@ -23,7 +23,7 @@ MonoBehaviour:
   hitShakeDuration: 0.16
   hitSound: {fileID: 0}
   breakSound: {fileID: 0}
-  dropPrefab: {fileID: 154152484307240778, guid: 0a1002711f41d6e4daefeb8ee85cdbcc, type: 3}
+  dropPrefab: {fileID: 154152484307240778, guid: 2cf4b2df2a5aa5a6a1f491c0caa130b3, type: 3}
   minDropCount: 3
   maxDropCount: 5
   dropEjectionForce: 4.2

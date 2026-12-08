@@ -63,6 +63,10 @@ namespace FindTheLover.Items
             {
                 _rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
             }
+
+            // Ensure dropped world loot renders cleanly below Quene's SpriteRenderer (sortingOrder 0)
+            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+            if (sr != null) sr.sortingOrder = -2;
         }
 
         private void Start()

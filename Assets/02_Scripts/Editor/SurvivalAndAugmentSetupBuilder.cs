@@ -506,7 +506,7 @@ namespace FindTheLover.EditorTools
 
         private static Canvas FindOrCreateScreenCanvas()
         {
-            Canvas[] canvases = Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None);
+            Canvas[] canvases = Object.FindObjectsByType<Canvas>();
             foreach (Canvas c in canvases)
             {
                 if (c.renderMode == RenderMode.ScreenSpaceOverlay)

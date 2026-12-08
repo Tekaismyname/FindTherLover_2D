@@ -1,10 +1,7 @@
 fileFormatVersion: 2
 guid: 25a9a602be0a2a44d97d2faaa2dc7459
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -282363816614639322
-    second: Item_AmberCrystal_0
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,34 +95,12 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: Item_AmberCrystal_0
-      rect:
-        serializedVersion: 2
-        x: 42
-        y: 7
-        width: 220
-        height: 291
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 629c245da97d41cf0800000000000000
-      internalID: -282363816614639322
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 25a9a602be0a2a44d97d2faaa2dc7459
     internalID: 0
     vertices: []
     indices: 
@@ -134,8 +109,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      Item_AmberCrystal_0: -282363816614639322
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

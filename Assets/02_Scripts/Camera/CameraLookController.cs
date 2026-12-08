@@ -41,6 +41,18 @@ namespace FindTheLover.CameraSystem
         public float CurrentPitch => _pitch;
 
         /// <summary>
+        /// Applies runtime Mouse Sensitivity and Invert Y preferences from GameSettingsManager.
+        /// </summary>
+        public void ApplySensitivityOverride(float sensitivity, bool invertY)
+        {
+            if (settings == null) return;
+            float clamped = Mathf.Clamp(sensitivity, 0.04f, 0.50f);
+            settings.sensitivityX = clamped;
+            settings.sensitivityY = clamped;
+            settings.inverY = invertY;
+        }
+
+        /// <summary>
         /// Pure deterministic helper that computes the next target (yaw, pitch) given look delta.
         /// Keeps pitch strictly locked when lockVertical is true.
         /// </summary>
@@ -91,6 +103,14 @@ namespace FindTheLover.CameraSystem
                 _targetPitch = _pitch;
             }
             _targetYaw = _yaw;
+        }
+
+        private void Start()
+        {
+            FindTheLover.Core.GameSettingsManager.EnsureInitialized();
+            ApplySensitivityOverride(
+                FindTheLover.Core.GameSettingsManager.MouseSensitivity,
+                FindTheLover.Core.GameSettingsManager.InvertY);
         }
 
         private void LateUpdate()

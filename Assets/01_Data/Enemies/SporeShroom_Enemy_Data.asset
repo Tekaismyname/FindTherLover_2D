@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: SporeShroom_Enemy_Data
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Enemies.Data.EnemyDataSO
   enemyName: Spore Shroom
-  maxHealth: 50
+  maxHealth: 60
   moveSpeed: 1.5
   angularSpeed: 360
   acceleration: 8
   stoppingDistance: 4
-  detectRadius: 10
+  detectRadius: 11
   attackRange: 8
-  attackDamage: 10
+  attackDamage: 12
   attackCooldown: 2.5
   attackSound: {fileID: 0}
   hurtSound: {fileID: 0}

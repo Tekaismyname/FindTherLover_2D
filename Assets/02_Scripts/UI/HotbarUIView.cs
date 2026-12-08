@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using FindTheLover.Core;
 using FindTheLover.Equipment.Data;
 using FindTheLover.Items;
 using FindTheLover.Player;
@@ -31,6 +32,7 @@ namespace FindTheLover.UI
         private PlayerTorchController _torchController;
         private int _lastTorchWholeSecond = -1;
         private TorchFlameType _lastTorchFlameType = (TorchFlameType)(-1);
+        private TextMeshProUGUI _controlsHintText;
 
         private void Start()
         {
@@ -57,8 +59,21 @@ namespace FindTheLover.UI
                 _torchController.OnTorchFuelChanged += HandleTorchFuelChanged;
                 _torchController.OnFlameTypeChanged += HandleTorchFlameTypeChanged;
             }
+            GameSettingsManager.OnSettingsChanged += RefreshControlsHint;
 
+            BuildControlsHintStrip();
+            ApplyRusticHotbarTheme();
+            RefreshControlsHint();
             RefreshAllSlots();
+        }
+
+        private void ApplyRusticHotbarTheme()
+        {
+            Image panelBg = GetComponent<Image>();
+            if (panelBg != null)
+            {
+                IndieHUDTheme.ApplyWoodPanel(panelBg);
+            }
         }
 
         private void OnDestroy()
@@ -70,6 +85,67 @@ namespace FindTheLover.UI
                 _torchController.OnTorchFuelChanged -= HandleTorchFuelChanged;
                 _torchController.OnFlameTypeChanged -= HandleTorchFlameTypeChanged;
             }
+            GameSettingsManager.OnSettingsChanged -= RefreshControlsHint;
+        }
+
+        private void BuildControlsHintStrip()
+        {
+            if (_controlsHintText != null) return;
+
+            // Hide any legacy static hint text inside or beside Hotbar_Panel so there is never duplicate text
+            Transform parentCanvas = transform.parent;
+            if (parentCanvas != null)
+            {
+                for (int i = 0; i < parentCanvas.childCount; i++)
+                {
+                    Transform sibling = parentCanvas.GetChild(i);
+                    if (sibling == transform) continue;
+                    string sn = sibling.name.ToLowerInvariant();
+                    if (sn.Contains("hotbar") && sn.Contains("hint"))
+                    {
+                        sibling.gameObject.SetActive(false);
+                    }
+                }
+            }
+            foreach (var tmp in GetComponentsInChildren<TextMeshProUGUI>(true))
+            {
+                if (tmp == null) continue;
+                string txt = (tmp.text ?? string.Empty).ToUpperInvariant();
+                if (txt.Contains("CRAFTING FORGE") && txt.Contains("WEAPONS"))
+                {
+                    tmp.gameObject.SetActive(false);
+                }
+            }
+
+            GameObject go = new GameObject("Hotbar_ControlsHint", typeof(RectTransform));
+            go.transform.SetParent(transform, false);
+
+            // CRITICAL FIX: Exclude this floating hint from Hotbar_Panel's HorizontalLayoutGroup
+            // so the 5 equipment slots stay crisp, square, and never squash into vertical text!
+            LayoutElement le = go.AddComponent<LayoutElement>();
+            le.ignoreLayout = true;
+
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 1f);
+            rt.anchorMax = new Vector2(0.5f, 1f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.anchoredPosition = new Vector2(0f, 10f);
+            rt.sizeDelta = new Vector2(640f, 24f);
+
+            _controlsHintText = go.AddComponent<TextMeshProUGUI>();
+            _controlsHintText.fontSize = 13f;
+            _controlsHintText.fontStyle = FontStyles.Bold;
+            _controlsHintText.alignment = TextAlignmentOptions.Center;
+            _controlsHintText.textWrappingMode = TextWrappingModes.NoWrap;
+            _controlsHintText.color = new Color(0.92f, 0.96f, 1.0f, 0.92f);
+        }
+
+        private void RefreshControlsHint()
+        {
+            if (_controlsHintText == null) return;
+            string iKey = GameSettingsManager.GetInteractKeyLabel();
+            string cKey = GameSettingsManager.GetCraftKeyLabel();
+            _controlsHintText.text = $"[LMB] Attack / Harvest  •  [{iKey}] Pick Up / Interact  •  [{cKey}] Inventory & Craft  •  [5] Eat  •  [ESC] Pause";
         }
 
         private void HandleTorchFuelChanged(float remaining, float max)
@@ -128,7 +204,7 @@ namespace FindTheLover.UI
 
                 if (_slotBorderImages != null && i < _slotBorderImages.Length && _slotBorderImages[i] != null)
                 {
-                    _slotBorderImages[i].color = isSelected ? _selectedBorderColor : _inactiveBorderColor;
+                    IndieHUDTheme.ApplySlotStyle(_slotBorderImages[i], isSelected);
                 }
 
                 if (_slotIconImages != null && i < _slotIconImages.Length && _slotIconImages[i] != null)
@@ -138,6 +214,7 @@ namespace FindTheLover.UI
                         _slotIconImages[i].enabled = true;
                         _slotIconImages[i].sprite = eq.weaponSprite;
                         _slotIconImages[i].color = eq.tierTintColor;
+                        _slotIconImages[i].preserveAspect = true;
                     }
                     else
                     {
@@ -151,30 +228,40 @@ namespace FindTheLover.UI
                     {
                         _slotLabelTexts[i].text = FormatTorchSlotLabel(_torchController.CurrentFlameType, _torchController.RemainingBurnTime);
                     }
+                    else if (eq != null)
+                    {
+                        _slotLabelTexts[i].text = $"{i + 1} • {eq.materialTier}";
+                        _slotLabelTexts[i].color = EquipmentItemDataSO.GetCanonicalTierColor(eq.materialTier);
+                    }
                     else
                     {
-                        _slotLabelTexts[i].text = eq != null ? $"[{i + 1}] {eq.materialTier}" : $"[{i + 1}]";
+                        _slotLabelTexts[i].text = $"{i + 1}";
+                        _slotLabelTexts[i].color = new Color(0.76f, 0.68f, 0.54f, 0.55f);
                     }
                 }
             }
 
             RefreshTorchSlotVisual();
 
-            // Slot 5 (index 4): Healing Consumable
+            // Slot 5 (index 4): Best Available Healing Food (Hearty Stew > Apple > Berries > Mushroom)
+            bool hasFood = _hotbar.TryGetBestHealFood(out ItemDataSO bestFood, out _, out int foodCount);
             if (_slotBorderImages != null && _slotBorderImages.Length > 4 && _slotBorderImages[4] != null)
             {
-                _slotBorderImages[4].color = new Color(0.75f, 0.28f, 0.36f, 0.92f);
+                IndieHUDTheme.ApplySlotStyle(_slotBorderImages[4], isSelected: false,
+                    customTint: hasFood ? new Color(1.0f, 0.88f, 0.88f, 1f) : new Color(0.78f, 0.72f, 0.68f, 0.85f));
             }
             if (_slotIconImages != null && _slotIconImages.Length > 4 && _slotIconImages[4] != null)
             {
-                ItemDataSO food = _hotbar.ConsumableHealItem;
-                _slotIconImages[4].enabled = food != null && food.icon != null;
-                if (food != null) _slotIconImages[4].sprite = food.icon;
-                _slotIconImages[4].color = Color.white;
+                ItemDataSO displayFood = bestFood != null ? bestFood : _hotbar.ConsumableHealItem;
+                _slotIconImages[4].enabled = displayFood != null && displayFood.icon != null;
+                if (displayFood != null) _slotIconImages[4].sprite = displayFood.icon;
+                _slotIconImages[4].color = hasFood ? Color.white : new Color(0.55f, 0.50f, 0.45f, 0.40f);
+                _slotIconImages[4].preserveAspect = true;
             }
             if (_slotLabelTexts != null && _slotLabelTexts.Length > 4 && _slotLabelTexts[4] != null)
             {
-                _slotLabelTexts[4].text = $"[5] x{_hotbar.GetConsumableCount()}";
+                _slotLabelTexts[4].text = hasFood ? $"5 • x{foodCount}" : "5";
+                _slotLabelTexts[4].color = hasFood ? new Color(1.0f, 0.92f, 0.74f, 1f) : new Color(0.76f, 0.68f, 0.54f, 0.55f);
             }
         }
 
@@ -182,6 +269,8 @@ namespace FindTheLover.UI
         {
             if (_torchController == null || _hotbar == null) return;
             const int torchIdx = 3;
+            EquipmentItemDataSO torchEq = _hotbar.GetEquipmentInSlot(torchIdx);
+            if (torchEq == null) return;
 
             TorchFlameType flame = _torchController.CurrentFlameType;
             float rem = _torchController.RemainingBurnTime;
@@ -203,9 +292,8 @@ namespace FindTheLover.UI
 
             if (_slotBorderImages != null && torchIdx < _slotBorderImages.Length && _slotBorderImages[torchIdx] != null)
             {
-                _slotBorderImages[torchIdx].color = flame == TorchFlameType.SoulFlame
-                    ? _torchSoulColor
-                    : (isSelected ? _selectedBorderColor : _inactiveBorderColor);
+                IndieHUDTheme.ApplySlotStyle(_slotBorderImages[torchIdx], isSelected || flame == TorchFlameType.SoulFlame,
+                    flame == TorchFlameType.SoulFlame ? _torchSoulColor : (Color?)null);
             }
         }
     }

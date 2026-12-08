@@ -14,13 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Crafting.Data.CraftingRecipeSO
   recipeId: recipe_07_obsidiansword
   displayName: Obsidian Sword
-  description: Forged stone blade (+12 melee DMG). Upgrades Hotbar Slot 1.
+  description: Volcanic runic blade (+34 DMG) forged from Obsidian Shards & Iron.
   tier: 3
   ingredients:
   - item: {fileID: 11400000, guid: 0ae48770859fe674e8eeec1d9f49754e, type: 2}
+    requiredAmount: 4
+  - item: {fileID: 11400000, guid: ac7dbad919ca8caef4daccc2715ff075, type: 2}
     requiredAmount: 6
-  - item: {fileID: 11400000, guid: 05a7702f8f011c54890f9a34e0af25ad, type: 2}
-    requiredAmount: 10
+  - item: {fileID: 11400000, guid: 268f21afce37c961d495d4b8ccf0e7d7, type: 2}
+    requiredAmount: 2
   resultEquipment: {fileID: 11400000, guid: f503b2c6aada42249b832fa6574b048b, type: 2}
   resultItem: {fileID: 0}
   resultItemQuantity: 1
+  requiresWorkbench: 1
+  spawnsWorkbenchOnCraft: 0

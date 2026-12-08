@@ -7,6 +7,7 @@ using FindTheLover.Augments;
 using FindTheLover.Augments.Data;
 using FindTheLover.Combat;
 using FindTheLover.Core.Data;
+using FindTheLover.Crafting;
 using FindTheLover.Environment;
 using FindTheLover.Environment.Puzzles;
 using FindTheLover.Equipment.Data;
@@ -48,6 +49,7 @@ namespace FindTheLover.Core
         private HealthSystem _playerHealth;
         private InventorySystem _playerInventory;
         private PlayerEquipment _playerEquipment;
+        private PlayerHotbarController _playerHotbar;
         private PlayerTorchController _playerTorch;
         private PlayerAugmentStats _playerAugmentStats;
 
@@ -128,6 +130,7 @@ namespace FindTheLover.Core
                 _playerHealth = playerObj.GetComponentInChildren<HealthSystem>() ?? playerObj.GetComponentInParent<HealthSystem>();
                 _playerInventory = playerObj.GetComponentInChildren<InventorySystem>() ?? playerObj.GetComponentInParent<InventorySystem>();
                 _playerEquipment = playerObj.GetComponentInChildren<PlayerEquipment>() ?? playerObj.GetComponentInParent<PlayerEquipment>();
+                _playerHotbar = playerObj.GetComponentInChildren<PlayerHotbarController>() ?? playerObj.GetComponentInParent<PlayerHotbarController>();
                 _playerTorch = playerObj.GetComponentInChildren<PlayerTorchController>() ?? playerObj.GetComponentInParent<PlayerTorchController>();
                 _playerAugmentStats = playerObj.GetComponentInChildren<PlayerAugmentStats>() ?? playerObj.GetComponentInParent<PlayerAugmentStats>();
             }
@@ -195,6 +198,13 @@ namespace FindTheLover.Core
                     ? _playerEquipment.CurrentEquippedData.itemId
                     : string.Empty;
             }
+            if (_playerHotbar != null)
+            {
+                _currentData.player.hotbarSlotIds = _playerHotbar.GetEquipmentSlotIds();
+                _currentData.player.activeHotbarSlotIndex = _playerHotbar.ActiveSlotIndex;
+            }
+            _currentData.world.hasBuiltWorkbench = WorkbenchStation.TryGetPrimaryWorkbenchPosition(out Vector3 wbPos);
+            _currentData.world.workbenchPosition = wbPos;
 
             // 3. Inventory Items
             _currentData.inventorySlots.Clear();
@@ -230,7 +240,7 @@ namespace FindTheLover.Core
 
             // 5. Persistent World Puzzles (Ancient Braziers & Thorn Barrier Gates)
             _currentData.worldObjectStates.Clear();
-            foreach (var brazier in FindObjectsByType<AncientBrazier>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var brazier in FindObjectsByType<AncientBrazier>(FindObjectsInactive.Include))
             {
                 _currentData.worldObjectStates.Add(new WorldObjectStateSaveData
                 {
@@ -238,7 +248,7 @@ namespace FindTheLover.Core
                     isActivated = brazier.IsLit
                 });
             }
-            foreach (var gate in FindObjectsByType<ThornBarrierGate>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var gate in FindObjectsByType<ThornBarrierGate>(FindObjectsInactive.Include))
             {
                 _currentData.worldObjectStates.Add(new WorldObjectStateSaveData
                 {
@@ -315,11 +325,28 @@ namespace FindTheLover.Core
                 _playerTorch.RestoreTorchState((TorchFlameType)data.player.torchFlameType, data.player.torchRemainingFuel);
             }
 
-            // 6. Restore Equipped Item
-            if (_playerEquipment != null && _masterCatalog != null)
+            // 6. Restore Hotbar Equipment Slots & Equipped Item
+            if (_playerHotbar != null && _masterCatalog != null && data.player.hotbarSlotIds != null && data.player.hotbarSlotIds.Length == 4)
+            {
+                var restoredEq = new EquipmentItemDataSO[4];
+                for (int i = 0; i < 4; i++)
+                {
+                    restoredEq[i] = _masterCatalog.GetEquipmentById(data.player.hotbarSlotIds[i]);
+                }
+                _playerHotbar.RestoreEquipmentSlots(restoredEq, data.player.activeHotbarSlotIndex);
+            }
+            else if (_playerEquipment != null && _masterCatalog != null)
             {
                 EquipmentItemDataSO eq = _masterCatalog.GetEquipmentById(data.player.equippedItemId);
                 _playerEquipment.EquipItem(eq);
+            }
+
+            // 6b. Restore placed Workbench if saved
+            WorkbenchStation.ClearAllRuntimeWorkbenches();
+            if (data.world.hasBuiltWorkbench)
+            {
+                Sprite wbIcon = _masterCatalog != null ? _masterCatalog.GetItemById("workbench")?.icon : null;
+                WorkbenchStation.SpawnWorkbenchAt(data.world.workbenchPosition, wbIcon);
             }
 
             // 7. Restore Inventory Slots
@@ -343,14 +370,14 @@ namespace FindTheLover.Core
             {
                 stateMap[data.worldObjectStates[i].objectId] = data.worldObjectStates[i].isActivated;
             }
-            foreach (var brazier in FindObjectsByType<AncientBrazier>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var brazier in FindObjectsByType<AncientBrazier>(FindObjectsInactive.Include))
             {
                 if (stateMap.TryGetValue($"brazier:{brazier.gameObject.name}", out bool lit))
                 {
                     brazier.ForceSetLitState(lit);
                 }
             }
-            foreach (var gate in FindObjectsByType<ThornBarrierGate>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var gate in FindObjectsByType<ThornBarrierGate>(FindObjectsInactive.Include))
             {
                 if (stateMap.TryGetValue($"thorngate:{gate.gameObject.name}", out bool burned))
                 {

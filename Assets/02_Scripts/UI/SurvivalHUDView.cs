@@ -39,11 +39,12 @@ namespace FindTheLover.UI
         [SerializeField] private TextMeshProUGUI _augmentSummaryText;
 
         [Header("Visual Palette")]
-        [SerializeField] private Color _dayBarColor = new Color(1.0f, 0.82f, 0.25f, 1f);
-        [SerializeField] private Color _nightBarColor = new Color(0.75f, 0.22f, 0.95f, 1f);
+        [SerializeField] private Color _dayBarColor = new Color(0.96f, 0.72f, 0.22f, 1f);
+        [SerializeField] private Color _nightBarColor = new Color(0.62f, 0.32f, 0.92f, 1f);
         [SerializeField] private Color _normalRaidColor = new Color(0.78f, 0.14f, 0.14f, 0.85f);
         [SerializeField] private Color _calamityRaidColor = new Color(0.55f, 0.04f, 0.32f, 0.92f);
 
+        private Image _phaseEmblemImage;
         private bool _isRaidAlertVisible;
         private bool _isCalamityAlert;
         private int _lastDisplayedDay = -1;
@@ -52,9 +53,50 @@ namespace FindTheLover.UI
 
         private void Start()
         {
+            ApplyRusticHUDTheme();
             SubscribeEvents();
             RefreshStaticCounters();
             HideRaidBanner();
+        }
+
+        private void ApplyRusticHUDTheme()
+        {
+            var cat = IndieHUDTheme.Catalog;
+            Image rootBg = GetComponent<Image>();
+            if (rootBg != null)
+            {
+                IndieHUDTheme.ApplyWoodPanel(rootBg);
+            }
+
+            if (_phaseProgressBar != null)
+            {
+                IndieHUDTheme.ApplyBarFill(_phaseProgressBar, _dayBarColor);
+                if (_phaseProgressBar.transform.parent != null && _phaseProgressBar.transform.parent != transform)
+                {
+                    Image trough = _phaseProgressBar.transform.parent.GetComponent<Image>();
+                    if (trough != null) IndieHUDTheme.ApplyBarFrame(trough);
+                }
+            }
+
+            if (_dayCounterText != null && cat != null) _dayCounterText.color = cat.warmGoldText;
+            if (_phaseCountdownText != null && cat != null) _phaseCountdownText.color = cat.parchmentText;
+            if (_augmentSummaryText != null && cat != null) _augmentSummaryText.color = cat.mutedSepiaText;
+
+            // Add crisp Sun / Moon pixel emblem to the left side of the Day/Night banner
+            if (_phaseEmblemImage == null && cat != null && cat.badgeSun != null)
+            {
+                GameObject embGo = new GameObject("PhaseEmblem", typeof(RectTransform));
+                embGo.transform.SetParent(transform, false);
+                RectTransform ert = embGo.GetComponent<RectTransform>();
+                ert.anchorMin = new Vector2(0f, 0.5f);
+                ert.anchorMax = new Vector2(0f, 0.5f);
+                ert.pivot = new Vector2(0f, 0.5f);
+                ert.anchoredPosition = new Vector2(-34f, 0f);
+                ert.sizeDelta = new Vector2(28f, 28f);
+                _phaseEmblemImage = embGo.AddComponent<Image>();
+                _phaseEmblemImage.preserveAspect = true;
+                _phaseEmblemImage.sprite = cat.badgeSun;
+            }
         }
 
         private void OnDestroy()
@@ -133,6 +175,12 @@ namespace FindTheLover.UI
                 {
                     string phaseLabel = cycle.IsNight ? "DAWN IN" : "NIGHT IN";
                     _phaseCountdownText.text = $"{phaseLabel} {mins:00}:{secs:00}";
+                }
+                if (_phaseEmblemImage != null && IndieHUDTheme.Catalog != null)
+                {
+                    _phaseEmblemImage.sprite = cycle.IsNight
+                        ? IndieHUDTheme.Catalog.badgeMoon
+                        : IndieHUDTheme.Catalog.badgeSun;
                 }
             }
         }

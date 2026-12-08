@@ -546,7 +546,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 112
+  spritePixelsToUnits: 108.95
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -603,7 +603,7 @@ TextureImporter:
         width: 262
         height: 724
       alignment: 9
-      pivot: {x: 0.4980916, y: 0.485967}
+      pivot: {x: 0.4980916, y: 0.4748}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -625,7 +625,7 @@ TextureImporter:
         width: 269
         height: 724
       alignment: 9
-      pivot: {x: 0.49814126, y: 0.485967}
+      pivot: {x: 0.49814126, y: 0.4748}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -647,7 +647,7 @@ TextureImporter:
         width: 288
         height: 724
       alignment: 9
-      pivot: {x: 0.4982639, y: 0.485967}
+      pivot: {x: 0.4982639, y: 0.4748}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -669,7 +669,7 @@ TextureImporter:
         width: 300
         height: 724
       alignment: 9
-      pivot: {x: 0.49833333, y: 0.485967}
+      pivot: {x: 0.49833333, y: 0.4748}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -691,7 +691,7 @@ TextureImporter:
         width: 316
         height: 724
       alignment: 9
-      pivot: {x: 0.49841774, y: 0.485967}
+      pivot: {x: 0.49841774, y: 0.4748}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -713,7 +713,7 @@ TextureImporter:
         width: 263
         height: 724
       alignment: 9
-      pivot: {x: 0.49809885, y: 0.485967}
+      pivot: {x: 0.49809885, y: 0.4748}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

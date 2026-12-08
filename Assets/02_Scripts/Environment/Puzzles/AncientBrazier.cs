@@ -129,7 +129,7 @@ namespace FindTheLover.Environment.Puzzles
                     FindTheLover.UI.InteractPromptUI.ShowPrompt(this, "[E] REFILL TORCH FLAME", new Color(1.0f, 0.78f, 0.32f, 1f));
                 }
 
-                if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                if (FindTheLover.Core.GameSettingsManager.WasInteractPressedThisFrame())
                 {
                     TryInteract(_playerTorch);
                 }

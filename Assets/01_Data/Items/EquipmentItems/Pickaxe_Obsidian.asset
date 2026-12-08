@@ -18,8 +18,8 @@ MonoBehaviour:
   materialTier: 3
   weaponDamageBonus: 24
   harvestPowerMultiplier: 2.5
-  weaponSprite: {fileID: 21300000, guid: 0972b0967c4597948bb7b2c18b510fa3, type: 3}
-  tierTintColor: {r: 0.66, g: 0.36, b: 0.96, a: 1}
+  weaponSprite: {fileID: 21300000, guid: 0fc763c0278da9798b71044cf738e85a, type: 3}
+  tierTintColor: {r: 1, g: 1, b: 1, a: 1}
   visualScale: 0.82
   heldPrefab: {fileID: 0}
   localOffset: {x: 0, y: 0, z: 0}

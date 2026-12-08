@@ -124,9 +124,9 @@ TextureImporter:
       name: Quene_idle_bw_0
       rect:
         serializedVersion: 2
-        x: 51
+        x: 55
         y: 0
-        width: 118
+        width: 97
         height: 260
       alignment: 9
       pivot: {x: 0.4957627, y: 0.431077}
@@ -146,9 +146,9 @@ TextureImporter:
       name: Quene_idle_bw_1
       rect:
         serializedVersion: 2
-        x: 321
+        x: 325
         y: 0
-        width: 118
+        width: 97
         height: 260
       alignment: 9
       pivot: {x: 0.4957627, y: 0.431077}
@@ -168,9 +168,9 @@ TextureImporter:
       name: Quene_idle_bw_2
       rect:
         serializedVersion: 2
-        x: 591
+        x: 595
         y: 0
-        width: 118
+        width: 97
         height: 260
       alignment: 9
       pivot: {x: 0.4957627, y: 0.431077}
@@ -190,9 +190,9 @@ TextureImporter:
       name: Quene_idle_bw_3
       rect:
         serializedVersion: 2
-        x: 861
+        x: 865
         y: 0
-        width: 118
+        width: 97
         height: 260
       alignment: 9
       pivot: {x: 0.4957627, y: 0.431077}
@@ -212,9 +212,9 @@ TextureImporter:
       name: Quene_idle_bw_4
       rect:
         serializedVersion: 2
-        x: 1131
+        x: 1135
         y: 0
-        width: 118
+        width: 97
         height: 260
       alignment: 9
       pivot: {x: 0.4957627, y: 0.431077}
@@ -234,9 +234,9 @@ TextureImporter:
       name: Quene_idle_bw_5
       rect:
         serializedVersion: 2
-        x: 1401
+        x: 1405
         y: 0
-        width: 118
+        width: 97
         height: 260
       alignment: 9
       pivot: {x: 0.4957627, y: 0.431077}
@@ -256,9 +256,9 @@ TextureImporter:
       name: Quene_idle_bw_6
       rect:
         serializedVersion: 2
-        x: 1671
+        x: 1675
         y: 0
-        width: 118
+        width: 97
         height: 260
       alignment: 9
       pivot: {x: 0.4957627, y: 0.431077}
@@ -278,9 +278,9 @@ TextureImporter:
       name: Quene_idle_bw_7
       rect:
         serializedVersion: 2
-        x: 1941
+        x: 1945
         y: 0
-        width: 118
+        width: 97
         height: 260
       alignment: 9
       pivot: {x: 0.4957627, y: 0.431077}

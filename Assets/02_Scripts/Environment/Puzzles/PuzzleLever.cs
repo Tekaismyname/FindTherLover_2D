@@ -106,7 +106,7 @@ namespace FindTheLover.Environment.Puzzles
             // Find the active moving player CharacterController (e.g., Quene_Player) if reference is not cached
             if (playerTransform == null)
             {
-                CharacterController cc = FindFirstObjectByType<CharacterController>();
+                CharacterController cc = FindAnyObjectByType<CharacterController>();
                 if (cc != null && cc.CompareTag("Player"))
                 {
                     playerTransform = cc.transform;
@@ -160,7 +160,7 @@ namespace FindTheLover.Environment.Puzzles
             }
             else
             {
-                wasPressed = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+                wasPressed = FindTheLover.Core.GameSettingsManager.WasInteractPressedThisFrame();
             }
 
             if (wasPressed)

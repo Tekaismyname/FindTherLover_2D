@@ -14,13 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Crafting.Data.CraftingRecipeSO
   recipeId: recipe_01_stonesword
   displayName: Stone Sword
-  description: Forged stone blade (+12 melee DMG). Upgrades Hotbar Slot 1.
+  description: Chiseled stone broadsword (+12 DMG) bound with timber & rope.
   tier: 1
   ingredients:
   - item: {fileID: 11400000, guid: 1aa87ad4142c52a429766db61cf095ad, type: 2}
-    requiredAmount: 4
+    requiredAmount: 3
   - item: {fileID: 11400000, guid: 05a7702f8f011c54890f9a34e0af25ad, type: 2}
-    requiredAmount: 6
+    requiredAmount: 4
+  - item: {fileID: 11400000, guid: 268f21afce37c961d495d4b8ccf0e7d7, type: 2}
+    requiredAmount: 1
   resultEquipment: {fileID: 11400000, guid: 4a2f0eb056d528a42a2c48d0eb2b8265, type: 2}
   resultItem: {fileID: 0}
   resultItemQuantity: 1
+  requiresWorkbench: 1
+  spawnsWorkbenchOnCraft: 0

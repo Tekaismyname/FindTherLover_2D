@@ -27,6 +27,9 @@ namespace FindTheLover.Crafting
         /// <summary>Broadcast whenever a recipe is successfully crafted.</summary>
         public event Action<CraftingRecipeSO> OnItemCrafted;
 
+        /// <summary>Broadcast whenever the player builds a Crafting Workbench in the world.</summary>
+        public event Action<WorkbenchStation> OnWorkbenchBuilt;
+
         public IReadOnlyList<CraftingRecipeSO> Recipes => _recipes;
 
         private void Awake()
@@ -48,11 +51,31 @@ namespace FindTheLover.Crafting
         }
 
         /// <summary>
-        /// Returns true if the specified inventory holds enough of every required ingredient for this recipe.
+        /// Returns true if the active Player is currently standing within crafting range of any placed WorkbenchStation.
+        /// </summary>
+        public bool IsPlayerNearWorkbench()
+        {
+            GameObject player = GameObject.Find("Quene_Player") ?? GameObject.FindGameObjectWithTag("Player");
+            if (player == null) return false;
+            return WorkbenchStation.IsPositionNearAnyWorkbench(player.transform.position);
+        }
+
+        /// <summary>
+        /// Returns true if the specified inventory holds enough of every required ingredient for this recipe
+        /// and satisfies the recipe's Workbench station requirement.
         /// </summary>
         public bool CanCraft(CraftingRecipeSO recipe, InventorySystem inventory)
         {
+            return CanCraft(recipe, inventory, IsPlayerNearWorkbench());
+        }
+
+        /// <summary>
+        /// Deterministic overload allowing explicit Workbench proximity injection (used by UI and automated Unit Tests).
+        /// </summary>
+        public bool CanCraft(CraftingRecipeSO recipe, InventorySystem inventory, bool isNearWorkbench)
+        {
             if (recipe == null || inventory == null) return false;
+            if (recipe.requiresWorkbench && !isNearWorkbench) return false;
             if (recipe.ingredients == null || recipe.ingredients.Count == 0) return true;
 
             for (int i = 0; i < recipe.ingredients.Count; i++)
@@ -68,13 +91,86 @@ namespace FindTheLover.Crafting
         }
 
         /// <summary>
-        /// Atomically deducts required ingredients and grants the crafted weapon upgrade or consumable item.
+        /// Returns true if the player has all required materials regardless of Workbench proximity.
+        /// </summary>
+        public bool HasRequiredIngredients(CraftingRecipeSO recipe, InventorySystem inventory)
+        {
+            if (recipe == null || inventory == null) return false;
+            if (recipe.ingredients == null || recipe.ingredients.Count == 0) return true;
+
+            for (int i = 0; i < recipe.ingredients.Count; i++)
+            {
+                CraftingIngredient req = recipe.ingredients[i];
+                if (req.item == null || req.requiredAmount <= 0) continue;
+                if (inventory.GetItemCount(req.item) < req.requiredAmount) return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Evaluates a set of manually dragged/placed bench ingredients (Minecraft/Valheim style) and returns
+        /// the first matching CraftingRecipeSO whose required items & quantities are satisfied by the bench slots.
+        /// </summary>
+        public CraftingRecipeSO FindMatchingRecipe(Dictionary<ItemDataSO, int> benchIngredients, bool isNearWorkbench, out bool blockedByWorkbench)
+        {
+            blockedByWorkbench = false;
+            if (benchIngredients == null || benchIngredients.Count == 0 || _recipes == null) return null;
+
+            // Count how many distinct non-empty item types are placed on the bench
+            int placedTypes = 0;
+            foreach (var kv in benchIngredients)
+            {
+                if (kv.Key != null && kv.Value > 0) placedTypes++;
+            }
+            if (placedTypes == 0) return null;
+
+            for (int i = 0; i < _recipes.Count; i++)
+            {
+                CraftingRecipeSO r = _recipes[i];
+                if (r == null || r.ingredients == null || r.ingredients.Count != placedTypes) continue;
+
+                bool allMatch = true;
+                for (int j = 0; j < r.ingredients.Count; j++)
+                {
+                    CraftingIngredient req = r.ingredients[j];
+                    if (req.item == null || req.requiredAmount <= 0) { allMatch = false; break; }
+                    if (!benchIngredients.TryGetValue(req.item, out int placedAmt) || placedAmt < req.requiredAmount)
+                    {
+                        allMatch = false;
+                        break;
+                    }
+                }
+
+                if (allMatch)
+                {
+                    if (r.requiresWorkbench && !isNearWorkbench)
+                    {
+                        blockedByWorkbench = true;
+                        return r;
+                    }
+                    return r;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Atomically deducts required ingredients and grants the crafted weapon upgrade, consumable, or placed Workbench.
         /// </summary>
         public bool TryCraft(CraftingRecipeSO recipe, InventorySystem inventory, PlayerHotbarController hotbar = null)
         {
-            if (!CanCraft(recipe, inventory))
+            return TryCraft(recipe, inventory, hotbar, IsPlayerNearWorkbench());
+        }
+
+        /// <summary>
+        /// Deterministic crafting execution with explicit Workbench proximity check.
+        /// </summary>
+        public bool TryCraft(CraftingRecipeSO recipe, InventorySystem inventory, PlayerHotbarController hotbar, bool isNearWorkbench)
+        {
+            if (!CanCraft(recipe, inventory, isNearWorkbench))
             {
-                Debug.LogWarning($"[CraftingForge] Missing ingredients to craft '{(recipe != null ? recipe.displayName : "null")}'.");
+                Debug.LogWarning($"[CraftingForge] Cannot craft '{(recipe != null ? recipe.displayName : "null")}' (missing ingredients or Workbench).");
                 return false;
             }
 
@@ -98,13 +194,27 @@ namespace FindTheLover.Crafting
                 }
             }
 
-            // 3. Grant crafted inventory item (e.g., Healing Berries / Apple / Torch refill)
-            if (recipe.resultItem != null && recipe.resultItemQuantity > 0)
+            // 3. Place a live 3D WorkbenchStation right in front of the player when crafting a Workbench
+            if (recipe.spawnsWorkbenchOnCraft)
+            {
+                GameObject player = GameObject.Find("Quene_Player") ?? GameObject.FindGameObjectWithTag("Player");
+                Vector3 spawnPos = player != null
+                    ? player.transform.position + new Vector3(0f, 0f, 2.2f)
+                    : transform.position;
+                WorkbenchStation station = WorkbenchStation.SpawnWorkbenchAt(spawnPos, recipe.GetResultIcon());
+                FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnText(
+                    "WORKBENCH BUILT! NEW RECIPES UNLOCKED!",
+                    spawnPos + Vector3.up * 1.8f,
+                    FindTheLover.UI.Data.DamagePopupStyle.Heal);
+                OnWorkbenchBuilt?.Invoke(station);
+            }
+            // 4. Grant crafted inventory item (e.g., Healing Berries / Hearty Stew)
+            else if (recipe.resultItem != null && recipe.resultItemQuantity > 0)
             {
                 inventory.AddItem(recipe.resultItem, recipe.resultItemQuantity);
             }
 
-            // 4. Sync with GameDataManager & play forge sound
+            // 5. Sync with GameDataManager & play forge sound
             if (_anvilCraftSFX != null)
             {
                 AudioSource.PlayClipAtPoint(_anvilCraftSFX, transform.position);

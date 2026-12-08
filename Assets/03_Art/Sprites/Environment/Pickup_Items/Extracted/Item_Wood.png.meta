@@ -1,10 +1,7 @@
 fileFormatVersion: 2
 guid: 3a730985f78d72e4683e9fc3b0ae7c7b
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -7599990715406255205
-    second: Item_Wood_0
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,34 +95,12 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: Item_Wood_0
-      rect:
-        serializedVersion: 2
-        x: 17
-        y: 7
-        width: 240
-        height: 260
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b9b71f7f5b8678690800000000000000
-      internalID: -7599990715406255205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 3a730985f78d72e4683e9fc3b0ae7c7b
     internalID: 0
     vertices: []
     indices: 
@@ -134,8 +109,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      Item_Wood_0: -7599990715406255205
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

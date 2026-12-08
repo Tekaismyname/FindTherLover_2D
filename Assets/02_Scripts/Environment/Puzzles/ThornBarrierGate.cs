@@ -74,7 +74,7 @@ namespace FindTheLover.Environment.Puzzles
                     : new Color(0.95f, 0.35f, 0.30f, 1f);
                 FindTheLover.UI.InteractPromptUI.ShowPrompt(this, prompt, accent);
 
-                if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                if (FindTheLover.Core.GameSettingsManager.WasInteractPressedThisFrame())
                 {
                     TryBurnBarrier(_playerTorch);
                 }
@@ -100,6 +100,7 @@ namespace FindTheLover.Environment.Puzzles
                     "NEED SOUL FLAME!",
                     transform.position + Vector3.up * 2.2f,
                     FindTheLover.UI.Data.DamagePopupStyle.Blocked);
+                FindTheLover.Audio.AudioManager.Instance?.PlaySfx(FindTheLover.Audio.Data.SoundEffectId.ToolBlocked);
                 return false;
             }
 
@@ -115,6 +116,10 @@ namespace FindTheLover.Environment.Puzzles
             if (burnSFX != null)
             {
                 AudioSource.PlayClipAtPoint(burnSFX, transform.position);
+            }
+            else
+            {
+                FindTheLover.Audio.AudioManager.Instance?.PlaySfx(FindTheLover.Audio.Data.SoundEffectId.SoulFlameGate);
             }
 
             // Immediately disable physical blocking collider so player feels responsive unlocking

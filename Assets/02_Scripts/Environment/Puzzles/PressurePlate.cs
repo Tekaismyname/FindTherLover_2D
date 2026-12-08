@@ -63,7 +63,7 @@ namespace FindTheLover.Environment.Puzzles
         private Light _runeLight;
 
         // Runtime state
-        private HashSet<int> occupyingRootIDs = new HashSet<int>();
+        private readonly HashSet<GameObject> occupyingRoots = new HashSet<GameObject>();
         private Vector3 initialLocalPos;
         private Vector3 pressedLocalPos;
         private Vector3 targetLocalPos;
@@ -71,12 +71,12 @@ namespace FindTheLover.Environment.Puzzles
         private Coroutine releaseRoutine;
 
         public bool IsPressed => isPressed;
-        public int OccupantCount => occupyingRootIDs.Count;
+        public int OccupantCount => occupyingRoots.Count;
         public PlateMode CurrentPlateMode => plateMode;
 
         private void Awake()
         {
-            occupyingRootIDs.Clear();
+            occupyingRoots.Clear();
             isPressed = false;
 
             _audioSource = GetComponent<AudioSource>();
@@ -169,19 +169,19 @@ namespace FindTheLover.Environment.Puzzles
         }
 
         /// <summary>
-        /// Resolves a unique instance ID for the physical actor stepping on the plate.
+        /// Resolves the canonical root GameObject for the physical actor stepping on the plate.
         /// </summary>
-        private int GetOccupantID(Collider other)
+        private GameObject GetOccupantRoot(Collider other)
         {
             var cc = other.GetComponentInParent<CharacterController>();
-            if (cc != null) return cc.gameObject.GetInstanceID();
+            if (cc != null) return cc.gameObject;
 
             var agent = other.GetComponentInParent<NavMeshAgent>();
-            if (agent != null) return agent.gameObject.GetInstanceID();
+            if (agent != null) return agent.gameObject;
 
-            if (other.attachedRigidbody != null) return other.attachedRigidbody.gameObject.GetInstanceID();
+            if (other.attachedRigidbody != null) return other.attachedRigidbody.gameObject;
 
-            return other.gameObject.GetInstanceID();
+            return other.gameObject;
         }
 
         private void OnTriggerEnter(Collider other)
@@ -195,12 +195,12 @@ namespace FindTheLover.Environment.Puzzles
                 releaseRoutine = null;
             }
 
-            int occupantID = GetOccupantID(other);
+            GameObject occupantRoot = GetOccupantRoot(other);
 
-            if (occupyingRootIDs.Add(occupantID))
+            if (occupyingRoots.Add(occupantRoot))
             {
                 // When first valid entity steps onto the plate, trigger activation
-                if (occupyingRootIDs.Count == 1 && !isPressed)
+                if (occupyingRoots.Count == 1 && !isPressed)
                 {
                     SetPressedState(true);
                 }
@@ -211,12 +211,12 @@ namespace FindTheLover.Environment.Puzzles
         {
             if (!IsValidOccupant(other)) return;
 
-            int occupantID = GetOccupantID(other);
+            GameObject occupantRoot = GetOccupantRoot(other);
 
-            if (occupyingRootIDs.Remove(occupantID))
+            if (occupyingRoots.Remove(occupantRoot))
             {
                 // When last entity steps off the plate, handle release according to PlateMode
-                if (occupyingRootIDs.Count == 0 && isPressed)
+                if (occupyingRoots.Count == 0 && isPressed)
                 {
                     if (plateMode == PlateMode.PermanentLatch)
                     {
@@ -239,7 +239,7 @@ namespace FindTheLover.Environment.Puzzles
         {
             yield return new WaitForSeconds(releaseDelay);
 
-            if (occupyingRootIDs.Count == 0 && isPressed)
+            if (occupyingRoots.Count == 0 && isPressed)
             {
                 SetPressedState(false);
             }
@@ -255,7 +255,7 @@ namespace FindTheLover.Environment.Puzzles
             {
                 PlayAudio(pressSFX);
                 OnPressed?.Invoke();
-                Debug.Log($"[PressurePlate] {gameObject.name} PRESSED! Active occupants: {occupyingRootIDs.Count}");
+                Debug.Log($"[PressurePlate] {gameObject.name} PRESSED! Active occupants: {occupyingRoots.Count}");
             }
             else
             {

@@ -13,14 +13,18 @@ MonoBehaviour:
   m_Name: Recipe_10_AdamantiteSword
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Crafting.Data.CraftingRecipeSO
   recipeId: recipe_10_adamantitesword
-  displayName: Adamantite Blade
-  description: Forged stone blade (+12 melee DMG). Upgrades Hotbar Slot 1.
+  displayName: Adamantite Sword
+  description: Mythic luminous blade (+50 DMG) infused with Amber & Obsidian.
   tier: 4
   ingredients:
-  - item: {fileID: 11400000, guid: 0ae48770859fe674e8eeec1d9f49754e, type: 2}
-    requiredAmount: 8
-  - item: {fileID: 11400000, guid: 9d4cf6c8814af664b98fd68b8afde0d9, type: 2}
+  - item: {fileID: 11400000, guid: ac7dbad919ca8caef4daccc2715ff075, type: 2}
     requiredAmount: 6
+  - item: {fileID: 11400000, guid: 9d4cf6c8814af664b98fd68b8afde0d9, type: 2}
+    requiredAmount: 4
+  - item: {fileID: 11400000, guid: 0ae48770859fe674e8eeec1d9f49754e, type: 2}
+    requiredAmount: 4
   resultEquipment: {fileID: 11400000, guid: 5f53318e77bb30147ae2f11913cc3058, type: 2}
   resultItem: {fileID: 0}
   resultItemQuantity: 1
+  requiresWorkbench: 1
+  spawnsWorkbenchOnCraft: 0

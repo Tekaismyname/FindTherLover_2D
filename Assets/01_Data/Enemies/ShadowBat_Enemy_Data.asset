@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: ShadowBat_Enemy_Data
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Enemies.Data.EnemyDataSO
   enemyName: Shadow Bat
-  maxHealth: 30
+  maxHealth: 35
   moveSpeed: 6
   angularSpeed: 720
   acceleration: 16
   stoppingDistance: 1.2
   detectRadius: 14
   attackRange: 2.5
-  attackDamage: 14
+  attackDamage: 13
   attackCooldown: 3
   attackSound: {fileID: 0}
   hurtSound: {fileID: 0}

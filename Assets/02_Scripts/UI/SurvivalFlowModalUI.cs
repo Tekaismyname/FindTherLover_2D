@@ -37,6 +37,7 @@ namespace FindTheLover.UI
 
         private HealthSystem _playerHealth;
         private PlayerRespawnController _respawnController;
+        private Button _pauseSettingsButton;
 
         private bool _isPaused;
         private bool _isGameOverOpen;
@@ -53,12 +54,57 @@ namespace FindTheLover.UI
             if (_pauseFeedbackText != null) _pauseFeedbackText.text = string.Empty;
 
             BindButtons();
+            EnsurePauseSettingsButton();
             LocatePlayerSystems();
+        }
+
+        private void EnsurePauseSettingsButton()
+        {
+            if (_pauseSettingsButton != null || _pauseQuitButton == null) return;
+
+            Transform parent = _pauseQuitButton.transform.parent;
+            if (parent == null) return;
+
+            // Clone Quit button styling so Settings matches the Pause Menu aesthetic cleanly
+            GameObject clone = Instantiate(_pauseQuitButton.gameObject, parent);
+            clone.name = "Pause_Settings_Button";
+            clone.transform.SetSiblingIndex(_pauseQuitButton.transform.GetSiblingIndex());
+
+            // Offset cleanly if Pause card uses anchored positioning instead of a LayoutGroup
+            if (parent.GetComponent<VerticalLayoutGroup>() == null)
+            {
+                RectTransform quitRt = _pauseQuitButton.GetComponent<RectTransform>();
+                RectTransform setRt = clone.GetComponent<RectTransform>();
+                if (quitRt != null && setRt != null)
+                {
+                    setRt.anchoredPosition = quitRt.anchoredPosition;
+                    quitRt.anchoredPosition = quitRt.anchoredPosition + new Vector2(0f, -52f);
+                }
+            }
+
+            Image img = clone.GetComponent<Image>();
+            if (img != null) img.color = new Color(0.20f, 0.42f, 0.68f, 1f);
+
+            TextMeshProUGUI lbl = clone.GetComponentInChildren<TextMeshProUGUI>();
+            if (lbl != null) lbl.text = "SETTINGS  (AUDIO & CONTROLS)";
+
+            _pauseSettingsButton = clone.GetComponent<Button>();
+            if (_pauseSettingsButton != null)
+            {
+                _pauseSettingsButton.onClick.RemoveAllListeners();
+                _pauseSettingsButton.onClick.AddListener(OnPauseSettingsClicked);
+            }
+        }
+
+        private void OnPauseSettingsClicked()
+        {
+            SettingsModalUI.OpenSettings();
         }
 
         private void OnDestroy()
         {
             UnbindButtons();
+            if (_pauseSettingsButton != null) _pauseSettingsButton.onClick.RemoveListener(OnPauseSettingsClicked);
             if (_playerHealth != null) _playerHealth.OnDeath -= HandlePlayerDeath;
             if (_isPaused || _isGameOverOpen) Time.timeScale = 1f;
             GameModalState.IsPauseMenuOpen = false;
@@ -69,6 +115,7 @@ namespace FindTheLover.UI
         {
             if (_isGameOverOpen) return;
             if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+            if (GameModalState.LastEscapeConsumedFrame == Time.frameCount) return;
 
             // Do not open Pause Menu on top of Main Menu, Intro Cutscene, Crafting Forge, or TFT Augment Selection
             if (!GameModalState.CanOpenPauseMenu()) return;

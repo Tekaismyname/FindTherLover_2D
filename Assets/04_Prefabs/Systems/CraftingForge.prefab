@@ -45,6 +45,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Crafting.CraftingForge
   _recipes:
+  - {fileID: 11400000, guid: c377f3aa7e80d82d9786b92dac04434a, type: 2}
+  - {fileID: 11400000, guid: f58bb7df28690bb21b59b0899db820fb, type: 2}
+  - {fileID: 11400000, guid: 67ca28a74efd84445e6ebc52a749b805, type: 2}
+  - {fileID: 11400000, guid: dffb7b650af49f404593c1004f1e1a7c, type: 2}
+  - {fileID: 11400000, guid: 7b49846b2b620354cb6c5c9dbec41644, type: 2}
+  - {fileID: 11400000, guid: 4a60c1729fdecb9257db432a2e88d884, type: 2}
   - {fileID: 11400000, guid: 334328b19b334814990695bfec4bb80f, type: 2}
   - {fileID: 11400000, guid: 31d433ed3c6888f41a762966a5807b20, type: 2}
   - {fileID: 11400000, guid: 02cf7ed9d94616f42b76c5f339f3b476, type: 2}
@@ -57,6 +63,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 802ad22e815d0e24896b3a2c4c9ba3c9, type: 2}
   - {fileID: 11400000, guid: c434b2d6f42a0f9438de1d5ba4a10f6c, type: 2}
   - {fileID: 11400000, guid: fbab486fd2624eb4b95fe1d46fe47165, type: 2}
-  - {fileID: 11400000, guid: 57e3bedcb9e2d654bac9c59232d507ef, type: 2}
-  - {fileID: 11400000, guid: 7b49846b2b620354cb6c5c9dbec41644, type: 2}
+  - {fileID: 11400000, guid: 230e1c6db82ac65d5cb89d9d592ae62f, type: 2}
   _anvilCraftSFX: {fileID: 0}

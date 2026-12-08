@@ -26,6 +26,7 @@ namespace FindTheLover.Enemies
         [Header("Aerial Combat Parameters")]
         [Tooltip("Distance maintained while circling and stalking the target before diving.")]
         [SerializeField] private float orbitDistance = 4.0f;
+        public float OrbitDistance => orbitDistance;
 
         [Tooltip("Speed multiplier applied during the aggressive swoop dive attack.")]
         [SerializeField] private float diveSpeedMultiplier = 2.2f;

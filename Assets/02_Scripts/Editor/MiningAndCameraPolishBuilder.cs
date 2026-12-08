@@ -270,7 +270,7 @@ namespace FindTheLover.EditorTools
         private static int WireAllSceneRocks(ResourceDataSO stone, ResourceDataSO iron, ResourceDataSO crystal, ResourceDataSO obsidian)
         {
             int count = 0;
-            GameObject[] allObjects = Object.FindObjectsByType<GameObject>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            GameObject[] allObjects = Object.FindObjectsByType<GameObject>(FindObjectsInactive.Exclude);
 
             for (int i = 0; i < allObjects.Length; i++)
             {

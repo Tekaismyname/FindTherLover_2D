@@ -19,6 +19,10 @@ namespace FindTheLover.Environment
         private Vector3 _originalScale;
         private Coroutine _shakeCoroutine;
         private bool _isDead = false;
+        private float _sizeMultiplier = 1f;
+
+        /// <summary>Deterministic scale factor applied to mineral nodes (0.72..1.48), scaling HP and ore drop yield.</summary>
+        public float SizeMultiplier => _sizeMultiplier;
 
         /// <summary>
         /// Broadcast whenever any resource node is struck (finalDamage, hitPoint, wasBlockedByWrongTool, requiredTool).
@@ -49,11 +53,80 @@ namespace FindTheLover.Environment
 
         private void Awake()
         {
+            _originalScale = transform.localScale;
             if (resourceData != null)
             {
                 _currentHealth = resourceData.maxHealth;
             }
+        }
+
+        private void Start()
+        {
+            ApplyMineralRandomSizeAndGroundSnap();
+        }
+
+        /// <summary>
+        /// Applies deterministic random size variation (0.72x..1.48x), proportional Max HP scaling,
+        /// and slope-safe Terrain grounding to all mineral/rock nodes so zero boulders float in midair.
+        /// </summary>
+        private void ApplyMineralRandomSizeAndGroundSnap()
+        {
+            if (resourceData == null || resourceData.requiredTool != HarvestToolType.Pickaxe) return;
+
+            // Deterministic hash from world XZ keeps vein sizes consistent per world layout
+            int hash = Mathf.RoundToInt(transform.position.x * 73.1f) * 397 ^ Mathf.RoundToInt(transform.position.z * 131.7f);
+            float t01 = (Mathf.Abs(hash) % 1000) / 999f;
+            _sizeMultiplier = Mathf.Lerp(0.72f, 1.48f, t01);
+
+            transform.localScale = _originalScale * _sizeMultiplier;
             _originalScale = transform.localScale;
+            _currentHealth = Mathf.Round(resourceData.maxHealth * _sizeMultiplier);
+
+            // Ground rock bottom firmly into Terrain (sinking 0.16m so sloped hills never expose air gaps under edges)
+            Terrain owner = FindTerrainCovering(transform.position);
+            if (owner != null)
+            {
+                float groundY = owner.SampleHeight(transform.position) + owner.transform.position.y;
+                Renderer rend = GetComponentInChildren<Renderer>();
+                if (rend != null)
+                {
+                    float bottomY = rend.bounds.min.y;
+                    float deltaY = (groundY - 0.16f) - bottomY;
+                    transform.position += Vector3.up * deltaY;
+                }
+                else
+                {
+                    Vector3 p = transform.position;
+                    p.y = groundY - 0.12f;
+                    transform.position = p;
+                }
+            }
+        }
+
+        private static Terrain FindTerrainCovering(Vector3 worldPos)
+        {
+            Terrain[] terrains = Terrain.activeTerrains;
+            for (int i = 0; i < terrains.Length; i++)
+            {
+                Terrain t = terrains[i];
+                if (t == null || t.terrainData == null) continue;
+                Vector3 tp = t.transform.position;
+                Vector3 ts = t.terrainData.size;
+                if (worldPos.x >= tp.x && worldPos.x <= tp.x + ts.x && worldPos.z >= tp.z && worldPos.z <= tp.z + ts.z)
+                {
+                    return t;
+                }
+            }
+            return Terrain.activeTerrain;
+        }
+
+        /// <summary>
+        /// Pure deterministic drop-count calculator scaling mineral yield proportionally to vein size and augments.
+        /// </summary>
+        public static int ComputeScaledDropCount(int baseRoll, float sizeMultiplier, float augmentYieldMultiplier = 1f)
+        {
+            float clampedSize = Mathf.Clamp(sizeMultiplier, 0.5f, 2.0f);
+            return Mathf.Max(1, Mathf.RoundToInt(baseRoll * clampedSize * Mathf.Max(0.1f, augmentYieldMultiplier)));
         }
 
         /// <summary>
@@ -142,8 +215,8 @@ namespace FindTheLover.Environment
                 yieldMultiplier = augmentStats.HarvestMultiplier;
             }
 
-            int count = Mathf.Max(1, Mathf.RoundToInt(baseCount * yieldMultiplier));
-            Vector3 spawnOrigin = transform.position + Vector3.up * 2f;
+            int count = ComputeScaledDropCount(baseCount, _sizeMultiplier, yieldMultiplier);
+            Vector3 spawnOrigin = transform.position + Vector3.up * (1.2f * _sizeMultiplier);
 
             for (int i = 0; i < count; i++)
             {

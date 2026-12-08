@@ -27,6 +27,13 @@ namespace FindTheLover.Combat.UI
             {
                 healthSystem = GetComponentInParent<HealthSystem>();
             }
+
+            // Hide clunky floating red bar on Quene's head (replaced by handcrafted Top-Left PlayerVitalHUDView!)
+            if (healthSystem != null && (healthSystem.CompareTag("Player") || healthSystem.gameObject.name.Contains("Quene")))
+            {
+                gameObject.SetActive(false);
+                return;
+            }
         }
 
         private void OnEnable()

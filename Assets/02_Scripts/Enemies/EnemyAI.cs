@@ -179,6 +179,18 @@ namespace FindTheLover.Enemies
         {
             if (_currentState == EnemyState.Dead) return;
 
+            // GP-01 Fix: Freeze enemy perception, NavMesh movement, and attacks during Main Menu, Cutscene, Pause, or Game Over
+            if (FindTheLover.UI.GameModalState.IsWorldClockPaused)
+            {
+                if (_navAgent != null && _navAgent.enabled && _navAgent.isOnNavMesh && !_navAgent.isStopped)
+                {
+                    _navAgent.isStopped = true;
+                    _navAgent.velocity = Vector3.zero;
+                }
+                if (animator != null) animator.SetBool(IsMovingHash, false);
+                return;
+            }
+
             if (_targetPlayer == null)
             {
                 LocatePlayerTarget();

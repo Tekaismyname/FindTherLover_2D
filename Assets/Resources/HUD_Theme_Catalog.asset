@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f98af09d2af6ddefd4cc5698406f86a, type: 3}
+  m_Name: HUD_Theme_Catalog
+  m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.UI.Data.HUDThemeCatalogSO
+  panelWoodFrame: {fileID: 21300000, guid: 301c1a3367b8d20b198a6a454a2078b5, type: 3}
+  panelParchmentScroll: {fileID: 21300000, guid: 137d2c66101a6a925ac22bd656728736, type: 3}
+  slotCarvedWood: {fileID: 21300000, guid: 31ad71c0762becacca9949a558499564, type: 3}
+  slotSelectedGold: {fileID: 21300000, guid: c8e398eba86bbd9e50fa7309311b87dc, type: 3}
+  buttonOakBrass: {fileID: 21300000, guid: 8f52a43d2939fd40275bbf3e7d462602, type: 3}
+  barFrame: {fileID: 21300000, guid: e054167eeb81e44bdfa52da246e87ba0, type: 3}
+  barFill: {fileID: 21300000, guid: b6f01b53fd9e0827a856afc7e7b46962, type: 3}
+  badgeHeart: {fileID: 21300000, guid: d27dcab7b5c071cef95373f0ef34fc78, type: 3}
+  badgeSun: {fileID: 21300000, guid: 6f6fd6070ece161fbab01a841e6bf1c2, type: 3}
+  badgeMoon: {fileID: 21300000, guid: 0294a4a97b6bd1d0d7c0bc2847ac6ff0, type: 3}
+  badgeBag: {fileID: 21300000, guid: 3d8b2bcf97960c58e15d9c3a8d4868cd, type: 3}
+  portraitQuene: {fileID: 21300000, guid: c6d88a206b444324aa5761d5499b6665, type: 3}
+  warmGoldText: {r: 1, g: 0.88, b: 0.48, a: 1}
+  parchmentText: {r: 0.95, g: 0.9, b: 0.8, a: 1}
+  mutedSepiaText: {r: 0.76, g: 0.68, b: 0.56, a: 0.9}
+  crimsonHpFill: {r: 0.84, g: 0.18, b: 0.24, a: 1}
+  cyanShieldFill: {r: 0.24, g: 0.84, b: 0.96, a: 1}
+  amberDayFill: {r: 0.96, g: 0.72, b: 0.22, a: 1}
+  amethystNightFill: {r: 0.62, g: 0.32, b: 0.92, a: 1}
+  craftGreenTint: {r: 0.42, g: 0.86, b: 0.52, a: 1}
+  dangerRustTint: {r: 0.86, g: 0.44, b: 0.36, a: 1}

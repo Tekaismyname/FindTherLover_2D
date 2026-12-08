@@ -129,33 +129,135 @@ namespace FindTheLover.Player
         }
 
         /// <summary>
-        /// Consumes one healing food item from InventorySystem (Slot 5) to restore Health.
+        /// Clears all 4 Hotbar equipment slots and unequips the Modular Hand Socket for a true Muck-style
+        /// bare-handed New Survival start.
+        /// </summary>
+        public void ClearAllEquipmentSlotsForNewSurvival()
+        {
+            if (_equipmentSlots == null || _equipmentSlots.Length < 4)
+            {
+                _equipmentSlots = new EquipmentItemDataSO[4];
+            }
+            for (int i = 0; i < _equipmentSlots.Length; i++)
+            {
+                _equipmentSlots[i] = null;
+            }
+            _activeSlotIndex = 0;
+            if (_playerEquipment != null)
+            {
+                _playerEquipment.EquipItem(null);
+            }
+            if (_torchController != null)
+            {
+                _torchController.RestoreTorchState(TorchFlameType.Unlit, 0f);
+            }
+            OnHotbarChanged?.Invoke(_activeSlotIndex);
+        }
+
+        /// <summary>
+        /// Captures the 4 Hotbar equipment IDs for JSON Save persistence.
+        /// </summary>
+        public string[] GetEquipmentSlotIds()
+        {
+            var ids = new string[4];
+            for (int i = 0; i < 4; i++)
+            {
+                EquipmentItemDataSO eq = GetEquipmentInSlot(i);
+                ids[i] = eq != null ? eq.itemId : string.Empty;
+            }
+            return ids;
+        }
+
+        /// <summary>
+        /// Restores all 4 Hotbar slots from saved equipment IDs (used on Continue / Load JSON).
+        /// </summary>
+        public void RestoreEquipmentSlots(EquipmentItemDataSO[] restoredSlots, int activeIndex = 0)
+        {
+            if (_equipmentSlots == null || _equipmentSlots.Length < 4)
+            {
+                _equipmentSlots = new EquipmentItemDataSO[4];
+            }
+            for (int i = 0; i < 4; i++)
+            {
+                _equipmentSlots[i] = (restoredSlots != null && i < restoredSlots.Length) ? restoredSlots[i] : null;
+            }
+            SelectSlot(Mathf.Clamp(activeIndex, 0, 3));
+        }
+
+        /// <summary>
+        /// Evaluates all edible healing foods in Inventory (Hearty Stew > Apple > Red Berries > Wild Mushroom)
+        /// and returns the highest-healing item available plus total food count.
+        /// </summary>
+        public bool TryGetBestHealFood(out ItemDataSO bestFood, out float healAmount, out int totalEdibleCount)
+        {
+            bestFood = null;
+            healAmount = 0f;
+            totalEdibleCount = 0;
+            if (_inventory == null) return false;
+
+            var slots = _inventory.Slots;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                var st = slots[i];
+                if (st == null || st.itemData == null || st.quantity <= 0) continue;
+                float val = GetFoodHealValue(st.itemData);
+                if (val <= 0f) continue;
+
+                totalEdibleCount += st.quantity;
+                if (val > healAmount)
+                {
+                    healAmount = val;
+                    bestFood = st.itemData;
+                }
+            }
+            return bestFood != null;
+        }
+
+        public float GetFoodHealValue(ItemDataSO item)
+        {
+            if (item == null) return 0f;
+            string id = (item.itemId ?? string.Empty).ToLowerInvariant();
+            if (id.Contains("hearty_stew") || id.Contains("stew")) return 65f;
+            if (id.Contains("apple")) return 30f;
+            if (id.Contains("berr") || item == _consumableHealItem) return _consumableHealAmount;
+            if (id.Contains("mushroom")) return 15f;
+            return 0f;
+        }
+
+        /// <summary>
+        /// Consumes the best available healing food item from InventorySystem (Slot 5) to restore Health.
         /// </summary>
         public bool UseConsumableSlot()
         {
-            if (_consumableHealItem == null || _inventory == null || _healthSystem == null) return false;
+            if (_inventory == null || _healthSystem == null) return false;
             if (_healthSystem.IsDead || _healthSystem.CurrentHealth >= _healthSystem.MaxHealth) return false;
 
-            if (_inventory.RemoveItem(_consumableHealItem, 1))
+            if (!TryGetBestHealFood(out ItemDataSO targetFood, out float healVal, out _))
             {
-                _healthSystem.Heal(_consumableHealAmount);
+                Debug.LogWarning("[PlayerHotbarController] No healing food left in Inventory!");
+                return false;
+            }
+
+            if (_inventory.RemoveItem(targetFood, 1))
+            {
+                _healthSystem.Heal(healVal);
                 if (_animator != null)
                 {
                     _animator.SetTrigger(EatHealHash);
                 }
-                FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnDamage(_consumableHealAmount, transform.position + Vector3.up * 1.4f, FindTheLover.UI.Data.DamagePopupStyle.Heal);
+                FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnDamage(healVal, transform.position + Vector3.up * 1.4f, FindTheLover.UI.Data.DamagePopupStyle.Heal);
+                FindTheLover.Audio.AudioManager.Instance?.PlaySfx(FindTheLover.Audio.Data.SoundEffectId.EatHeal);
                 OnHotbarChanged?.Invoke(_activeSlotIndex);
                 return true;
             }
 
-            Debug.LogWarning("[PlayerHotbarController] No healing food left in Inventory!");
             return false;
         }
 
         public int GetConsumableCount()
         {
-            if (_inventory == null || _consumableHealItem == null) return 0;
-            return _inventory.GetItemCount(_consumableHealItem);
+            TryGetBestHealFood(out _, out _, out int total);
+            return total;
         }
 
         public static int MapEquipmentTypeToSlot(EquipmentType type)

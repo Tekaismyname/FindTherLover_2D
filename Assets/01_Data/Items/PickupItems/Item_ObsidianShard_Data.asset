@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57e2eda20039c8547ac0435287fe907d, type: 3}
+  m_Name: Item_ObsidianShard_Data
+  m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Items.ItemDataSO
+  itemId: obsidian_shard
+  itemName: Obsidian Shard
+  itemType: 0
+  icon: {fileID: 21300000, guid: 88d287a606f4553ab685dee8bdf65d76, type: 3}
+  description: Volcanic dark crystal mined from Runic Obsidian rocks. Required for Obsidian gear.
+  maxStack: 99
+  worldPrefab: {fileID: 154152484307240778, guid: 2cf4b2df2a5aa5a6a1f491c0caa130b3, type: 3}

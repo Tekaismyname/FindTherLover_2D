@@ -6,100 +6,43 @@ using FindTheLover.Items;
 namespace FindTheLover.UI
 {
     /// <summary>
-    /// Presentation Layer View for displaying resource counters on the player HUD.
-    /// Strictly Event-Driven: Only refreshes when OnInventoryChanged fires.
+    /// Legacy Top-Left Resource Collection HUD slot — intentionally hidden in v1.0 so the screen stays
+    /// clean and uncluttered. Players inspect all resources & equipped weapons inside the Valheim/Minecraft
+    /// Inventory modal opened via [E] (and via the clickable [E] BAG button on PlayerVitalHUDView).
     /// </summary>
     public class HUDInventoryView : MonoBehaviour
     {
-        [Header("Data Reference")]
-        [Tooltip("Blueprint data of the wood item to count")]
+        [Header("Legacy Scene References (Preserved for Inspector Compatibility)")]
         [SerializeField] private ItemDataSO woodItemData;
-
-        [Header("UI Elements")]
-        [Tooltip("TextMeshPro text component displaying the wood quantity")]
         [SerializeField] private TextMeshProUGUI woodCountText;
-
-        [Tooltip("Image component displaying the wood icon")]
         [SerializeField] private Image woodiconImage;
-
-        [Header("Source")]
-        [Tooltip("Reference to the player's inventory system. If null, automatically finds local player.")]
         [SerializeField] private InventorySystem playerInventory;
 
-        private void Start()
+        private void Awake()
         {
-            // if inventory not assigned in inspector, automatically  locate player's inventory'
-            if (playerInventory == null)
-            {
-                var player = GameObject.FindWithTag("Player");
-                if (player != null)
-                {
-                    if (playerInventory == null)
-                    {
-                        playerInventory = player.GetComponentInParent<InventorySystem>();
-                    }
-                }
-            }
-
-            // setup icon from itemDataSO if assigned
-            if (woodiconImage != null && woodItemData != null && woodItemData.icon != null)
-            {
-                woodiconImage.sprite = woodItemData.icon;
-            }
-
-
-            // subcribe to inventory  changes
-            SubscribeToEvents();
-
-            // Initial UI  refresh
-            RefreshDisplay();
+            HideLegacyCollectionBar();
         }
-
 
         private void OnEnable()
         {
-            SubscribeToEvents();
+            HideLegacyCollectionBar();
         }
 
-        private void OnDisable()
+        private void Start()
         {
-            UnsubscribeFromEvents();
+            HideLegacyCollectionBar();
         }
 
-        private void SubscribeToEvents()
-        {
-            if (playerInventory != null)
-            {
-                playerInventory.OnInventoryChanged -= RefreshDisplay;
-                playerInventory.OnInventoryChanged += RefreshDisplay;
-
-            }
-        }
-
-        private void UnsubscribeFromEvents()
-        {
-            if (playerInventory != null)
-            {
-                playerInventory.OnInventoryChanged -= RefreshDisplay;
-            }
-        }
-        
-         /// <summary>
-        /// Recalculates total wood and updates text display.
-        /// </summary
         public void RefreshDisplay()
         {
-            if (woodCountText == null) return;
-
-            int totalWood = 0;
-            if (playerInventory != null && woodItemData != null)
-            {
-                totalWood = playerInventory.GetItemCount(woodItemData);
-            }
-
-            woodCountText.text = $"x {totalWood}";
+            HideLegacyCollectionBar();
         }
-        
-    }
 
+        private void HideLegacyCollectionBar()
+        {
+            if (woodCountText != null) woodCountText.gameObject.SetActive(false);
+            if (woodiconImage != null) woodiconImage.gameObject.SetActive(false);
+            gameObject.SetActive(false);
+        }
+    }
 }

@@ -10,15 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 64b67dcf4b4e43a4aa35c165eb5a1999, type: 3}
-  m_Name: Recipe_13_BerryRation
+  m_Name: Recipe_00d_Workbench
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Crafting.Data.CraftingRecipeSO
-  recipeId: recipe_13_berryration
-  displayName: Berry Heal Ration (x3)
-  description: Forged stone blade (+12 melee DMG). Upgrades Hotbar Slot 1.
+  recipeId: recipe_00d_workbench
+  displayName: Crafting Workbench
+  description: Sturdy timber craft table unlocking Stone, Iron, Obsidian & Adamantite forging!
   tier: 0
   ingredients:
   - item: {fileID: 11400000, guid: 1aa87ad4142c52a429766db61cf095ad, type: 2}
+    requiredAmount: 4
+  - item: {fileID: 11400000, guid: 05a7702f8f011c54890f9a34e0af25ad, type: 2}
+    requiredAmount: 3
+  - item: {fileID: 11400000, guid: 268f21afce37c961d495d4b8ccf0e7d7, type: 2}
     requiredAmount: 2
   resultEquipment: {fileID: 0}
-  resultItem: {fileID: 11400000, guid: 05343c9859725f143ba10f1b75403c4e, type: 2}
-  resultItemQuantity: 3
+  resultItem: {fileID: 11400000, guid: 46dbd8b2f629e7f88ab71728b5308dca, type: 2}
+  resultItemQuantity: 1
+  requiresWorkbench: 0
+  spawnsWorkbenchOnCraft: 1

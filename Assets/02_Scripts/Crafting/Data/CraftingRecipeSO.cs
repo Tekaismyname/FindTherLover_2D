@@ -42,6 +42,13 @@ namespace FindTheLover.Crafting.Data
 
         [Min(1)] public int resultItemQuantity = 1;
 
+        [Header("Crafting Station Requirements (Muck Progression)")]
+        [Tooltip("When true, the player must stand near a placed Crafting Workbench to forge this recipe.")]
+        public bool requiresWorkbench = false;
+
+        [Tooltip("When true, crafting this recipe immediately places a usable 3D WorkbenchStation in front of the player.")]
+        public bool spawnsWorkbenchOnCraft = false;
+
         /// <summary>
         /// Returns the primary display sprite for this recipe's output.
         /// </summary>

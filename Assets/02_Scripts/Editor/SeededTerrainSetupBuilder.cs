@@ -169,7 +169,7 @@ namespace FindTheLover.EditorTools
 
             Terrain earlyTerrain = null;
             Terrain endGameTerrain = null;
-            foreach (Terrain t in Object.FindObjectsByType<Terrain>(FindObjectsSortMode.None))
+            foreach (Terrain t in Object.FindObjectsByType<Terrain>())
             {
                 if (t.name == "Terrain_Zone2_ToxicIsland") endGameTerrain = t;
                 else if (t.name == "Terrain") earlyTerrain = t;
