@@ -61,7 +61,9 @@ namespace FindTheLover.Items
             {
                 transform.rotation = Camera.main.transform.rotation;
             }
-            transform.position = _basePos + Vector3.up * (0.07f * Mathf.Sin(Time.time * 2.5f + _bobPhase));
+            bool isHeavyStone = _itemData != null && _itemData.itemId != null && _itemData.itemId.ToLowerInvariant().Contains("stone");
+            float bobAmp = isHeavyStone ? 0f : 0.025f;
+            transform.position = _basePos + Vector3.up * (bobAmp * Mathf.Sin(Time.time * 2.4f + _bobPhase));
         }
 
         private void Update()

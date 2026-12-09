@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: e66864fe7cc2c664fbce507308779a6f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2414520427356734574
+    second: GraveTitanSkeleton_ShockwaveSlam_fw_0
+  - first:
+      213: 7707681384509440219
+    second: GraveTitanSkeleton_ShockwaveSlam_fw_1
+  - first:
+      213: 7681178531934049712
+    second: GraveTitanSkeleton_ShockwaveSlam_fw_2
+  - first:
+      213: 1276272128767940860
+    second: GraveTitanSkeleton_ShockwaveSlam_fw_3
+  - first:
+      213: -3182482399630540447
+    second: GraveTitanSkeleton_ShockwaveSlam_fw_4
+  - first:
+      213: 2674068854269999280
+    second: GraveTitanSkeleton_ShockwaveSlam_fw_5
+  - first:
+      213: -2678121925761747108
+    second: GraveTitanSkeleton_ShockwaveSlam_fw_6
+  - first:
+      213: 5717579077489647269
+    second: GraveTitanSkeleton_ShockwaveSlam_fw_7
+  - first:
+      213: -3030545128247258903
+    second: GraveTitanSkeleton_ShockwaveSlam_fw_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_ShockwaveSlam_fw_0
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 602
+        width: 271
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b3a78c676ed7ed0800000000000000
+      internalID: -2414520427356734574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_ShockwaveSlam_fw_1
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 602
+        width: 294
+        height: 378
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd08395d16f27fa60800000000000000
+      internalID: 7707681384509440219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_ShockwaveSlam_fw_2
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 908
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5194c9d27099a60800000000000000
+      internalID: 7681178531934049712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_ShockwaveSlam_fw_3
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 638
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf8d1f73dba36b110800000000000000
+      internalID: 1276272128767940860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_ShockwaveSlam_fw_4
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 602
+        width: 300
+        height: 297
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 161c61a7e1d85d3d0800000000000000
+      internalID: -3182482399630540447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_ShockwaveSlam_fw_5
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 564
+        width: 377
+        height: 325
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b8f2b384733c1520800000000000000
+      internalID: 2674068854269999280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_ShockwaveSlam_fw_6
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 44
+        width: 431
+        height: 334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5739cd3c4665dad0800000000000000
+      internalID: -2678121925761747108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_ShockwaveSlam_fw_7
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 73
+        width: 340
+        height: 348
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aed9f0c0ebe85f40800000000000000
+      internalID: 5717579077489647269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_ShockwaveSlam_fw_8
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 102
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e0180b234751f5d0800000000000000
+      internalID: -3030545128247258903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GraveTitanSkeleton_ShockwaveSlam_fw_0: -2414520427356734574
+      GraveTitanSkeleton_ShockwaveSlam_fw_1: 7707681384509440219
+      GraveTitanSkeleton_ShockwaveSlam_fw_2: 7681178531934049712
+      GraveTitanSkeleton_ShockwaveSlam_fw_3: 1276272128767940860
+      GraveTitanSkeleton_ShockwaveSlam_fw_4: -3182482399630540447
+      GraveTitanSkeleton_ShockwaveSlam_fw_5: 2674068854269999280
+      GraveTitanSkeleton_ShockwaveSlam_fw_6: -2678121925761747108
+      GraveTitanSkeleton_ShockwaveSlam_fw_7: 5717579077489647269
+      GraveTitanSkeleton_ShockwaveSlam_fw_8: -3030545128247258903
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

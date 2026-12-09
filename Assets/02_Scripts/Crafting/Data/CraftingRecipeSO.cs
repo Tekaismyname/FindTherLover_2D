@@ -46,8 +46,14 @@ namespace FindTheLover.Crafting.Data
         [Tooltip("When true, the player must stand near a placed Crafting Workbench to forge this recipe.")]
         public bool requiresWorkbench = false;
 
-        [Tooltip("When true, crafting this recipe immediately places a usable 3D WorkbenchStation in front of the player.")]
+        [Tooltip("When true, crafting this recipe enters Ghost Placement Mode to build a WorkbenchStation.")]
         public bool spawnsWorkbenchOnCraft = false;
+
+        [Tooltip("When true, crafting this recipe enters Ghost Placement Mode to build a Stone Smelting Furnace.")]
+        public bool spawnsFurnaceOnCraft = false;
+
+        [Tooltip("When true, crafting this recipe enters Ghost Placement Mode to build a single-use Campfire (Max 1 active).")]
+        public bool spawnsCampfireOnCraft = false;
 
         /// <summary>
         /// Returns the primary display sprite for this recipe's output.

@@ -68,8 +68,8 @@ namespace FindTheLover.Player
             else if (Keyboard.current.digit4Key.wasPressedThisFrame) SelectSlot(3);
             else if (Keyboard.current.digit5Key.wasPressedThisFrame) UseConsumableSlot();
 
-            // Mouse wheel quick cycling across equipment slots 1-4
-            if (Mouse.current != null)
+            // Mouse wheel quick cycling disabled in Fixed HD-2D mode so scroll wheel zooms camera cleanly
+            if (!FindTheLover.CameraSystem.CameraLookController.IsFixedDioramaActive && Mouse.current != null)
             {
                 float scrollY = Mouse.current.scroll.ReadValue().y;
                 if (scrollY > 0.1f) SelectSlot((_activeSlotIndex + 3) % 4);

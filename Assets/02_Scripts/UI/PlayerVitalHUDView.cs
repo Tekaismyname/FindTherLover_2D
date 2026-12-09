@@ -21,8 +21,11 @@ namespace FindTheLover.UI
         private Image _shieldFillImg;
         private TextMeshProUGUI _hpText;
         private TextMeshProUGUI _bagBtnText;
+        private Image _goldCoinIconImg;
+        private TextMeshProUGUI _goldAmountText;
 
         private HealthSystem _playerHealth;
+        private PlayerGoldWallet _goldWallet;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -31,7 +34,9 @@ namespace FindTheLover.UI
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void AutoBootstrap()
+        private static void AutoBootstrap() => EnsureBootstrapped();
+
+        public static void EnsureBootstrapped()
         {
             if (Instance != null) return;
             GameObject hudCanvas = GameObject.Find("HUD_Canvas");
@@ -47,6 +52,7 @@ namespace FindTheLover.UI
         {
             LocateAndSubscribe();
             RefreshBagHotkeyLabel();
+            RefreshGoldBadgeIcon();
             GameSettingsManager.OnSettingsChanged += RefreshBagHotkeyLabel;
 
             if (_panelRoot != null && (GameModalState.IsMainMenuOpen || GameModalState.IsCutscenePlaying))
@@ -58,6 +64,7 @@ namespace FindTheLover.UI
         private void OnDestroy()
         {
             if (_playerHealth != null) _playerHealth.OnHealthChanged -= HandleHealthChanged;
+            if (_goldWallet != null) _goldWallet.OnGoldChanged -= HandleGoldChanged;
             GameSettingsManager.OnSettingsChanged -= RefreshBagHotkeyLabel;
             if (Instance == this) Instance = null;
         }
@@ -74,6 +81,42 @@ namespace FindTheLover.UI
                 _playerHealth.OnHealthChanged += HandleHealthChanged;
                 HandleHealthChanged(_playerHealth.CurrentHealth, _playerHealth.MaxHealth);
             }
+
+            _goldWallet = PlayerGoldWallet.EnsureInstance();
+            if (_goldWallet != null)
+            {
+                _goldWallet.OnGoldChanged -= HandleGoldChanged;
+                _goldWallet.OnGoldChanged += HandleGoldChanged;
+                HandleGoldChanged(_goldWallet.CurrentGold, 0);
+            }
+        }
+
+        private void HandleGoldChanged(int newBalance, int delta)
+        {
+            if (_goldAmountText != null)
+            {
+                _goldAmountText.text = $"{newBalance} G";
+            }
+            if (_goldCoinIconImg != null && _goldCoinIconImg.sprite == null)
+            {
+                RefreshGoldBadgeIcon();
+            }
+        }
+
+        private void RefreshGoldBadgeIcon()
+        {
+            if (_goldCoinIconImg == null) return;
+            if (GameDataManager.Instance != null && GameDataManager.Instance.MasterCatalog != null)
+            {
+                var coinData = GameDataManager.Instance.MasterCatalog.GetItemById("gold_coin");
+                if (coinData != null && coinData.icon != null)
+                {
+                    _goldCoinIconImg.sprite = coinData.icon;
+                    _goldCoinIconImg.color = Color.white;
+                    return;
+                }
+            }
+            _goldCoinIconImg.color = new Color(1.00f, 0.84f, 0.22f, 1f);
         }
 
         private void HandleHealthChanged(float current, float max)
@@ -263,6 +306,43 @@ namespace FindTheLover.UI
             _hpText.fontStyle = FontStyles.Bold;
             _hpText.color = Color.white;
             _hpText.alignment = TextAlignmentOptions.Center;
+
+            // 5. Handcrafted Wood-Brass Gold Wallet Pill docked cleanly to the right of Quene's Vital Plaque
+            GameObject goldPillGo = new GameObject("GoldWallet_Pill", typeof(RectTransform));
+            goldPillGo.transform.SetParent(root, false);
+            RectTransform gprt = goldPillGo.GetComponent<RectTransform>();
+            gprt.anchorMin = new Vector2(1f, 0.5f);
+            gprt.anchorMax = new Vector2(1f, 0.5f);
+            gprt.pivot = new Vector2(0f, 0.5f);
+            gprt.anchoredPosition = new Vector2(10f, 0f);
+            gprt.sizeDelta = new Vector2(114f, 40f);
+            IndieHUDTheme.ApplyWoodPanel(goldPillGo.AddComponent<Image>());
+
+            GameObject coinIconGo = new GameObject("GoldCoinIcon", typeof(RectTransform));
+            coinIconGo.transform.SetParent(goldPillGo.transform, false);
+            RectTransform cirt = coinIconGo.GetComponent<RectTransform>();
+            cirt.anchorMin = new Vector2(0f, 0.5f);
+            cirt.anchorMax = new Vector2(0f, 0.5f);
+            cirt.pivot = new Vector2(0f, 0.5f);
+            cirt.anchoredPosition = new Vector2(9f, 0f);
+            cirt.sizeDelta = new Vector2(24f, 24f);
+            _goldCoinIconImg = coinIconGo.AddComponent<Image>();
+            _goldCoinIconImg.preserveAspect = true;
+            RefreshGoldBadgeIcon();
+
+            GameObject goldValGo = new GameObject("GoldAmountText", typeof(RectTransform));
+            goldValGo.transform.SetParent(goldPillGo.transform, false);
+            RectTransform gvrt = goldValGo.GetComponent<RectTransform>();
+            gvrt.anchorMin = Vector2.zero;
+            gvrt.anchorMax = Vector2.one;
+            gvrt.offsetMin = new Vector2(36f, 2f);
+            gvrt.offsetMax = new Vector2(-8f, -2f);
+            _goldAmountText = goldValGo.AddComponent<TextMeshProUGUI>();
+            _goldAmountText.text = "0 G";
+            _goldAmountText.fontSize = 15f;
+            _goldAmountText.fontStyle = FontStyles.Bold;
+            _goldAmountText.color = cat != null ? cat.warmGoldText : new Color(1f, 0.88f, 0.42f, 1f);
+            _goldAmountText.alignment = TextAlignmentOptions.MidlineLeft;
         }
     }
 }

@@ -1,0 +1,477 @@
+fileFormatVersion: 2
+guid: 05c95066e5fe3fc4db17f4b593551656
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3264276506967475596
+    second: Quene_Attack01_bw_l_0
+  - first:
+      213: 1317125057199795922
+    second: Quene_Attack01_bw_l_1
+  - first:
+      213: 6783049749037685930
+    second: Quene_Attack01_bw_l_2
+  - first:
+      213: -3657283596976660743
+    second: Quene_Attack01_bw_l_3
+  - first:
+      213: 3340881810230109487
+    second: Quene_Attack01_bw_l_4
+  - first:
+      213: -7704948809247864504
+    second: Quene_Attack01_bw_l_5
+  - first:
+      213: -2254540841057701988
+    second: Quene_Attack01_bw_l_6
+  - first:
+      213: 7671842491281971069
+    second: Quene_Attack01_bw_l_7
+  - first:
+      213: -8096095502358675431
+    second: Quene_Attack01_bw_l_8
+  - first:
+      213: 8061249581478302556
+    second: Quene_Attack01_bw_l_9
+  - first:
+      213: -8716331247800398657
+    second: Quene_Attack01_bw_l_10
+  - first:
+      213: 430659086241845515
+    second: Quene_Attack01_bw_l_11
+  - first:
+      213: -6392915434382951097
+    second: Quene_Attack01_bw_l_12
+  - first:
+      213: -6546883506042221685
+    second: Quene_Attack01_bw_l_13
+  - first:
+      213: 1839205461108418533
+    second: Quene_Attack01_bw_l_14
+  - first:
+      213: -702474560850560181
+    second: Quene_Attack01_bw_l_15
+  - first:
+      213: 7482361846584146357
+    second: Quene_Attack01_bw_l_16
+  - first:
+      213: -3942376319377266013
+    second: Quene_Attack01_bw_l_17
+  - first:
+      213: 3549784864446578475
+    second: Quene_Attack01_bw_l_18
+  - first:
+      213: 967209681557017371
+    second: Quene_Attack01_bw_l_19
+  - first:
+      213: -806932438634039018
+    second: Quene_Attack01_bw_l_20
+  - first:
+      213: 5948091867029896059
+    second: Quene_Attack01_bw_l_21
+  - first:
+      213: 3815533218887699273
+    second: Quene_Attack01_bw_l_22
+  - first:
+      213: -3009408377796269905
+    second: Quene_Attack01_bw_l_23
+  - first:
+      213: -4566797200709682075
+    second: Quene_Attack01_bw_l_24
+  - first:
+      213: -615743422263888657
+    second: Quene_Attack01_bw_l_25
+  - first:
+      213: -7500637171143393703
+    second: Quene_Attack01_bw_l_26
+  - first:
+      213: 7875928872583351442
+    second: Quene_Attack01_bw_l_27
+  - first:
+      213: 5126145638941680670
+    second: Quene_Attack01_bw_l_28
+  - first:
+      213: -2124008397522671708
+    second: Quene_Attack01_bw_l_29
+  - first:
+      213: -2202817751528952314
+    second: Quene_Attack01_bw_l_30
+  - first:
+      213: 5149034533358135933
+    second: Quene_Attack01_bw_l_31
+  - first:
+      213: 1650640980281162512
+    second: Quene_Attack01_bw_l_32
+  - first:
+      213: 5467194060172346492
+    second: Quene_Attack01_bw_l_33
+  - first:
+      213: 7783584957713525271
+    second: Quene_Attack01_bw_l_34
+  - first:
+      213: -6082429795554920721
+    second: Quene_Attack01_bw_l_35
+  - first:
+      213: -1512393848129638073
+    second: Quene_Attack01_bw_l_36
+  - first:
+      213: 3306488193370541455
+    second: Quene_Attack01_bw_l_37
+  - first:
+      213: -3941872178354594295
+    second: Quene_Attack01_bw_l_38
+  - first:
+      213: -6638200132107172370
+    second: Quene_Attack01_bw_l_39
+  - first:
+      213: -2220616747314164810
+    second: Quene_Attack01_bw_l_40
+  - first:
+      213: -334794415822263077
+    second: Quene_Attack01_bw_l_41
+  - first:
+      213: -1097145398806584502
+    second: Quene_Attack01_bw_l_42
+  - first:
+      213: 6678541645149452532
+    second: Quene_Attack01_bw_l_43
+  - first:
+      213: -657881998815341394
+    second: Quene_Attack01_bw_l_44
+  - first:
+      213: -6454825941229980240
+    second: Quene_Attack01_bw_l_45
+  - first:
+      213: -7524222415482493523
+    second: Quene_Attack01_bw_l_46
+  - first:
+      213: -8629373430643855233
+    second: Quene_Attack01_bw_l_47
+  - first:
+      213: 4464587233092439333
+    second: Quene_Attack01_bw_l_48
+  - first:
+      213: 2438695697514821627
+    second: Quene_Attack01_bw_l_49
+  - first:
+      213: 6070170389745793027
+    second: Quene_Attack01_bw_l_50
+  - first:
+      213: -220454436003240266
+    second: Quene_Attack01_bw_l_51
+  - first:
+      213: 7913531555425359384
+    second: Quene_Attack01_bw_l_52
+  - first:
+      213: -2311835208873271661
+    second: Quene_Attack01_bw_l_53
+  - first:
+      213: 823292794350496578
+    second: Quene_Attack01_bw_l_54
+  - first:
+      213: 8792659296774590304
+    second: Quene_Attack01_bw_l_55
+  - first:
+      213: 7460278139390777525
+    second: Quene_Attack01_bw_l_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 61.38697
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quene_Attack01_bw_l_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.45165744, y: 0.46742785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c85037e203a0d4d20800000000000000
+      internalID: 3264276506967475596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack01_bw_l_1
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4820442, y: 0.46742785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dee827d24e574210800000000000000
+      internalID: 1317125057199795922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack01_bw_l_2
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4654696, y: 0.46742785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aac91310fcb322e50800000000000000
+      internalID: 6783049749037685930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack01_bw_l_3
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.45165744, y: 0.46742785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fed75712f7be3dc0800000000000000
+      internalID: -3657283596976660743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack01_bw_l_4
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5400553, y: 0.46742785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f25645f3e423d5e20800000000000000
+      internalID: 3340881810230109487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack01_bw_l_5
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5552486, y: 0.46742785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849463c61e5821590800000000000000
+      internalID: -7704948809247864504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 02acc74929d134a4686d4439ff1f1a4d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quene_Attack01_bw_l_0: 3264276506967475596
+      Quene_Attack01_bw_l_1: 1317125057199795922
+      Quene_Attack01_bw_l_10: -8716331247800398657
+      Quene_Attack01_bw_l_11: 430659086241845515
+      Quene_Attack01_bw_l_12: -6392915434382951097
+      Quene_Attack01_bw_l_13: -6546883506042221685
+      Quene_Attack01_bw_l_14: 1839205461108418533
+      Quene_Attack01_bw_l_15: -702474560850560181
+      Quene_Attack01_bw_l_16: 7482361846584146357
+      Quene_Attack01_bw_l_17: -3942376319377266013
+      Quene_Attack01_bw_l_18: 3549784864446578475
+      Quene_Attack01_bw_l_19: 967209681557017371
+      Quene_Attack01_bw_l_2: 6783049749037685930
+      Quene_Attack01_bw_l_20: -806932438634039018
+      Quene_Attack01_bw_l_21: 5948091867029896059
+      Quene_Attack01_bw_l_22: 3815533218887699273
+      Quene_Attack01_bw_l_23: -3009408377796269905
+      Quene_Attack01_bw_l_24: -4566797200709682075
+      Quene_Attack01_bw_l_25: -615743422263888657
+      Quene_Attack01_bw_l_26: -7500637171143393703
+      Quene_Attack01_bw_l_27: 7875928872583351442
+      Quene_Attack01_bw_l_28: 5126145638941680670
+      Quene_Attack01_bw_l_29: -2124008397522671708
+      Quene_Attack01_bw_l_3: -3657283596976660743
+      Quene_Attack01_bw_l_30: -2202817751528952314
+      Quene_Attack01_bw_l_31: 5149034533358135933
+      Quene_Attack01_bw_l_32: 1650640980281162512
+      Quene_Attack01_bw_l_33: 5467194060172346492
+      Quene_Attack01_bw_l_34: 7783584957713525271
+      Quene_Attack01_bw_l_35: -6082429795554920721
+      Quene_Attack01_bw_l_36: -1512393848129638073
+      Quene_Attack01_bw_l_37: 3306488193370541455
+      Quene_Attack01_bw_l_38: -3941872178354594295
+      Quene_Attack01_bw_l_39: -6638200132107172370
+      Quene_Attack01_bw_l_4: 3340881810230109487
+      Quene_Attack01_bw_l_40: -2220616747314164810
+      Quene_Attack01_bw_l_41: -334794415822263077
+      Quene_Attack01_bw_l_42: -1097145398806584502
+      Quene_Attack01_bw_l_43: 6678541645149452532
+      Quene_Attack01_bw_l_44: -657881998815341394
+      Quene_Attack01_bw_l_45: -6454825941229980240
+      Quene_Attack01_bw_l_46: -7524222415482493523
+      Quene_Attack01_bw_l_47: -8629373430643855233
+      Quene_Attack01_bw_l_48: 4464587233092439333
+      Quene_Attack01_bw_l_49: 2438695697514821627
+      Quene_Attack01_bw_l_5: -7704948809247864504
+      Quene_Attack01_bw_l_50: 6070170389745793027
+      Quene_Attack01_bw_l_51: -220454436003240266
+      Quene_Attack01_bw_l_52: 7913531555425359384
+      Quene_Attack01_bw_l_53: -2311835208873271661
+      Quene_Attack01_bw_l_54: 823292794350496578
+      Quene_Attack01_bw_l_55: 8792659296774590304
+      Quene_Attack01_bw_l_56: 7460278139390777525
+      Quene_Attack01_bw_l_6: -2254540841057701988
+      Quene_Attack01_bw_l_7: 7671842491281971069
+      Quene_Attack01_bw_l_8: -8096095502358675431
+      Quene_Attack01_bw_l_9: 8061249581478302556
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

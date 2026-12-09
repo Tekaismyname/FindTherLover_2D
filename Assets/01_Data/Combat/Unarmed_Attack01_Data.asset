@@ -15,7 +15,7 @@ MonoBehaviour:
   attackName: Punch
   animatorTrigger: Attack
   comboStep: 1
-  damage: 8
+  damage: 4
   knockbackForce: 2
   lockMovementDuration: 0.3
   comboChainWindow: 0.8

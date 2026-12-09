@@ -3,6 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using FindTheLover.Audio;
+using FindTheLover.Audio.Data;
 using FindTheLover.Augments;
 using FindTheLover.Combat;
 using FindTheLover.Core;
@@ -164,6 +166,7 @@ namespace FindTheLover.UI
             GameModalState.IsGameOverOpen = true;
             _gameOverBackdrop.SetActive(true);
             RefreshSummaryText(_gameOverStatsText);
+            RefreshCampfireReviveButtonState();
 
             _prevCursorLock = Cursor.lockState;
             _prevCursorVisible = Cursor.visible;
@@ -239,6 +242,30 @@ namespace FindTheLover.UI
         private void OnRespawnCampfireClicked()
         {
             LocatePlayerSystems();
+
+            // Single-Use Craftable Campfire rule: cannot revive unless a lit Campfire is currently placed!
+            if (!CampfireSanctuary.HasActiveCampfire)
+            {
+                AudioManager.Instance?.PlaySfx(SoundEffectId.ToolBlocked);
+                RefreshCampfireReviveButtonState();
+                return;
+            }
+
+            int currentDay = DayNightCycleManager.Instance != null ? DayNightCycleManager.Instance.CurrentDay : 1;
+            PlayerGoldWallet wallet = PlayerGoldWallet.EnsureInstance();
+
+            if (!wallet.TryConsumeRevive(currentDay, out int spentGold))
+            {
+                AudioManager.Instance?.PlaySfx(SoundEffectId.ToolBlocked);
+                RefreshCampfireReviveButtonState();
+                return;
+            }
+
+            if (spentGold > 0)
+            {
+                AudioManager.Instance?.PlaySfx(SoundEffectId.GoldCoin);
+            }
+
             CloseGameOverScreen();
             if (_respawnController != null)
             {
@@ -247,6 +274,65 @@ namespace FindTheLover.UI
             else if (_playerHealth != null)
             {
                 _playerHealth.SetMaxHealth(_playerHealth.MaxHealth, resetCurrentHealth: true);
+                CampfireSanctuary.ConsumeActiveCampfireOnRevive();
+            }
+
+            GameDataManager.Instance?.CaptureSnapshotFromWorld();
+        }
+
+        private void RefreshCampfireReviveButtonState()
+        {
+            if (_respawnCampfireButton == null) return;
+
+            bool hasCampfire = CampfireSanctuary.HasActiveCampfire;
+            int currentDay = DayNightCycleManager.Instance != null ? DayNightCycleManager.Instance.CurrentDay : 1;
+            PlayerGoldWallet wallet = PlayerGoldWallet.EnsureInstance();
+            int nextCost = wallet.GetNextReviveCost(currentDay);
+            bool canAfford = wallet.CanReviveAtCampfire(currentDay);
+            bool canRevive = hasCampfire && canAfford;
+
+            _respawnCampfireButton.interactable = canRevive;
+
+            Image btnImg = _respawnCampfireButton.GetComponent<Image>();
+            if (btnImg != null)
+            {
+                if (!hasCampfire || !canAfford)
+                {
+                    btnImg.color = new Color(0.32f, 0.22f, 0.22f, 0.85f);
+                }
+                else if (nextCost == 0)
+                {
+                    btnImg.color = new Color(0.24f, 0.56f, 0.34f, 1f);
+                }
+                else
+                {
+                    btnImg.color = new Color(0.68f, 0.48f, 0.16f, 1f);
+                }
+            }
+
+            TextMeshProUGUI lbl = _respawnCampfireButton.GetComponentInChildren<TextMeshProUGUI>();
+            if (lbl != null)
+            {
+                if (!hasCampfire)
+                {
+                    lbl.text = "NO CAMPFIRE PLACED — BUILD ONE FIRST";
+                    lbl.color = new Color(0.90f, 0.62f, 0.56f, 0.94f);
+                }
+                else if (nextCost == 0)
+                {
+                    lbl.text = $"REVIVE AT CAMPFIRE  ({wallet.FreeRevivesRemaining}/{PlayerGoldWallet.DefaultFreeRevives} FREE • 1-USE)";
+                    lbl.color = Color.white;
+                }
+                else if (canAfford)
+                {
+                    lbl.text = $"REVIVE AT CAMPFIRE  (-{nextCost}G • 1-USE)";
+                    lbl.color = new Color(1f, 0.96f, 0.82f, 1f);
+                }
+                else
+                {
+                    lbl.text = $"NEED {nextCost}G TO REVIVE  (HAVE {wallet.CurrentGold}G)";
+                    lbl.color = new Color(0.86f, 0.64f, 0.60f, 0.92f);
+                }
             }
         }
 
@@ -267,8 +353,11 @@ namespace FindTheLover.UI
             int day = DayNightCycleManager.Instance != null ? DayNightCycleManager.Instance.CurrentDay : 1;
             int seed = SeededWorldTerrainManager.Instance != null ? SeededWorldTerrainManager.Instance.WorldSeed : 20261119;
             int augCount = AugmentManager.Instance != null ? AugmentManager.Instance.TotalActiveAugmentCount : 0;
+            PlayerGoldWallet wallet = PlayerGoldWallet.Instance;
+            int gold = wallet != null ? wallet.CurrentGold : 0;
+            int freeRevives = wallet != null ? wallet.FreeRevivesRemaining : PlayerGoldWallet.DefaultFreeRevives;
 
-            targetText.text = $"DAY {day} / 20   |   WORLD SEED: {seed}   |   AUGMENTS: {augCount}";
+            targetText.text = $"DAY {day} / 20   |   GOLD: {gold}G   |   FREE REVIVE: {freeRevives}   |   AUGMENTS: {augCount}   |   SEED: {seed}";
         }
 
         private void LocatePlayerSystems()

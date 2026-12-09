@@ -52,6 +52,8 @@ namespace FindTheLover.Core
         private PlayerHotbarController _playerHotbar;
         private PlayerTorchController _playerTorch;
         private PlayerAugmentStats _playerAugmentStats;
+        private bool _isSyncingSnapshot;
+        private bool _pendingInspectorPush;
 
         /// <summary>Fired whenever live GameData is synchronized or loaded.</summary>
         public event Action<GameSaveData> OnGameDataUpdated;
@@ -89,6 +91,13 @@ namespace FindTheLover.Core
 
         private void Update()
         {
+            // Push any Inspector edits made to CurrentData during Play Mode straight into live Inventory & GoldWallet!
+            if (_pendingInspectorPush)
+            {
+                _pendingInspectorPush = false;
+                ApplyInspectorInventoryAndGoldToPlayer();
+            }
+
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (_enableDevQuickSaveHotkeys && Keyboard.current != null)
             {
@@ -102,6 +111,54 @@ namespace FindTheLover.Core
                 }
             }
 #endif
+        }
+
+        private void OnValidate()
+        {
+            if (Application.isPlaying && !_isSyncingSnapshot && _currentData != null)
+            {
+                _pendingInspectorPush = true;
+            }
+        }
+
+        /// <summary>
+        /// Pushes Inspector edits on CurrentData (inventorySlots quantities & player gold/revives) immediately into
+        /// the live InventorySystem and PlayerGoldWallet so QA tweaks in the Inspector take effect instantaneously!
+        /// </summary>
+        [ContextMenu("Apply Inspector GameData To Player")]
+        public void ApplyInspectorInventoryAndGoldToPlayer()
+        {
+            if (_currentData == null || _isSyncingSnapshot) return;
+            if (_playerInventory == null) BindGameplaySystems();
+
+            _isSyncingSnapshot = true;
+            try
+            {
+                if (_playerInventory != null && _masterCatalog != null)
+                {
+                    var syncedSlots = new List<ItemStack>();
+                    for (int i = 0; i < _currentData.inventorySlots.Count; i++)
+                    {
+                        var entry = _currentData.inventorySlots[i];
+                        if (string.IsNullOrWhiteSpace(entry.itemId) || entry.quantity <= 0) continue;
+                        ItemDataSO item = _masterCatalog.GetItemById(entry.itemId);
+                        if (item != null)
+                        {
+                            syncedSlots.Add(new ItemStack(item, entry.quantity));
+                        }
+                    }
+                    _playerInventory.ClearAndLoadSlots(syncedSlots);
+                }
+
+                PlayerGoldWallet.EnsureInstance().RestoreState(
+                    _currentData.player.goldCoins,
+                    _currentData.player.freeRevivesRemaining,
+                    _currentData.player.paidReviveCount);
+            }
+            finally
+            {
+                _isSyncingSnapshot = false;
+            }
         }
 
         /// <summary>
@@ -141,6 +198,15 @@ namespace FindTheLover.Core
             if (AugmentManager.Instance != null) AugmentManager.Instance.OnAugmentSelected += HandleAugmentSelected;
             if (DayNightCycleManager.Instance != null) DayNightCycleManager.Instance.OnDayStarted += HandleNewDayStarted;
             if (SeededWorldTerrainManager.Instance != null) SeededWorldTerrainManager.Instance.OnWorldSeedGenerated += HandleWorldSeedChanged;
+
+            PlayerGoldWallet wallet = PlayerGoldWallet.EnsureInstance();
+            if (wallet != null)
+            {
+                wallet.OnGoldChanged -= HandleGoldChanged;
+                wallet.OnGoldChanged += HandleGoldChanged;
+                wallet.OnReviveStateChanged -= HandleReviveStateChanged;
+                wallet.OnReviveStateChanged += HandleReviveStateChanged;
+            }
         }
 
         private void UnbindGameplaySystems()
@@ -151,12 +217,31 @@ namespace FindTheLover.Core
             if (AugmentManager.Instance != null) AugmentManager.Instance.OnAugmentSelected -= HandleAugmentSelected;
             if (DayNightCycleManager.Instance != null) DayNightCycleManager.Instance.OnDayStarted -= HandleNewDayStarted;
             if (SeededWorldTerrainManager.Instance != null) SeededWorldTerrainManager.Instance.OnWorldSeedGenerated -= HandleWorldSeedChanged;
+            if (PlayerGoldWallet.Instance != null)
+            {
+                PlayerGoldWallet.Instance.OnGoldChanged -= HandleGoldChanged;
+                PlayerGoldWallet.Instance.OnReviveStateChanged -= HandleReviveStateChanged;
+            }
         }
 
         /// <summary>
         /// Captures the complete live state from all gameplay systems into <see cref="CurrentData"/>.
         /// </summary>
         public GameSaveData CaptureSnapshotFromWorld()
+        {
+            if (_isSyncingSnapshot) return _currentData;
+            _isSyncingSnapshot = true;
+            try
+            {
+                return CaptureSnapshotInternal();
+            }
+            finally
+            {
+                _isSyncingSnapshot = false;
+            }
+        }
+
+        private GameSaveData CaptureSnapshotInternal()
         {
             if (_playerTransform == null) BindGameplaySystems();
             if (_currentData == null) _currentData = new GameSaveData();
@@ -203,8 +288,18 @@ namespace FindTheLover.Core
                 _currentData.player.hotbarSlotIds = _playerHotbar.GetEquipmentSlotIds();
                 _currentData.player.activeHotbarSlotIndex = _playerHotbar.ActiveSlotIndex;
             }
+            if (PlayerGoldWallet.Instance != null)
+            {
+                _currentData.player.goldCoins = PlayerGoldWallet.Instance.CurrentGold;
+                _currentData.player.freeRevivesRemaining = PlayerGoldWallet.Instance.FreeRevivesRemaining;
+                _currentData.player.paidReviveCount = PlayerGoldWallet.Instance.PaidReviveCount;
+            }
             _currentData.world.hasBuiltWorkbench = WorkbenchStation.TryGetPrimaryWorkbenchPosition(out Vector3 wbPos);
             _currentData.world.workbenchPosition = wbPos;
+            _currentData.world.hasBuiltFurnace = FurnaceStation.TryGetPrimaryFurnacePosition(out Vector3 furnPos);
+            _currentData.world.furnacePosition = furnPos;
+            _currentData.world.hasPlacedCampfire = CampfireSanctuary.TryGetActiveCampfirePosition(out Vector3 campPos);
+            _currentData.world.campfirePosition = campPos;
 
             // 3. Inventory Items
             _currentData.inventorySlots.Clear();
@@ -325,6 +420,12 @@ namespace FindTheLover.Core
                 _playerTorch.RestoreTorchState((TorchFlameType)data.player.torchFlameType, data.player.torchRemainingFuel);
             }
 
+            // 5b. Restore Player Gold Wallet & Revive Ledger
+            PlayerGoldWallet.EnsureInstance().RestoreState(
+                data.player.goldCoins,
+                data.player.freeRevivesRemaining,
+                data.player.paidReviveCount);
+
             // 6. Restore Hotbar Equipment Slots & Equipped Item
             if (_playerHotbar != null && _masterCatalog != null && data.player.hotbarSlotIds != null && data.player.hotbarSlotIds.Length == 4)
             {
@@ -341,12 +442,22 @@ namespace FindTheLover.Core
                 _playerEquipment.EquipItem(eq);
             }
 
-            // 6b. Restore placed Workbench if saved
+            // 6b. Restore placed Workbench & Smelting Furnace if saved
             WorkbenchStation.ClearAllRuntimeWorkbenches();
             if (data.world.hasBuiltWorkbench)
             {
                 Sprite wbIcon = _masterCatalog != null ? _masterCatalog.GetItemById("workbench")?.icon : null;
                 WorkbenchStation.SpawnWorkbenchAt(data.world.workbenchPosition, wbIcon);
+            }
+            FurnaceStation.ClearAllRuntimeFurnaces();
+            if (data.world.hasBuiltFurnace)
+            {
+                FurnaceStation.SpawnFurnaceAt(data.world.furnacePosition);
+            }
+            CampfireSanctuary.ClearAllRuntimeCampfires();
+            if (data.world.hasPlacedCampfire)
+            {
+                CampfireSanctuary.SpawnCampfireAt(data.world.campfirePosition);
             }
 
             // 7. Restore Inventory Slots
@@ -477,6 +588,17 @@ namespace FindTheLover.Core
             _currentData.player.maxHealth = max;
         }
         private void HandleAugmentSelected(AugmentDataSO augment, int newStack) => CaptureSnapshotFromWorld();
+        private void HandleGoldChanged(int newBalance, int delta)
+        {
+            if (_currentData == null) return;
+            _currentData.player.goldCoins = newBalance;
+        }
+        private void HandleReviveStateChanged(int freeLeft, int paidCount)
+        {
+            if (_currentData == null) return;
+            _currentData.player.freeRevivesRemaining = freeLeft;
+            _currentData.player.paidReviveCount = paidCount;
+        }
         private void HandleWorldSeedChanged(int newSeed) => CaptureSnapshotFromWorld();
         private void HandleNewDayStarted(int newDay)
         {

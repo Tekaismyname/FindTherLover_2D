@@ -1,0 +1,361 @@
+fileFormatVersion: 2
+guid: be465666cba67b64eb500839c52cb36d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1018915640186372656
+    second: Quene_Attack02_fw_r_0
+  - first:
+      213: -2401612905835803498
+    second: Quene_Attack02_fw_r_1
+  - first:
+      213: -2449726716038029579
+    second: Quene_Attack02_fw_r_2
+  - first:
+      213: -5127923450166052852
+    second: Quene_Attack02_fw_r_3
+  - first:
+      213: -7394398479425028599
+    second: Quene_Attack02_fw_r_4
+  - first:
+      213: 4513149759810670610
+    second: Quene_Attack02_fw_r_5
+  - first:
+      213: 3618121247847108227
+    second: Quene_Attack02_fw_r_6
+  - first:
+      213: -4728555338999626958
+    second: Quene_Attack02_fw_r_7
+  - first:
+      213: 6264686322052766741
+    second: Quene_Attack02_fw_r_8
+  - first:
+      213: -5434147957359483011
+    second: Quene_Attack02_fw_r_9
+  - first:
+      213: 6171967988967577734
+    second: Quene_Attack02_fw_r_10
+  - first:
+      213: -7465383873905594446
+    second: Quene_Attack02_fw_r_11
+  - first:
+      213: -7392987720420359331
+    second: Quene_Attack02_fw_r_12
+  - first:
+      213: 4511591192330206877
+    second: Quene_Attack02_fw_r_13
+  - first:
+      213: 7717364332426890693
+    second: Quene_Attack02_fw_r_14
+  - first:
+      213: -3388045310110841865
+    second: Quene_Attack02_fw_r_15
+  - first:
+      213: 1925833369086426108
+    second: Quene_Attack02_fw_r_16
+  - first:
+      213: -5062817828060381929
+    second: Quene_Attack02_fw_r_17
+  - first:
+      213: 5008157320101468306
+    second: Quene_Attack02_fw_r_18
+  - first:
+      213: 1617614448048410992
+    second: Quene_Attack02_fw_r_19
+  - first:
+      213: 7666344547098302736
+    second: Quene_Attack02_fw_r_20
+  - first:
+      213: 2240325563292326005
+    second: Quene_Attack02_fw_r_21
+  - first:
+      213: -7858712008876410966
+    second: Quene_Attack02_fw_r_22
+  - first:
+      213: -5665558110514968152
+    second: Quene_Attack02_fw_r_23
+  - first:
+      213: 1533249074931980940
+    second: Quene_Attack02_fw_r_24
+  - first:
+      213: 7474107597181562539
+    second: Quene_Attack02_fw_r_25
+  - first:
+      213: 4656573473214756825
+    second: Quene_Attack02_fw_r_26
+  - first:
+      213: -2023937116385892127
+    second: Quene_Attack02_fw_r_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 63.48209
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quene_Attack02_fw_r_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.48895028, y: 0.4920973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0320665506ae32e00800000000000000
+      internalID: 1018915640186372656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack02_fw_r_1
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4930939, y: 0.4920973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69cc9a359c1cbaed0800000000000000
+      internalID: -2401612905835803498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack02_fw_r_2
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4920973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fed4cde782d00ed0800000000000000
+      internalID: -2449726716038029579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack02_fw_r_3
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.48480663, y: 0.4920973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c08f47d7ac4f5d8b0800000000000000
+      internalID: -5127923450166052852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack02_fw_r_4
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.48066297, y: 0.4920973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ebe2a92c1d16990800000000000000
+      internalID: -7394398479425028599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack02_fw_r_5
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 0
+        width: 362
+        height: 724
+      alignment: 9
+      pivot: {x: 0.47790056, y: 0.4920973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21097ab7bcde1ae30800000000000000
+      internalID: 4513149759810670610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0d3e64d284925af41b437c3a94487561
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quene_Attack02_fw_r_0: 1018915640186372656
+      Quene_Attack02_fw_r_1: -2401612905835803498
+      Quene_Attack02_fw_r_10: 6171967988967577734
+      Quene_Attack02_fw_r_11: -7465383873905594446
+      Quene_Attack02_fw_r_12: -7392987720420359331
+      Quene_Attack02_fw_r_13: 4511591192330206877
+      Quene_Attack02_fw_r_14: 7717364332426890693
+      Quene_Attack02_fw_r_15: -3388045310110841865
+      Quene_Attack02_fw_r_16: 1925833369086426108
+      Quene_Attack02_fw_r_17: -5062817828060381929
+      Quene_Attack02_fw_r_18: 5008157320101468306
+      Quene_Attack02_fw_r_19: 1617614448048410992
+      Quene_Attack02_fw_r_2: -2449726716038029579
+      Quene_Attack02_fw_r_20: 7666344547098302736
+      Quene_Attack02_fw_r_21: 2240325563292326005
+      Quene_Attack02_fw_r_22: -7858712008876410966
+      Quene_Attack02_fw_r_23: -5665558110514968152
+      Quene_Attack02_fw_r_24: 1533249074931980940
+      Quene_Attack02_fw_r_25: 7474107597181562539
+      Quene_Attack02_fw_r_26: 4656573473214756825
+      Quene_Attack02_fw_r_27: -2023937116385892127
+      Quene_Attack02_fw_r_3: -5127923450166052852
+      Quene_Attack02_fw_r_4: -7394398479425028599
+      Quene_Attack02_fw_r_5: 4513149759810670610
+      Quene_Attack02_fw_r_6: 3618121247847108227
+      Quene_Attack02_fw_r_7: -4728555338999626958
+      Quene_Attack02_fw_r_8: 6264686322052766741
+      Quene_Attack02_fw_r_9: -5434147957359483011
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

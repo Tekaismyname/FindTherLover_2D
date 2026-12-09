@@ -1,0 +1,325 @@
+fileFormatVersion: 2
+guid: 78b7819222c740143999cc9dbe02292c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 552941567290008715
+    second: VenomousSporeBehemoth_AcidBarrage_fw_0
+  - first:
+      213: -1459273705917521060
+    second: VenomousSporeBehemoth_AcidBarrage_fw_1
+  - first:
+      213: -1470819885584289327
+    second: VenomousSporeBehemoth_AcidBarrage_fw_2
+  - first:
+      213: 8072309504901688003
+    second: VenomousSporeBehemoth_AcidBarrage_fw_3
+  - first:
+      213: 4826993412320507963
+    second: VenomousSporeBehemoth_AcidBarrage_fw_4
+  - first:
+      213: 1046494499299364242
+    second: VenomousSporeBehemoth_AcidBarrage_fw_5
+  - first:
+      213: -4094179149962390411
+    second: VenomousSporeBehemoth_AcidBarrage_fw_6
+  - first:
+      213: -4032060813610407564
+    second: VenomousSporeBehemoth_AcidBarrage_fw_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_AcidBarrage_fw_0
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 603
+        width: 304
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b846ed30d617ca700800000000000000
+      internalID: 552941567290008715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_AcidBarrage_fw_1
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 603
+        width: 299
+        height: 304
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c53e7b8cb4e9fbbe0800000000000000
+      internalID: -1459273705917521060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_AcidBarrage_fw_2
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 603
+        width: 329
+        height: 304
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d1fa275b19969be0800000000000000
+      internalID: -1470819885584289327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_AcidBarrage_fw_3
+      rect:
+        serializedVersion: 2
+        x: 1613
+        y: 603
+        width: 349
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3caacacc9ba960070800000000000000
+      internalID: 8072309504901688003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_AcidBarrage_fw_4
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 91
+        width: 364
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b38b38a1fececf240800000000000000
+      internalID: 4826993412320507963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_AcidBarrage_fw_5
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 91
+        width: 320
+        height: 297
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29d832ad335e58e00800000000000000
+      internalID: 1046494499299364242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_AcidBarrage_fw_6
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 91
+        width: 304
+        height: 301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5745ea741cd8e27c0800000000000000
+      internalID: -4094179149962390411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_AcidBarrage_fw_7
+      rect:
+        serializedVersion: 2
+        x: 1639
+        y: 91
+        width: 303
+        height: 301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479aaf38d0e3b08c0800000000000000
+      internalID: -4032060813610407564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VenomousSporeBehemoth_AcidBarrage_fw_0: 552941567290008715
+      VenomousSporeBehemoth_AcidBarrage_fw_1: -1459273705917521060
+      VenomousSporeBehemoth_AcidBarrage_fw_2: -1470819885584289327
+      VenomousSporeBehemoth_AcidBarrage_fw_3: 8072309504901688003
+      VenomousSporeBehemoth_AcidBarrage_fw_4: 4826993412320507963
+      VenomousSporeBehemoth_AcidBarrage_fw_5: 1046494499299364242
+      VenomousSporeBehemoth_AcidBarrage_fw_6: -4094179149962390411
+      VenomousSporeBehemoth_AcidBarrage_fw_7: -4032060813610407564
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

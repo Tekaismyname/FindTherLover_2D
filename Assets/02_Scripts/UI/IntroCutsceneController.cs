@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using FindTheLover.CameraSystem;
 using FindTheLover.Core;
 using FindTheLover.UI.Data;
 
@@ -60,7 +61,10 @@ namespace FindTheLover.UI
 
         private void Start()
         {
-            HideAllCutsceneVisuals();
+            if (!_isPlaying)
+            {
+                HideAllCutsceneVisuals();
+            }
             if (_skipButton != null) _skipButton.onClick.AddListener(RequestSkipAll);
         }
 
@@ -198,10 +202,12 @@ namespace FindTheLover.UI
 
                 Transform cam = Camera.main.transform;
                 Vector3 startCamPos = beachPos + _cutsceneData.cameraStartOffset;
-                // End pose matches CameraLookController's exact gameplay orbit behind Quene (Pitch 15 deg, Distance 10.5m, looking North)
-                Quaternion endRot = Quaternion.Euler(15f, 0f, 0f);
-                Vector3 endPivot = beachPos + new Vector3(0f, 1.2f, 0f);
-                Vector3 endCamPos = endPivot + endRot * new Vector3(0f, 0f, -10.5f);
+                // End pose matches CameraLookController's Fixed HD-2D Diorama angle (Pitch 28 deg, Distance 21.5m, looking North)
+                float endPitch = CameraLookController.IsFixedDioramaActive ? 28f : 15f;
+                float endDist = CameraLookController.IsFixedDioramaActive ? 21.5f : 10.5f;
+                Quaternion endRot = Quaternion.Euler(endPitch, 0f, 0f);
+                Vector3 endPivot = beachPos + new Vector3(0f, 1.35f, 0f);
+                Vector3 endCamPos = endPivot + endRot * new Vector3(0f, 0f, -endDist);
 
                 // First look at Quene & Shipwreck, then sweep gently north along the S-curve trail toward Campfire Sanctuary
                 Vector3 focusStart = beachPos + new Vector3(0f, 1.4f, 0f);
@@ -231,9 +237,11 @@ namespace FindTheLover.UI
             else if (Camera.main != null)
             {
                 // Immediate clean gameplay camera snap when skipped
-                Quaternion endRot = Quaternion.Euler(15f, 0f, 0f);
-                Vector3 endPivot = beachPos + new Vector3(0f, 1.2f, 0f);
-                Camera.main.transform.position = endPivot + endRot * new Vector3(0f, 0f, -10.5f);
+                float endPitch = CameraLookController.IsFixedDioramaActive ? 28f : 15f;
+                float endDist = CameraLookController.IsFixedDioramaActive ? 21.5f : 10.5f;
+                Quaternion endRot = Quaternion.Euler(endPitch, 0f, 0f);
+                Vector3 endPivot = beachPos + new Vector3(0f, 1.35f, 0f);
+                Camera.main.transform.position = endPivot + endRot * new Vector3(0f, 0f, -endDist);
                 Camera.main.transform.rotation = endRot;
             }
 
@@ -245,8 +253,9 @@ namespace FindTheLover.UI
             GameModalState.IsCutscenePlaying = false;
             MainMenuModalUI.SetGameplayHudVisible(true);
             MainMenuModalUI.SetGameplayControlsEnabled(true);
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            bool freeCursor = CameraLookController.IsFixedDioramaActive;
+            Cursor.lockState = freeCursor ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = freeCursor;
 
             if (GameDataManager.Instance != null && GameDataManager.Instance.CurrentData != null)
             {

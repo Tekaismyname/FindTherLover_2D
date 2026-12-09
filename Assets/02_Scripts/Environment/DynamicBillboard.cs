@@ -45,6 +45,17 @@ namespace FindTheLover.Environment
 
         private void LateUpdate()
         {
+            // In Fixed HD-2D Diorama mode, lock all trees, rocks, and characters strictly facing the fixed camera
+            // so nothing ever spins around dynamically when transitioning scenes or walking past props.
+            if (Application.isPlaying && FindTheLover.CameraSystem.CameraLookController.IsFixedDioramaActive)
+            {
+                if (transform.rotation != Quaternion.identity)
+                {
+                    transform.rotation = Quaternion.identity;
+                }
+                return;
+            }
+
             if (_mainCam == null) _mainCam = Camera.main;
             if (_mainCam == null) return;
 

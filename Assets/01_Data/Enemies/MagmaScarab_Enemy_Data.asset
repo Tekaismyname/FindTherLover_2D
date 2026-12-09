@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: MagmaScarab_Enemy_Data
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Enemies.Data.EnemyDataSO
   enemyName: Magma Scarab
-  maxHealth: 45
-  moveSpeed: 5.2
+  maxHealth: 150
+  moveSpeed: 5.4
   angularSpeed: 720
   acceleration: 20
   stoppingDistance: 1.6
-  detectRadius: 12
+  detectRadius: 14
   attackRange: 2.1
-  attackDamage: 18
+  attackDamage: 28
   attackCooldown: 1
   attackSound: {fileID: 0}
   hurtSound: {fileID: 0}

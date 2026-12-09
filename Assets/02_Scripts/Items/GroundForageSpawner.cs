@@ -24,12 +24,26 @@ namespace FindTheLover.Items
         private readonly List<GameObject> _spawnedPickups = new List<GameObject>();
         private Transform _container;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            Instance = null;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void AutoBootstrap()
+        private static void AutoBootstrap() => EnsureBootstrapped();
+
+        public static void EnsureBootstrapped()
         {
             if (Instance != null) return;
+            if (Terrain.activeTerrains == null || Terrain.activeTerrains.Length == 0) return;
             GameObject host = new GameObject("GroundForageSpawner_Runtime");
             Instance = host.AddComponent<GroundForageSpawner>();
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         private void Awake()
@@ -171,7 +185,9 @@ namespace FindTheLover.Items
                 return false;
             }
 
-            Vector3 spawnPos = new Vector3(xzPos.x, groundY + 0.36f, xzPos.z);
+            bool isStone = item.itemId != null && item.itemId.ToLowerInvariant().Contains("stone");
+            float groundLift = isStone ? 0.10f : 0.18f;
+            Vector3 spawnPos = new Vector3(xzPos.x, groundY + groundLift, xzPos.z);
 
             GameObject obj = new GameObject($"Forage_{item.itemId}");
             obj.transform.SetParent(_container, true);

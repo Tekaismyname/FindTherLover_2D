@@ -37,6 +37,9 @@ namespace FindTheLover.Combat.Data
         [Tooltip("When enabled, hard veins (Iron Ore, Amber Crystal, Obsidian) require the exact matching tool to deal damage.")]
         public bool requireExactTool = false;
 
+        [Tooltip("Minimum WeaponMaterialTier required to mine/chop (0=Wood, 1=Stone, 2=Iron, 3=Obsidian, 4=Adamantite). Lower tier tools deal 0 DMG.")]
+        [Range(0, 4)] public int requiredToolTier = 0;
+
         [Header("Durability")]
         [Tooltip("Maximum hit points before the node breaks.")]
         public float maxHealth = 60f;

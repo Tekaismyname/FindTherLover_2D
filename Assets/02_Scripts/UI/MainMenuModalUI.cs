@@ -67,6 +67,23 @@ namespace FindTheLover.UI
                 if (ctrlLabel != null) ctrlLabel.text = "SETTINGS & CONTROLS";
             }
 
+            // Honor cross-scene launch intent from MenuGame.unity (Scene 0) without showing a duplicate menu
+            if (GameLaunchBridge.TryConsumeIntent(out MenuLaunchMode launchMode, out int launchSeed))
+            {
+                if (_menuRootPanel != null) _menuRootPanel.SetActive(false);
+                if (launchMode == MenuLaunchMode.NewSurvival)
+                {
+                    if (_seedInputField != null) _seedInputField.text = launchSeed.ToString();
+                    OnNewSurvivalClicked();
+                    return;
+                }
+                if (launchMode == MenuLaunchMode.ContinueSave)
+                {
+                    OnContinueClicked();
+                    return;
+                }
+            }
+
             if (_showOnStart)
             {
                 OpenMainMenu();
@@ -191,8 +208,9 @@ namespace FindTheLover.UI
             {
                 SetGameplayHudVisible(true);
                 SetGameplayControlsEnabled(true);
-                Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;
+                bool freeCursor = CameraLookController.IsFixedDioramaActive;
+                Cursor.lockState = freeCursor ? CursorLockMode.None : CursorLockMode.Locked;
+                Cursor.visible = freeCursor;
             }
         }
 
@@ -213,8 +231,9 @@ namespace FindTheLover.UI
 
             SetGameplayHudVisible(true);
             SetGameplayControlsEnabled(true);
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            bool freeCursor = CameraLookController.IsFixedDioramaActive;
+            Cursor.lockState = freeCursor ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = freeCursor;
         }
 
         private void OnRandomSeedClicked()
@@ -223,7 +242,7 @@ namespace FindTheLover.UI
             if (_seedInputField != null) _seedInputField.text = rnd.ToString();
         }
 
-        private static void PrepareBareHandedNewSurvival(int worldSeed)
+        public static void PrepareBareHandedNewSurvival(int worldSeed)
         {
             PlayerHotbarController hotbar = Object.FindAnyObjectByType<PlayerHotbarController>(FindObjectsInactive.Include);
             if (hotbar != null)
@@ -252,7 +271,12 @@ namespace FindTheLover.UI
                 DayNightCycleManager.Instance.RestoreCycleState(1, 0.25f);
             }
 
+            PlayerGoldWallet.EnsureInstance().ResetForNewSurvival();
+
             WorkbenchStation.ClearAllRuntimeWorkbenches();
+            FurnaceStation.ClearAllRuntimeFurnaces();
+            CampfireSanctuary.ClearAllRuntimeCampfires();
+            GroundForageSpawner.EnsureBootstrapped();
             if (GroundForageSpawner.Instance != null)
             {
                 GroundForageSpawner.Instance.RespawnForageables(worldSeed);
@@ -319,7 +343,7 @@ namespace FindTheLover.UI
                 string n = ch.name;
                 if (n == "MainMenu_Root" || n == "IntroCutscene_Root" || n == "SurvivalFlowUI_Root" ||
                     n == "CraftingModal_Root" || n == "AugmentSelectionModal_Root" || n == "InteractPrompt_Root" ||
-                    n == "SettingsModal_Root")
+                    n == "SettingsModal_Root" || n == "SmeltingModal_Root")
                 {
                     continue;
                 }

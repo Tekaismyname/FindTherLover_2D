@@ -1,0 +1,273 @@
+fileFormatVersion: 2
+guid: 8ca2d161784903f479a817598bb38133
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4643807332800260347
+    second: Quene_Attack03_bw_r_0
+  - first:
+      213: 9221074868362397557
+    second: Quene_Attack03_bw_r_1
+  - first:
+      213: -719639372397371517
+    second: Quene_Attack03_bw_r_2
+  - first:
+      213: -8317656332269511565
+    second: Quene_Attack03_bw_r_3
+  - first:
+      213: -3816530210431045601
+    second: Quene_Attack03_bw_r_4
+  - first:
+      213: 5750465761971609778
+    second: Quene_Attack03_bw_r_5
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 42.94993
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quene_Attack03_bw_r_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 294
+        height: 252
+      alignment: 9
+      pivot: {x: 0.45408162, y: 0.4311263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf8e9ec4a2e127040800000000000000
+      internalID: 4643807332800260347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack03_bw_r_1
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 293
+        height: 252
+      alignment: 9
+      pivot: {x: 0.49317408, y: 0.4311263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577c508ccb6d7ff70800000000000000
+      internalID: 9221074868362397557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack03_bw_r_2
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 0
+        width: 294
+        height: 252
+      alignment: 9
+      pivot: {x: 0.54931974, y: 0.4311263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f9ed9bdc35306f0800000000000000
+      internalID: -719639372397371517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack03_bw_r_3
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 0
+        width: 294
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5714286, y: 0.4311263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37c1c4772afb19c80800000000000000
+      internalID: -8317656332269511565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack03_bw_r_4
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 0
+        width: 293
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5784983, y: 0.4311263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f10f5b49ef5f80bc0800000000000000
+      internalID: -3816530210431045601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quene_Attack03_bw_r_5
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 0
+        width: 294
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5697279, y: 0.4311263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b02d5ba422cdcf40800000000000000
+      internalID: 5750465761971609778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: be5b3ae050394294db4a887405f123f6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quene_Attack03_bw_r_0: 4643807332800260347
+      Quene_Attack03_bw_r_1: 9221074868362397557
+      Quene_Attack03_bw_r_2: -719639372397371517
+      Quene_Attack03_bw_r_3: -8317656332269511565
+      Quene_Attack03_bw_r_4: -3816530210431045601
+      Quene_Attack03_bw_r_5: 5750465761971609778
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

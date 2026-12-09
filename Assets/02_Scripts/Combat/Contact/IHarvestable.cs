@@ -23,8 +23,14 @@ namespace FindTheLover.Combat
         // Multiplier apllied to damage when struch by the correct tool.
         float ToolEfficiencyMultiplier { get; }
 
-        //  Triggers resource harvesting with tool verification.
+        // Minimum material tier required (0=Wood, 1=Stone, 2=Iron, 3=Obsidian, 4=Adamantite).
+        int RequiredToolTier { get; }
+
+        // Triggers resource harvesting with tool verification (legacy overload defaults to Wood tier 0).
         void Harvest(float baseDamage, HarvestToolType usedTool, Vector3 hitPoint);
+
+        // Triggers resource harvesting with strict tool type AND material tier verification.
+        void Harvest(float baseDamage, HarvestToolType usedTool, int toolTier, Vector3 hitPoint);
     }
     
 }

@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: bd89ab5a32ff71e40a318f7179cc0a8a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 110447148846853021
+    second: GraveTitanSkeleton_SoulRoar_bw_0
+  - first:
+      213: -3198934970739109622
+    second: GraveTitanSkeleton_SoulRoar_bw_1
+  - first:
+      213: -1256571738434125728
+    second: GraveTitanSkeleton_SoulRoar_bw_2
+  - first:
+      213: 8325027894800876389
+    second: GraveTitanSkeleton_SoulRoar_bw_3
+  - first:
+      213: 8035248107126062236
+    second: GraveTitanSkeleton_SoulRoar_bw_4
+  - first:
+      213: -3668616213228596524
+    second: GraveTitanSkeleton_SoulRoar_bw_5
+  - first:
+      213: 2906015784083307925
+    second: GraveTitanSkeleton_SoulRoar_bw_6
+  - first:
+      213: -8764200312701287680
+    second: GraveTitanSkeleton_SoulRoar_bw_7
+  - first:
+      213: 3651615451923065548
+    second: GraveTitanSkeleton_SoulRoar_bw_8
+  - first:
+      213: 8230656277308332094
+    second: GraveTitanSkeleton_SoulRoar_bw_9
+  - first:
+      213: 5057784787368830984
+    second: GraveTitanSkeleton_SoulRoar_bw_10
+  - first:
+      213: -7449191838635800837
+    second: GraveTitanSkeleton_SoulRoar_bw_11
+  - first:
+      213: 3939363084575554639
+    second: GraveTitanSkeleton_SoulRoar_bw_12
+  - first:
+      213: -3280918626757755964
+    second: GraveTitanSkeleton_SoulRoar_bw_13
+  - first:
+      213: 1667342502700655830
+    second: GraveTitanSkeleton_SoulRoar_bw_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_0
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 600
+        width: 308
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ba871c813688100800000000000000
+      internalID: 110447148846853021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_1
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 600
+        width: 352
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a015581c7991b93d0800000000000000
+      internalID: -3198934970739109622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_2
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 600
+        width: 293
+        height: 327
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060c6d759a2cf8ee0800000000000000
+      internalID: -1256571738434125728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_3
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 603
+        width: 321
+        height: 324
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56303de23c0788370800000000000000
+      internalID: 8325027894800876389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 309
+        width: 90
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9cf063b49fe28f60800000000000000
+      internalID: 8035248107126062236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_5
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 88
+        width: 327
+        height: 326
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d25541cdf4761dc0800000000000000
+      internalID: -3668616213228596524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_6
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 400
+        width: 49
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59db6f975fd345820800000000000000
+      internalID: 2906015784083307925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_7
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 384
+        width: 83
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0038215104e4f5680800000000000000
+      internalID: -8764200312701287680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_8
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 275
+        width: 86
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccaa33c08e42da230800000000000000
+      internalID: 3651615451923065548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_9
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 88
+        width: 336
+        height: 321
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e385d4db64a293270800000000000000
+      internalID: 8230656277308332094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_10
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 222
+        width: 74
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8086e71877cd03640800000000000000
+      internalID: 5057784787368830984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_11
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 275
+        width: 46
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf6cf528d772f9890800000000000000
+      internalID: -7449191838635800837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_12
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 294
+        width: 11
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cb9619add6ba630800000000000000
+      internalID: 3939363084575554639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_13
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 169
+        width: 68
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb342b54e5d772d0800000000000000
+      internalID: -3280918626757755964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_SoulRoar_bw_14
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 135
+        width: 133
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d422681c27932710800000000000000
+      internalID: 1667342502700655830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GraveTitanSkeleton_SoulRoar_bw_0: 110447148846853021
+      GraveTitanSkeleton_SoulRoar_bw_1: -3198934970739109622
+      GraveTitanSkeleton_SoulRoar_bw_10: 5057784787368830984
+      GraveTitanSkeleton_SoulRoar_bw_11: -7449191838635800837
+      GraveTitanSkeleton_SoulRoar_bw_12: 3939363084575554639
+      GraveTitanSkeleton_SoulRoar_bw_13: -3280918626757755964
+      GraveTitanSkeleton_SoulRoar_bw_14: 1667342502700655830
+      GraveTitanSkeleton_SoulRoar_bw_2: -1256571738434125728
+      GraveTitanSkeleton_SoulRoar_bw_3: 8325027894800876389
+      GraveTitanSkeleton_SoulRoar_bw_4: 8035248107126062236
+      GraveTitanSkeleton_SoulRoar_bw_5: -3668616213228596524
+      GraveTitanSkeleton_SoulRoar_bw_6: 2906015784083307925
+      GraveTitanSkeleton_SoulRoar_bw_7: -8764200312701287680
+      GraveTitanSkeleton_SoulRoar_bw_8: 3651615451923065548
+      GraveTitanSkeleton_SoulRoar_bw_9: 8230656277308332094
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

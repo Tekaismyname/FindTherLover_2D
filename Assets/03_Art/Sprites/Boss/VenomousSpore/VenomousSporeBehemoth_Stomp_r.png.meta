@@ -1,0 +1,325 @@
+fileFormatVersion: 2
+guid: 6f21570b844cec041839a9a2428fd9bf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2593190878846823341
+    second: VenomousSporeBehemoth_Stomp_r_0
+  - first:
+      213: 441308889622653830
+    second: VenomousSporeBehemoth_Stomp_r_1
+  - first:
+      213: -7957196092480501690
+    second: VenomousSporeBehemoth_Stomp_r_2
+  - first:
+      213: 2033658891559053185
+    second: VenomousSporeBehemoth_Stomp_r_3
+  - first:
+      213: -1378400787304536617
+    second: VenomousSporeBehemoth_Stomp_r_4
+  - first:
+      213: 2640074304051669722
+    second: VenomousSporeBehemoth_Stomp_r_5
+  - first:
+      213: 7336954306686419506
+    second: VenomousSporeBehemoth_Stomp_r_6
+  - first:
+      213: 2458210987489512091
+    second: VenomousSporeBehemoth_Stomp_r_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_Stomp_r_0
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 603
+        width: 301
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3545d8f82a2230cd0800000000000000
+      internalID: -2593190878846823341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_Stomp_r_1
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 603
+        width: 276
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b2e22d818df1600800000000000000
+      internalID: 441308889622653830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_Stomp_r_2
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 603
+        width: 267
+        height: 325
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 648c29b105c529190800000000000000
+      internalID: -7957196092480501690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_Stomp_r_3
+      rect:
+        serializedVersion: 2
+        x: 1669
+        y: 603
+        width: 314
+        height: 340
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18721b1bcf1093c10800000000000000
+      internalID: 2033658891559053185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_Stomp_r_4
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 91
+        width: 301
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d5289a79cfeedce0800000000000000
+      internalID: -1378400787304536617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_Stomp_r_5
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 91
+        width: 401
+        height: 312
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adae2a1879d63a420800000000000000
+      internalID: 2640074304051669722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_Stomp_r_6
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 91
+        width: 369
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 232015fa11912d560800000000000000
+      internalID: 7336954306686419506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VenomousSporeBehemoth_Stomp_r_7
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 91
+        width: 289
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a46447ed15d1220800000000000000
+      internalID: 2458210987489512091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VenomousSporeBehemoth_Stomp_r_0: -2593190878846823341
+      VenomousSporeBehemoth_Stomp_r_1: 441308889622653830
+      VenomousSporeBehemoth_Stomp_r_2: -7957196092480501690
+      VenomousSporeBehemoth_Stomp_r_3: 2033658891559053185
+      VenomousSporeBehemoth_Stomp_r_4: -1378400787304536617
+      VenomousSporeBehemoth_Stomp_r_5: 2640074304051669722
+      VenomousSporeBehemoth_Stomp_r_6: 7336954306686419506
+      VenomousSporeBehemoth_Stomp_r_7: 2458210987489512091
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

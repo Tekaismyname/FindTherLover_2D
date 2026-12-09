@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: 752636d69e4e49e4d9963ab5551392e6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7588649129496896825
+    second: GraveTitanSkeleton_Walk_r_0
+  - first:
+      213: 8052351744687228176
+    second: GraveTitanSkeleton_Walk_r_1
+  - first:
+      213: -6990442831637127461
+    second: GraveTitanSkeleton_Walk_r_2
+  - first:
+      213: -2195696763953202290
+    second: GraveTitanSkeleton_Walk_r_3
+  - first:
+      213: -3364049387210217939
+    second: GraveTitanSkeleton_Walk_r_4
+  - first:
+      213: -1872464066270413031
+    second: GraveTitanSkeleton_Walk_r_5
+  - first:
+      213: -2852390620466054919
+    second: GraveTitanSkeleton_Walk_r_6
+  - first:
+      213: 227700324499074575
+    second: GraveTitanSkeleton_Walk_r_7
+  - first:
+      213: -1259311104578018208
+    second: GraveTitanSkeleton_Walk_r_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Walk_r_0
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 603
+        width: 284
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9356db84d2c405960800000000000000
+      internalID: 7588649129496896825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Walk_r_1
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 636
+        width: 9
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0154494af33bfbf60800000000000000
+      internalID: 8052351744687228176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Walk_r_2
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 603
+        width: 284
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bded7951845fcfe90800000000000000
+      internalID: -6990442831637127461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Walk_r_3
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 603
+        width: 251
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b381e2d615781e0800000000000000
+      internalID: -2195696763953202290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Walk_r_4
+      rect:
+        serializedVersion: 2
+        x: 1676
+        y: 603
+        width: 245
+        height: 333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d26e674e7ee7051d0800000000000000
+      internalID: -3364049387210217939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Walk_r_5
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 91
+        width: 281
+        height: 343
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91fb44b3adba306e0800000000000000
+      internalID: -1872464066270413031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Walk_r_6
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 91
+        width: 284
+        height: 337
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f8f672e7d54a68d0800000000000000
+      internalID: -2852390620466054919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Walk_r_7
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 91
+        width: 261
+        height: 337
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e220d1d34f82300800000000000000
+      internalID: 227700324499074575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Walk_r_8
+      rect:
+        serializedVersion: 2
+        x: 1676
+        y: 91
+        width: 245
+        height: 337
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0642ce5f837068ee0800000000000000
+      internalID: -1259311104578018208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GraveTitanSkeleton_Walk_r_0: 7588649129496896825
+      GraveTitanSkeleton_Walk_r_1: 8052351744687228176
+      GraveTitanSkeleton_Walk_r_2: -6990442831637127461
+      GraveTitanSkeleton_Walk_r_3: -2195696763953202290
+      GraveTitanSkeleton_Walk_r_4: -3364049387210217939
+      GraveTitanSkeleton_Walk_r_5: -1872464066270413031
+      GraveTitanSkeleton_Walk_r_6: -2852390620466054919
+      GraveTitanSkeleton_Walk_r_7: 227700324499074575
+      GraveTitanSkeleton_Walk_r_8: -1259311104578018208
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

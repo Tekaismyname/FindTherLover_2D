@@ -1,7 +1,9 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using FindTheLover.Combat.Data;
 using FindTheLover.CameraSystem;
+using FindTheLover.UI;
 
 namespace FindTheLover.Combat
 {
@@ -122,9 +124,16 @@ namespace FindTheLover.Combat
         private void HandleInput()
         {
             if (attackAction == null || attackAction.action == null) return;
+            if (GameModalState.IsAnyModalBlockingGameplay) return;
+            if (FindTheLover.Crafting.BuildPlacementController.IsPlacingActive) return;
 
             if (attackAction.action.WasPressedThisFrame())
             {
+                // Ignore clicks over HUD buttons (e.g. [E] BAG button) in Fixed HD-2D free-cursor mode
+                if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+                {
+                    return;
+                }
                 TryExecuteAttack();
             }
         }
@@ -223,8 +232,11 @@ namespace FindTheLover.Combat
                     if (harvestable != null)
                     {
                         HarvestToolType activeTool = _playerEquipment != null ? _playerEquipment.CurrentHarvestTool : HarvestToolType.None;
+                        int toolTier = (_playerEquipment != null && _playerEquipment.CurrentEquippedData != null)
+                            ? (int)_playerEquipment.CurrentEquippedData.materialTier
+                            : -1;
                         float harvestPower = _playerEquipment != null ? _playerEquipment.CurrentHarvestPowerMultiplier : 1f;
-                        harvestable.Harvest(finalDamage * harvestPower, activeTool, hitPoint);
+                        harvestable.Harvest(finalDamage * harvestPower, activeTool, toolTier, hitPoint);
                     }
                     else
                     {

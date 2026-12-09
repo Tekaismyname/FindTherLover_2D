@@ -20,18 +20,6 @@ TextureImporter:
   - first:
       213: 457203196531011437
     second: Quene_Attack01_r_5
-  - first:
-      213: -6351840656078028017
-    second: Quene_Attack01_r_6
-  - first:
-      213: 7681042037296204664
-    second: Quene_Attack01_r_7
-  - first:
-      213: -4738488842173051358
-    second: Quene_Attack01_r_8
-  - first:
-      213: 4253361120881409171
-    second: Quene_Attack01_r_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -78,7 +66,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 110.0
+  spritePixelsToUnits: 42.740417
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -99,7 +87,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -132,10 +120,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 362
-        height: 724
+        width: 254
+        height: 252
       alignment: 9
-      pivot: {x: 0.5, y: 0.474}
+      pivot: {x: 0.39763778, y: 0.4291975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -152,12 +140,12 @@ TextureImporter:
       name: Quene_Attack01_r_1
       rect:
         serializedVersion: 2
-        x: 329
+        x: 254
         y: 0
-        width: 362
-        height: 724
+        width: 253
+        height: 252
       alignment: 9
-      pivot: {x: 0.5, y: 0.474}
+      pivot: {x: 0.45849803, y: 0.4291975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -174,12 +162,12 @@ TextureImporter:
       name: Quene_Attack01_r_2
       rect:
         serializedVersion: 2
-        x: 674
+        x: 507
         y: 0
-        width: 365
-        height: 724
+        width: 254
+        height: 252
       alignment: 9
-      pivot: {x: 0.5, y: 0.474}
+      pivot: {x: 0.54133856, y: 0.4291975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -196,12 +184,12 @@ TextureImporter:
       name: Quene_Attack01_r_3
       rect:
         serializedVersion: 2
-        x: 1035
+        x: 761
         y: 0
-        width: 416
-        height: 724
+        width: 254
+        height: 252
       alignment: 9
-      pivot: {x: 0.5, y: 0.474}
+      pivot: {x: 0.6043307, y: 0.4291975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -218,12 +206,12 @@ TextureImporter:
       name: Quene_Attack01_r_4
       rect:
         serializedVersion: 2
-        x: 1439
+        x: 1015
         y: 0
-        width: 345
-        height: 724
+        width: 253
+        height: 252
       alignment: 9
-      pivot: {x: 0.5, y: 0.474}
+      pivot: {x: 0.55928856, y: 0.4291975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -240,19 +228,19 @@ TextureImporter:
       name: Quene_Attack01_r_5
       rect:
         serializedVersion: 2
-        x: 1791
+        x: 1268
         y: 0
-        width: 342
-        height: 724
+        width: 254
+        height: 252
       alignment: 9
-      pivot: {x: 0.5, y: 0.474}
+      pivot: {x: 0.5610236, y: 0.4291975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 152f3a903943da244b9b64a4cc7f1916
+      spriteID: d6f676782ef485600800000000000000
       internalID: 457203196531011437
       vertices: []
       indices: 
@@ -262,7 +250,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 294a9cafe32f40846955b887a7398654
+    spriteID: 40fd859be2b952c42a4e41a254e42135
     internalID: 0
     vertices: []
     indices: 
@@ -270,9 +258,7 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":362.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
       Quene_Attack01_r_0: -5046950444370598673
       Quene_Attack01_r_1: -7205269352933944545

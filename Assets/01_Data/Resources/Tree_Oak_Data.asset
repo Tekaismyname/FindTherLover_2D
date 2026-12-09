@@ -16,9 +16,10 @@ MonoBehaviour:
   resourceType: 0
   requiredTool: 1
   toolEfficiencyMultiplier: 2
-  wrongToolDamageMultiplier: 0.35
+  wrongToolDamageMultiplier: 0.18
   requireExactTool: 0
-  maxHealth: 60
+  requiredToolTier: 0
+  maxHealth: 140
   hitShakeIntensity: 0.2
   hitShakeDuration: 0.18
   hitSound: {fileID: 0}

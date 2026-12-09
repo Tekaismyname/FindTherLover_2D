@@ -13,23 +13,23 @@ MonoBehaviour:
   m_Name: IntroCutscene_Data
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.UI.Data.IntroCutsceneDataSO
   slides:
-  - artwork: {fileID: 21300000, guid: c87b051d80e201944a6ca0df7a011b27, type: 3}
+  - artwork: {fileID: 21300000, guid: 2319ec26e1bacaf40a1d2b3aa83609f1, type: 3}
     slideTitle: I.  THE FATEFUL STORM
     subtitleText: A violent midnight tempest tore our vessel apart, swallowing our
       lantern light beneath towering violet waves...
     durationSeconds: 5.5
-  - artwork: {fileID: 21300000, guid: 68d1e7c7ff75906498d8bf918aa9f028, type: 3}
+  - artwork: {fileID: 21300000, guid: 1293dc6aa9984154184d85ab605588ee, type: 3}
     slideTitle: II.  WASHED ASHORE
     subtitleText: "At first light, Quene awakened alone upon the golden sands of
       a forgotten archipelago\u2014with only broken timber where two once stood."
     durationSeconds: 5.8
-  - artwork: {fileID: 21300000, guid: 75e71cfdc62276445b02df2db7bd2d44, type: 3}
+  - artwork: {fileID: 21300000, guid: 0cefde82d7ce45943995dd52bf6e6bc6, type: 3}
     slideTitle: III.  THE ANCIENT RUNE TABLET
     subtitleText: 'Etched in glowing cyan stone stood a solemn prophecy: ''Endure
       twenty nights of darkness and rekindle the ancient flames to reunite what the
       sea divided.'''
     durationSeconds: 6.2
-  - artwork: {fileID: 21300000, guid: e847113e72dc21f44b6ccbb280283fc4, type: 3}
+  - artwork: {fileID: 21300000, guid: 08c1e5784b9eee645bed38bec6d96a25, type: 3}
     slideTitle: IV.  OATH OF SURVIVAL
     subtitleText: Raising a flicker of fire against the encroaching dusk, Quene stepped
       onto the forest trail. No night would keep them apart.

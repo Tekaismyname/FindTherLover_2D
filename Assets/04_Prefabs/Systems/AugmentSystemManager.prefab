@@ -82,5 +82,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FindTheLover.Augments.AugmentDropController
   _augmentOrbPrefab: {fileID: 6645354050225255738, guid: 786db11a19926994ba99df809d699606, type: 3}
   _standardEnemyDropChance: 0.15
-  _eliteEnemyDropChance: 1
+  _eliteEnemyDropChance: 0.45
   _dropHeightOffset: 0.9

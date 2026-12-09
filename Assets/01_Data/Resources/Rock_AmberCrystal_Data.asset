@@ -15,10 +15,11 @@ MonoBehaviour:
   resourceName: Amber Crystal Cluster
   resourceType: 4
   requiredTool: 2
-  toolEfficiencyMultiplier: 2.4
+  toolEfficiencyMultiplier: 2.3
   wrongToolDamageMultiplier: 0
   requireExactTool: 1
-  maxHealth: 180
+  requiredToolTier: 3
+  maxHealth: 460
   hitShakeIntensity: 0.14
   hitShakeDuration: 0.16
   hitSound: {fileID: 0}

@@ -15,10 +15,11 @@ MonoBehaviour:
   resourceName: Iron Ore Vein
   resourceType: 2
   requiredTool: 2
-  toolEfficiencyMultiplier: 2.2
+  toolEfficiencyMultiplier: 2.1
   wrongToolDamageMultiplier: 0
   requireExactTool: 1
-  maxHealth: 130
+  requiredToolTier: 1
+  maxHealth: 240
   hitShakeIntensity: 0.14
   hitShakeDuration: 0.16
   hitSound: {fileID: 0}

@@ -70,6 +70,46 @@ namespace FindTheLover.Tests.CameraSystem
             Assert.AreEqual(6, largeDrops);
             Assert.Greater(largeDrops, smallDrops);
         }
+
+        [Test]
+        public void IsBoundsBlockingCameraRay_CatchesWideOakCanopyQuadInFrontOfPlayer()
+        {
+            // HD-2D elevated camera looking North at Quene
+            Vector3 cam = new Vector3(0f, 11.4f, -19.0f);
+            Vector3 playerHead = new Vector3(0f, 2.15f, 0f);
+
+            // Wide thin 2.5D Oak billboard quad sitting 4m in front of Quene (high canopy center at y=4.5m)
+            Bounds oakQuadInFront = new Bounds(new Vector3(0.5f, 4.5f, -4.0f), new Vector3(7.5f, 8.5f, 0.1f));
+            Assert.IsTrue(CameraOcclusionFader.IsBoundsBlockingCameraRay(cam, playerHead, oakQuadInFront),
+                "Oak tree canopy directly in front of Quene MUST trigger see-through fade!");
+
+            // Adjacent Oak tree 7m to the right must NOT fade
+            Bounds oakOffToRight = new Bounds(new Vector3(7.5f, 4.5f, -4.0f), new Vector3(7.5f, 8.5f, 0.1f));
+            Assert.IsFalse(CameraOcclusionFader.IsBoundsBlockingCameraRay(cam, playerHead, oakOffToRight),
+                "Adjacent clear tree to the side must NOT fade!");
+
+            // Oak tree behind Quene must NOT fade
+            Bounds oakBehind = new Bounds(new Vector3(0f, 4.5f, 5.0f), new Vector3(7.5f, 8.5f, 0.1f));
+            Assert.IsFalse(CameraOcclusionFader.IsBoundsBlockingCameraRay(cam, playerHead, oakBehind));
+        }
+
+        [Test]
+        public void MovementKeyRebind_TogglesWasdArrowsAndPersistsSingleKeyOverride()
+        {
+            FindTheLover.Core.GameSettingsManager.ResetToDefaults();
+            Assert.AreEqual(UnityEngine.InputSystem.Key.W, FindTheLover.Core.GameSettingsManager.MoveUpKey);
+
+            FindTheLover.Core.GameSettingsManager.ToggleMovementPreset();
+            Assert.AreEqual(UnityEngine.InputSystem.Key.UpArrow, FindTheLover.Core.GameSettingsManager.MoveUpKey);
+            Assert.AreEqual(UnityEngine.InputSystem.Key.LeftArrow, FindTheLover.Core.GameSettingsManager.MoveLeftKey);
+
+            FindTheLover.Core.GameSettingsManager.SetSingleMovementKey(0, UnityEngine.InputSystem.Key.I);
+            Assert.AreEqual(UnityEngine.InputSystem.Key.I, FindTheLover.Core.GameSettingsManager.MoveUpKey);
+
+            // Restore clean WASD defaults after test
+            FindTheLover.Core.GameSettingsManager.ResetToDefaults();
+            Assert.AreEqual(UnityEngine.InputSystem.Key.W, FindTheLover.Core.GameSettingsManager.MoveUpKey);
+        }
     }
 }
 #endif

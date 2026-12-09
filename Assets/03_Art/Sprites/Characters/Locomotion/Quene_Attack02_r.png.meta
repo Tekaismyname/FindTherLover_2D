@@ -26,6 +26,120 @@ TextureImporter:
   - first:
       213: 3667549189687328205
     second: Quene_Attack02_r_7
+  - first:
+      213: 8237730729892636659
+    second: Quene_Attack02_r_8
+  - first:
+      213: -7788390175617317778
+    second: Quene_Attack02_r_9
+  - first:
+      213: 7432711758357049820
+    second: Quene_Attack02_r_10
+  - first:
+      213: 5777572352510689022
+    second: Quene_Attack02_r_11
+  - first:
+      213: -5265146873997922837
+    second: Quene_Attack02_r_12
+  - first:
+      213: 5785499629783468127
+    second: Quene_Attack02_r_13
+  - first:
+      213: -5838722392747877377
+    second: Quene_Attack02_r_14
+  - first:
+      213: 3464260361751119465
+    second: Quene_Attack02_r_15
+  - first:
+      213: -7873736213799008231
+    second: Quene_Attack02_r_16
+  - first:
+      213: -4287330021449935132
+    second: Quene_Attack02_r_17
+  - first:
+      213: -323496068860215120
+    second: Quene_Attack02_r_18
+  - first:
+      213: -2356888256882310565
+    second: Quene_Attack02_r_19
+  - first:
+      213: 7498166773744655056
+    second: Quene_Attack02_r_20
+  - first:
+      213: -8076775398029783715
+    second: Quene_Attack02_r_21
+  - first:
+      213: 5708865962014078897
+    second: Quene_Attack02_r_22
+  - first:
+      213: -6804403444111790403
+    second: Quene_Attack02_r_23
+  - first:
+      213: -6022810989532698433
+    second: Quene_Attack02_r_24
+  - first:
+      213: -5596672939536297903
+    second: Quene_Attack02_r_25
+  - first:
+      213: 7389160015119738210
+    second: Quene_Attack02_r_26
+  - first:
+      213: 5455768902841129825
+    second: Quene_Attack02_r_27
+  - first:
+      213: -5630651755529108953
+    second: Quene_Attack02_r_28
+  - first:
+      213: -4310593412208917146
+    second: Quene_Attack02_r_29
+  - first:
+      213: -5614198544386782247
+    second: Quene_Attack02_r_30
+  - first:
+      213: 1430341555133454209
+    second: Quene_Attack02_r_31
+  - first:
+      213: 6174785968700722418
+    second: Quene_Attack02_r_32
+  - first:
+      213: -2092206005225921696
+    second: Quene_Attack02_r_33
+  - first:
+      213: -2452712010174036432
+    second: Quene_Attack02_r_34
+  - first:
+      213: 5798134349163950416
+    second: Quene_Attack02_r_35
+  - first:
+      213: 3841169907020158448
+    second: Quene_Attack02_r_36
+  - first:
+      213: 2176281984994996468
+    second: Quene_Attack02_r_37
+  - first:
+      213: -6730573950281784861
+    second: Quene_Attack02_r_38
+  - first:
+      213: -8635469217819558617
+    second: Quene_Attack02_r_39
+  - first:
+      213: -5991705616915457006
+    second: Quene_Attack02_r_40
+  - first:
+      213: 417091753932149309
+    second: Quene_Attack02_r_41
+  - first:
+      213: 1700752253817549669
+    second: Quene_Attack02_r_42
+  - first:
+      213: -4529581752666773668
+    second: Quene_Attack02_r_43
+  - first:
+      213: -475221723021156124
+    second: Quene_Attack02_r_44
+  - first:
+      213: 1373703085379334506
+    second: Quene_Attack02_r_45
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,7 +186,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 112.0
+  spritePixelsToUnits: 66.41525
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -93,7 +207,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -129,7 +243,7 @@ TextureImporter:
         width: 362
         height: 724
       alignment: 9
-      pivot: {x: 0.5, y: 0.4763}
+      pivot: {x: 0.43232045, y: 0.47387207}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -151,7 +265,7 @@ TextureImporter:
         width: 362
         height: 724
       alignment: 9
-      pivot: {x: 0.5, y: 0.4763}
+      pivot: {x: 0.44475138, y: 0.47387207}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -173,7 +287,7 @@ TextureImporter:
         width: 362
         height: 724
       alignment: 9
-      pivot: {x: 0.5, y: 0.4763}
+      pivot: {x: 0.4627072, y: 0.47387207}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -195,7 +309,7 @@ TextureImporter:
         width: 362
         height: 724
       alignment: 9
-      pivot: {x: 0.5, y: 0.4763}
+      pivot: {x: 0.51243097, y: 0.47387207}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -217,7 +331,7 @@ TextureImporter:
         width: 362
         height: 724
       alignment: 9
-      pivot: {x: 0.5, y: 0.4763}
+      pivot: {x: 0.4640884, y: 0.47387207}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -239,7 +353,7 @@ TextureImporter:
         width: 362
         height: 724
       alignment: 9
-      pivot: {x: 0.5, y: 0.4763}
+      pivot: {x: 0.43232045, y: 0.47387207}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -256,7 +370,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: c00292b9f28b7ed47b956e1df7302127
+    spriteID: c35ad070bdd92f04fb00e1b95d727cde
     internalID: 0
     vertices: []
     indices: 
@@ -264,16 +378,54 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":362.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
       Quene_Attack02_r_0: 103114663101387268
       Quene_Attack02_r_1: 7824384153965293977
+      Quene_Attack02_r_10: 7432711758357049820
+      Quene_Attack02_r_11: 5777572352510689022
+      Quene_Attack02_r_12: -5265146873997922837
+      Quene_Attack02_r_13: 5785499629783468127
+      Quene_Attack02_r_14: -5838722392747877377
+      Quene_Attack02_r_15: 3464260361751119465
+      Quene_Attack02_r_16: -7873736213799008231
+      Quene_Attack02_r_17: -4287330021449935132
+      Quene_Attack02_r_18: -323496068860215120
+      Quene_Attack02_r_19: -2356888256882310565
       Quene_Attack02_r_2: 3042809857607128548
+      Quene_Attack02_r_20: 7498166773744655056
+      Quene_Attack02_r_21: -8076775398029783715
+      Quene_Attack02_r_22: 5708865962014078897
+      Quene_Attack02_r_23: -6804403444111790403
+      Quene_Attack02_r_24: -6022810989532698433
+      Quene_Attack02_r_25: -5596672939536297903
+      Quene_Attack02_r_26: 7389160015119738210
+      Quene_Attack02_r_27: 5455768902841129825
+      Quene_Attack02_r_28: -5630651755529108953
+      Quene_Attack02_r_29: -4310593412208917146
       Quene_Attack02_r_3: -5911130686422813821
+      Quene_Attack02_r_30: -5614198544386782247
+      Quene_Attack02_r_31: 1430341555133454209
+      Quene_Attack02_r_32: 6174785968700722418
+      Quene_Attack02_r_33: -2092206005225921696
+      Quene_Attack02_r_34: -2452712010174036432
+      Quene_Attack02_r_35: 5798134349163950416
+      Quene_Attack02_r_36: 3841169907020158448
+      Quene_Attack02_r_37: 2176281984994996468
+      Quene_Attack02_r_38: -6730573950281784861
+      Quene_Attack02_r_39: -8635469217819558617
       Quene_Attack02_r_4: -8970471139837972171
+      Quene_Attack02_r_40: -5991705616915457006
+      Quene_Attack02_r_41: 417091753932149309
+      Quene_Attack02_r_42: 1700752253817549669
+      Quene_Attack02_r_43: -4529581752666773668
+      Quene_Attack02_r_44: -475221723021156124
+      Quene_Attack02_r_45: 1373703085379334506
       Quene_Attack02_r_5: -200718043581872246
+      Quene_Attack02_r_6: -7125721537193669364
+      Quene_Attack02_r_7: 3667549189687328205
+      Quene_Attack02_r_8: 8237730729892636659
+      Quene_Attack02_r_9: -7788390175617317778
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

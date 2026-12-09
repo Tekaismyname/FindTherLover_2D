@@ -428,22 +428,26 @@ namespace FindTherLover.Player
 
         /// <summary>
         /// Pure deterministic SpriteRenderer.flipX resolver eliminating Unity 2D BlendTree boolean blending bugs.
-        /// Native 8-way states (Idle_Blend, Move_Blend) NEVER flip; 3-view action states (OneHandSlash, OverheadSwing,
-        /// EatHeal, TakeHit, Death, legacy Attack) ALWAYS flip cleanly when facing Left.
+        /// Native 8-way states (Idle_Blend, Move_Blend, Attack01/02/03_Blend) NEVER flip;
+        /// only 3-view action states (OneHandSlash, OverheadSwing, EatHeal, TakeHit, Death) flip when facing Left.
         /// </summary>
         public static bool ShouldFlipSpriteForState(int stateShortNameHash, FacingDirection2D facingDir)
         {
             if (facingDir != FacingDirection2D.Left) return false;
-            if (stateShortNameHash == StateIdleHash || stateShortNameHash == StateMoveHash) return false;
+            if (stateShortNameHash == StateIdleHash ||
+                stateShortNameHash == StateMoveHash ||
+                stateShortNameHash == StateAttack01Hash ||
+                stateShortNameHash == StateAttack02Hash ||
+                stateShortNameHash == StateAttack03Hash)
+            {
+                return false;
+            }
 
             return stateShortNameHash == StateOneHandSlashHash
                 || stateShortNameHash == StateOverheadSwingHash
                 || stateShortNameHash == StateEatHealHash
                 || stateShortNameHash == StateTakeHitHash
-                || stateShortNameHash == StateDeathHash
-                || stateShortNameHash == StateAttack01Hash
-                || stateShortNameHash == StateAttack02Hash
-                || stateShortNameHash == StateAttack03Hash;
+                || stateShortNameHash == StateDeathHash;
         }
 
         /// <summary>

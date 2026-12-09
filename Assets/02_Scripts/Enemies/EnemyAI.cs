@@ -57,9 +57,6 @@ namespace FindTheLover.Enemies
         [Tooltip("Scale multiplier making the moster look larger and more threatening.")]
         [SerializeField] private float enrageScaleMultiplier = 1.2f;
 
-        [Tooltip("Red eye glow light or visual object shining through the night fog.")]
-        [SerializeField] private GameObject eyeGlowObject;
-
         protected EnemyState _currentState = EnemyState.Idle;
         protected NavMeshAgent _navAgent;
         protected HealthSystem _healthSystem;
@@ -378,8 +375,6 @@ namespace FindTheLover.Enemies
                 flashNight.SetOriginalColor(frenziedColor);
             }
 
-            if (eyeGlowObject != null) eyeGlowObject.SetActive(true);
-
             transform.localScale = _originalScale * enrageScaleMultiplier;
 
             if (animator != null) animator.speed = nightSpeedMultiplier;
@@ -406,7 +401,6 @@ namespace FindTheLover.Enemies
                 flashDay.SetOriginalColor(_originalSpriteColor);
             }
 
-            if (eyeGlowObject != null) eyeGlowObject.SetActive(false);
             transform.localScale = _originalScale;
 
             if (animator != null) animator.speed = 1.0f;

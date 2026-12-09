@@ -30,9 +30,11 @@ namespace FindTheLover.UI
         private Slider _sfxSlider;
         private TextMeshProUGUI _sfxValText;
 
-        private Slider _sensSlider;
-        private TextMeshProUGUI _sensValText;
-        private TextMeshProUGUI _invertYBtnText;
+        private TextMeshProUGUI _movePresetBtnText;
+        private readonly TextMeshProUGUI[] _moveKeyBtnTexts = new TextMeshProUGUI[5]; // 0=Up,1=Down,2=Left,3=Right,4=Sprint
+        private readonly Image[] _moveKeyBtnBgs = new Image[5];
+        private int _rebindingSlotIndex = -1;
+
         private TextMeshProUGUI _interactKeyBtnText;
         private TextMeshProUGUI _craftKeyBtnText;
         private TextMeshProUGUI _fullscreenBtnText;
@@ -93,6 +95,30 @@ namespace FindTheLover.UI
         {
             if (!_isOpen || Keyboard.current == null) return;
 
+            // Interactive key rebinding capture for Move Up/Down/Left/Right & Sprint
+            if (_rebindingSlotIndex >= 0)
+            {
+                if (Keyboard.current.escapeKey.wasPressedThisFrame)
+                {
+                    GameModalState.LastEscapeConsumedFrame = Time.frameCount;
+                    _rebindingSlotIndex = -1;
+                    SyncControlsFromSettings();
+                    return;
+                }
+
+                foreach (var keyCtrl in Keyboard.current.allKeys)
+                {
+                    if (keyCtrl != null && keyCtrl.wasPressedThisFrame && keyCtrl.keyCode != Key.None && keyCtrl.keyCode != Key.Escape)
+                    {
+                        GameSettingsManager.SetSingleMovementKey(_rebindingSlotIndex, keyCtrl.keyCode);
+                        _rebindingSlotIndex = -1;
+                        SyncControlsFromSettings();
+                        return;
+                    }
+                }
+                return;
+            }
+
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 GameModalState.LastEscapeConsumedFrame = Time.frameCount;
@@ -121,6 +147,7 @@ namespace FindTheLover.UI
         public void Close()
         {
             if (!_isOpen) return;
+            _rebindingSlotIndex = -1;
             _isOpen = false;
             GameModalState.IsSettingsOpen = false;
             if (_rootBackdrop != null) _rootBackdrop.SetActive(false);
@@ -152,27 +179,65 @@ namespace FindTheLover.UI
             if (_masterSlider != null) _masterSlider.SetValueWithoutNotify(GameSettingsManager.MasterVolume);
             if (_bgmSlider != null) _bgmSlider.SetValueWithoutNotify(GameSettingsManager.BgmVolume);
             if (_sfxSlider != null) _sfxSlider.SetValueWithoutNotify(GameSettingsManager.SfxVolume);
-            if (_sensSlider != null) _sensSlider.SetValueWithoutNotify(GameSettingsManager.MouseSensitivity);
 
             if (_masterValText != null) _masterValText.text = $"{Mathf.RoundToInt(GameSettingsManager.MasterVolume * 100f)}%";
             if (_bgmValText != null) _bgmValText.text = $"{Mathf.RoundToInt(GameSettingsManager.BgmVolume * 100f)}%";
             if (_sfxValText != null) _sfxValText.text = $"{Mathf.RoundToInt(GameSettingsManager.SfxVolume * 100f)}%";
-            if (_sensValText != null) _sensValText.text = $"{GameSettingsManager.MouseSensitivity:0.00}";
 
-            if (_invertYBtnText != null) _invertYBtnText.text = GameSettingsManager.InvertY ? "ON" : "OFF";
+            bool isWasd = GameSettingsManager.MoveUpKey == Key.W && GameSettingsManager.MoveDownKey == Key.S &&
+                          GameSettingsManager.MoveLeftKey == Key.A && GameSettingsManager.MoveRightKey == Key.D;
+            bool isArrows = GameSettingsManager.MoveUpKey == Key.UpArrow && GameSettingsManager.MoveDownKey == Key.DownArrow &&
+                            GameSettingsManager.MoveLeftKey == Key.LeftArrow && GameSettingsManager.MoveRightKey == Key.RightArrow;
+            if (_movePresetBtnText != null)
+            {
+                _movePresetBtnText.text = isWasd ? "WASD" : (isArrows ? "ARROWS" : "CUSTOM");
+            }
+
+            Key[] keys =
+            {
+                GameSettingsManager.MoveUpKey,
+                GameSettingsManager.MoveDownKey,
+                GameSettingsManager.MoveLeftKey,
+                GameSettingsManager.MoveRightKey,
+                GameSettingsManager.SprintKey
+            };
+            string[] prefixes = { "UP:", "DN:", "LT:", "RT:", "" };
+            for (int i = 0; i < 5; i++)
+            {
+                bool waiting = _rebindingSlotIndex == i;
+                if (_moveKeyBtnTexts[i] != null)
+                {
+                    _moveKeyBtnTexts[i].text = waiting
+                        ? "<color=#FFE066>PRESS KEY...</color>"
+                        : (string.IsNullOrEmpty(prefixes[i])
+                            ? $"[{GameSettingsManager.FormatKeyShort(keys[i])}]"
+                            : $"{prefixes[i]} [{GameSettingsManager.FormatKeyShort(keys[i])}]");
+                }
+                if (_moveKeyBtnBgs[i] != null)
+                {
+                    _moveKeyBtnBgs[i].color = waiting
+                        ? new Color(0.95f, 0.78f, 0.30f, 1f)
+                        : new Color(0.24f, 0.36f, 0.52f, 1f);
+                }
+            }
+
             if (_interactKeyBtnText != null) _interactKeyBtnText.text = $"[{GameSettingsManager.GetInteractKeyLabel()}]";
             if (_craftKeyBtnText != null) _craftKeyBtnText.text = $"[{GameSettingsManager.GetCraftKeyLabel()}]";
             if (_fullscreenBtnText != null) _fullscreenBtnText.text = GameSettingsManager.Fullscreen ? "FULLSCREEN" : "WINDOWED";
-            if (_vsyncBtnText != null) _vsyncBtnText.text = GameSettingsManager.VSyncEnabled ? "ON" : "OFF";
+            if (_vsyncBtnText != null) _vsyncBtnText.text = GameSettingsManager.VSyncEnabled ? "VSYNC: ON" : "VSYNC: OFF";
 
             if (_controlsRefText != null)
             {
+                string u = GameSettingsManager.FormatKeyShort(GameSettingsManager.MoveUpKey);
+                string l = GameSettingsManager.FormatKeyShort(GameSettingsManager.MoveLeftKey);
+                string d = GameSettingsManager.FormatKeyShort(GameSettingsManager.MoveDownKey);
+                string r = GameSettingsManager.FormatKeyShort(GameSettingsManager.MoveRightKey);
+                string sp = GameSettingsManager.FormatKeyShort(GameSettingsManager.SprintKey);
                 string iKey = GameSettingsManager.GetInteractKeyLabel();
                 string cKey = GameSettingsManager.GetCraftKeyLabel();
                 _controlsRefText.text =
-                    $"<b>MOVEMENT:</b> [W A S D]   |   <b>SPRINT:</b> [SHIFT]   |   <b>CAMERA:</b> [MOUSE]\n" +
-                    $"<b>ATTACK / HARVEST:</b> [LEFT CLICK]   |   <b>HOTBAR:</b> [1-4] Gear, [5] Eat Food\n" +
-                    $"<b>PICK UP / INTERACT:</b> [{iKey}]   |   <b>CRAFTING:</b> [{cKey}]   |   <b>PAUSE:</b> [ESC]";
+                    $"<b>MOVE:</b> [{u}/{l}/{d}/{r}]  |  <b>SPRINT:</b> [{sp}]  |  <b>ZOOM:</b> [SCROLL]\n" +
+                    $"<b>ATTACK:</b> [LMB]  |  <b>HOTBAR:</b> [1-4] Gear, [5] Eat  |  <b>INTERACT:</b> [{iKey}]  |  <b>BAG:</b> [{cKey}]";
             }
         }
 
@@ -247,32 +312,66 @@ namespace FindTheLover.UI
             IndieHUDTheme.ApplyParchmentPanel(_controlsTabContent.GetComponent<Image>());
             _controlsTabContent.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -12f);
 
-            _sensSlider = CreateSliderRow(_controlsTabContent.transform, "Mouse Sensitivity", 108f, 0.04f, 0.50f, out _sensValText, val =>
+            // Row 1: Quick Movement Preset (WASD <-> ARROWS)
+            CreateToggleRow(_controlsTabContent.transform, "Movement Preset", 112f, out _movePresetBtnText, () =>
             {
-                GameSettingsManager.SetMouseSensitivity(val);
-                if (_sensValText != null) _sensValText.text = $"{val:0.00}";
-            });
-
-            CreateToggleRow(_controlsTabContent.transform, "Invert Camera Y-Axis", 58f, out _invertYBtnText, () =>
-            {
-                GameSettingsManager.SetInvertY(!GameSettingsManager.InvertY);
+                _rebindingSlotIndex = -1;
+                GameSettingsManager.ToggleMovementPreset();
                 SyncControlsFromSettings();
             });
 
-            CreateToggleRow(_controlsTabContent.transform, "Interact / Pick Up Key", 14f, out _interactKeyBtnText, () =>
+            // Row 2: 4 Click-to-Rebind Movement Keycaps (UP / DN / LT / RT)
+            for (int i = 0; i < 4; i++)
             {
+                int slotIdx = i;
+                float xPos = -202f + i * 135f;
+                Button kbBtn = CreateButton($"MoveKey_{i}", _controlsTabContent.transform, "KEY",
+                    new Vector2(xPos, 68f), new Vector2(126f, 32f), new Color(0.24f, 0.36f, 0.52f, 1f), out _moveKeyBtnTexts[i]);
+                _moveKeyBtnBgs[i] = kbBtn.GetComponent<Image>();
+                kbBtn.onClick.AddListener(() =>
+                {
+                    _rebindingSlotIndex = (_rebindingSlotIndex == slotIdx) ? -1 : slotIdx;
+                    SyncControlsFromSettings();
+                });
+            }
+
+            // Row 3: Sprint Key (Click to Rebind)
+            CreateLabel("Sprint_Label", _controlsTabContent.transform, "Sprint Key (Click to Rebind)", 14.5f, FontStyles.Bold, Color.white,
+                new Vector2(-110f, 26f), new Vector2(325f, 28f), TextAlignmentOptions.MidlineLeft);
+            Button sprintBtn = CreateButton("SprintKey_Rebind", _controlsTabContent.transform, "[L-SHIFT]",
+                new Vector2(178f, 26f), new Vector2(150f, 30f), new Color(0.24f, 0.36f, 0.52f, 1f), out _moveKeyBtnTexts[4]);
+            _moveKeyBtnBgs[4] = sprintBtn.GetComponent<Image>();
+            sprintBtn.onClick.AddListener(() =>
+            {
+                _rebindingSlotIndex = (_rebindingSlotIndex == 4) ? -1 : 4;
+                SyncControlsFromSettings();
+            });
+
+            // Row 4: Interact & Inventory Keys side by side (clean & spacious)
+            CreateLabel("Interact_Label", _controlsTabContent.transform, "Interact / Pick Up", 14f, FontStyles.Bold, Color.white,
+                new Vector2(-195f, -16f), new Vector2(160f, 28f), TextAlignmentOptions.MidlineLeft);
+            Button interactBtn = CreateButton("Interact_Toggle", _controlsTabContent.transform, "[F]",
+                new Vector2(-62f, -16f), new Vector2(88f, 30f), new Color(0.20f, 0.36f, 0.56f, 1f), out _interactKeyBtnText);
+            interactBtn.onClick.AddListener(() =>
+            {
+                _rebindingSlotIndex = -1;
                 GameSettingsManager.SetInteractKeyIndex(1 - GameSettingsManager.InteractKeyIndex);
                 SyncControlsFromSettings();
             });
 
-            CreateToggleRow(_controlsTabContent.transform, "Inventory & Craft Key", -30f, out _craftKeyBtnText, () =>
+            CreateLabel("Craft_Label", _controlsTabContent.transform, "Inventory & Craft", 14f, FontStyles.Bold, Color.white,
+                new Vector2(92f, -16f), new Vector2(152f, 28f), TextAlignmentOptions.MidlineLeft);
+            Button craftBtn = CreateButton("Craft_Toggle", _controlsTabContent.transform, "[E]",
+                new Vector2(212f, -16f), new Vector2(88f, 30f), new Color(0.20f, 0.36f, 0.56f, 1f), out _craftKeyBtnText);
+            craftBtn.onClick.AddListener(() =>
             {
+                _rebindingSlotIndex = -1;
                 GameSettingsManager.SetCraftKeyIndex((GameSettingsManager.CraftKeyIndex + 1) % 3);
                 SyncControlsFromSettings();
             });
 
-            // Compact Display Row: Fullscreen & VSync side by side
-            Button fsBtn = CreateButton("FullscreenBtn", _controlsTabContent.transform, "FULLSCREEN", new Vector2(-130f, -72f), new Vector2(230f, 32f),
+            // Row 5: Compact Display Row: Fullscreen & VSync side by side
+            Button fsBtn = CreateButton("FullscreenBtn", _controlsTabContent.transform, "FULLSCREEN", new Vector2(-130f, -64f), new Vector2(230f, 32f),
                 new Color(0.18f, 0.24f, 0.34f, 1f), out _fullscreenBtnText);
             fsBtn.onClick.AddListener(() =>
             {
@@ -280,7 +379,7 @@ namespace FindTheLover.UI
                 SyncControlsFromSettings();
             });
 
-            Button vsBtn = CreateButton("VSyncBtn", _controlsTabContent.transform, "VSYNC: ON", new Vector2(130f, -72f), new Vector2(230f, 32f),
+            Button vsBtn = CreateButton("VSyncBtn", _controlsTabContent.transform, "VSYNC: ON", new Vector2(130f, -64f), new Vector2(230f, 32f),
                 new Color(0.18f, 0.24f, 0.34f, 1f), out _vsyncBtnText);
             vsBtn.onClick.AddListener(() =>
             {
@@ -288,8 +387,8 @@ namespace FindTheLover.UI
                 SyncControlsFromSettings();
             });
 
-            _controlsRefText = CreateLabel("ControlsRef", _controlsTabContent.transform, string.Empty, 12.5f, FontStyles.Normal,
-                new Color(0.82f, 0.90f, 1.0f, 0.92f), new Vector2(0f, -118f), new Vector2(545f, 54f), TextAlignmentOptions.Center);
+            _controlsRefText = CreateLabel("ControlsRef", _controlsTabContent.transform, string.Empty, 12f, FontStyles.Normal,
+                new Color(0.88f, 0.92f, 0.96f, 0.92f), new Vector2(0f, -114f), new Vector2(545f, 44f), TextAlignmentOptions.Center);
 
             // Bottom Footer Buttons
             Button resetBtn = CreateButton("ResetBtn", card.transform, "RESET DEFAULTS", new Vector2(-135f, -206f), new Vector2(230f, 44f),

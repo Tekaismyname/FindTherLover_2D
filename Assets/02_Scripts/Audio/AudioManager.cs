@@ -49,7 +49,9 @@ namespace FindTheLover.Audio
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void AutoBootstrap()
+        private static void AutoBootstrap() => EnsureBootstrapped();
+
+        public static void EnsureBootstrapped()
         {
             if (Instance != null) return;
             GameObject host = new GameObject("AudioManager_Runtime");

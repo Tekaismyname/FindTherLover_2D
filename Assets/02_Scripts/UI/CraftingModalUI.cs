@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using FindTheLover.Augments;
 using FindTheLover.Combat;
 using FindTheLover.Core;
 using FindTheLover.Crafting;
@@ -18,11 +16,9 @@ using FindTheLover.Player;
 namespace FindTheLover.UI
 {
     /// <summary>
-    /// Presentation Layer: Handcrafted Rustic Valheim / Minecraft Inventory, Equipped Gear & Drag-and-Drop Crafting Workspace.
-    /// Opened via [E] (default) or clicking the [E] BAG button on PlayerVitalHUDView.
-    /// Column 1 (Left): Quene Character Showcase + Live Vitals + 4 Clickable Equipped Weapon/Tool Slots.
-    /// Column 2 (Center): 20-Slot Carved Wood Survival Bag Grid with Drag Handles, Right-Click Eat & Tooltip.
-    /// Column 3 (Right): 3-Slot Drag-and-Drop Crafting Bench -> Output Preview + Scrollable Recipe Book (FILL & CRAFT).
+    /// Presentation Layer: Minimal, Icon-First Handcrafted Rustic Valheim / Minecraft Inventory & Crafting Workspace.
+    /// Designed with zero text clutter: compact station/gold pills, clean 4-slot Gear showcase, 20-slot Bag grid,
+    /// visual 3-slot Drag-and-Drop Bench, and Icon-Driven Recipe rows ([Icon] owned/req).
     /// </summary>
     public class CraftingModalUI : MonoBehaviour
     {
@@ -45,8 +41,9 @@ namespace FindTheLover.UI
         private bool _prevCursorVisible;
 
         private GameObject _workspaceRoot;
-        private TextMeshProUGUI _stationBannerText;
-        private Image _stationBannerBg;
+        private TextMeshProUGUI _stationPillText;
+        private Image _stationPillBg;
+        private TextMeshProUGUI _goldHeaderText;
         private TextMeshProUGUI _tooltipText;
         private TextMeshProUGUI _charStatsText;
         private Transform _bagGridRoot;
@@ -64,7 +61,7 @@ namespace FindTheLover.UI
         // Bench state (3 drop slots)
         private readonly ItemDataSO[] _benchItems = new ItemDataSO[BenchSlotCount];
         private readonly Image[] _benchIconImgs = new Image[BenchSlotCount];
-        private readonly TextMeshProUGUI[] _benchLabelTexts = new TextMeshProUGUI[BenchSlotCount];
+        private readonly TextMeshProUGUI[] _benchCountTexts = new TextMeshProUGUI[BenchSlotCount];
         private readonly Image[] _benchBgImgs = new Image[BenchSlotCount];
 
         // Bench output preview
@@ -110,14 +107,8 @@ namespace FindTheLover.UI
             bool togglePressed = GameSettingsManager.WasCraftPressedThisFrame() || Keyboard.current.iKey.wasPressedThisFrame;
             if (togglePressed)
             {
-                if (_isOpen)
-                {
-                    CloseModal();
-                }
-                else if (GameModalState.CanOpenCraftingModal())
-                {
-                    OpenModal();
-                }
+                if (_isOpen) CloseModal();
+                else if (GameModalState.CanOpenCraftingModal()) OpenModal();
             }
             else if (_isOpen && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
@@ -138,6 +129,7 @@ namespace FindTheLover.UI
             _modalRootPanel.transform.SetAsLastSibling();
 
             ClearBenchSlots();
+            SetTooltip(string.Empty);
             RebuildAllPanels();
 
             MainMenuModalUI.SetGameplayControlsEnabled(false);
@@ -178,7 +170,7 @@ namespace FindTheLover.UI
             LocatePlayerComponents();
 
             bool nearWorkbench = CraftingForge.Instance.IsPlayerNearWorkbench();
-            UpdateStationBanner(nearWorkbench);
+            UpdateHeaderPills(nearWorkbench);
             RefreshCharacterGearColumn();
             RebuildBagGrid();
             RefreshBenchVisuals(nearWorkbench);
@@ -196,7 +188,7 @@ namespace FindTheLover.UI
             _dragGhostImage.color = Color.white;
             _dragGhostImage.gameObject.SetActive(true);
             _dragGhostImage.rectTransform.position = screenPos;
-            SetTooltip($"Dragging <b>{item.itemName}</b> — Drop onto a Crafting Bench slot!");
+            SetTooltip($"<b>{item.itemName}</b>");
         }
 
         internal void UpdateItemDrag(Vector2 screenPos)
@@ -281,7 +273,6 @@ namespace FindTheLover.UI
                 }
             }
             RefreshBenchVisuals(CraftingForge.Instance != null && CraftingForge.Instance.IsPlayerNearWorkbench());
-            SetTooltip($"Loaded <b>{recipe.displayName}</b> materials into the Crafting Bench!");
         }
 
         private void ClearBenchSlots()
@@ -297,7 +288,7 @@ namespace FindTheLover.UI
             bool nearWb = CraftingForge.Instance.IsPlayerNearWorkbench();
             if (CraftingForge.Instance.TryCraft(_matchedBenchRecipe, _playerInventory, _playerHotbar, nearWb))
             {
-                SetTooltip($"<color=#88FFAA>Crafted <b>{_matchedBenchRecipe.displayName}</b>!</color>");
+                SetTooltip($"<color=#88FFAA>+ {_matchedBenchRecipe.displayName}</color>");
                 for (int i = 0; i < BenchSlotCount; i++)
                 {
                     if (_benchItems[i] != null && (_playerInventory == null || _playerInventory.GetItemCount(_benchItems[i]) <= 0))
@@ -310,21 +301,24 @@ namespace FindTheLover.UI
         }
 
         // =====================================================================
-        // PANEL REFRESHERS
+        // PANEL REFRESHERS (ICON-FIRST, MINIMAL TEXT)
         // =====================================================================
-        private void UpdateStationBanner(bool nearWorkbench)
+        private void UpdateHeaderPills(bool nearWorkbench)
         {
-            if (_stationBannerBg != null)
+            if (_stationPillBg != null)
             {
-                _stationBannerBg.color = nearWorkbench
-                    ? new Color(0.16f, 0.34f, 0.20f, 0.92f)
-                    : new Color(0.28f, 0.19f, 0.11f, 0.92f);
+                _stationPillBg.color = nearWorkbench
+                    ? new Color(0.18f, 0.42f, 0.24f, 0.95f)
+                    : new Color(0.32f, 0.22f, 0.13f, 0.95f);
             }
-            if (_stationBannerText != null)
+            if (_stationPillText != null)
             {
-                _stationBannerText.text = nearWorkbench
-                    ? "<color=#88FFAA>WORKBENCH ACTIVE</color>  •  All Hand-Craft & Tiered Recipes (Stone -> Adamantite & Stew) Unlocked!"
-                    : "<color=#FFE088>HAND CRAFTING</color>  •  Drag materials to the Bench or click FILL. Build a <b>Workbench</b> (4 Wood + 3 Stone + 2 Rope) to unlock higher tiers!";
+                _stationPillText.text = nearWorkbench ? "<color=#98FFAA>BENCH</color>" : "<color=#FFE088>HAND</color>";
+            }
+            if (_goldHeaderText != null)
+            {
+                int gold = PlayerGoldWallet.Instance != null ? PlayerGoldWallet.Instance.CurrentGold : 0;
+                _goldHeaderText.text = $"{gold} G";
             }
         }
 
@@ -334,11 +328,10 @@ namespace FindTheLover.UI
             {
                 int hp = _playerHealth != null ? Mathf.CeilToInt(_playerHealth.CurrentHealth) : 100;
                 int maxHp = _playerHealth != null ? Mathf.CeilToInt(_playerHealth.MaxHealth) : 100;
-                int augs = AugmentManager.Instance != null ? AugmentManager.Instance.TotalActiveAugmentCount : 0;
-                _charStatsText.text = $"<b><color=#FFE078>QUENE</color></b>\n<size=11.5><color=#FF9999>HP: {hp}/{maxHp}</color>\n<color=#E6D5B8>Augments: {augs}</color></size>";
+                _charStatsText.text = $"<b><color=#FFE078>QUENE</color></b>\n<size=11.5><color=#FF9E9E>HP {hp}/{maxHp}</color></size>";
             }
 
-            string[] defaultSlotNames = { "[1] Sword", "[2] Axe", "[3] Pickaxe", "[4] Torch" };
+            string[] shortKeys = { "[1]", "[2]", "[3]", "[4]" };
             for (int i = 0; i < 4; i++)
             {
                 EquipmentItemDataSO eq = _playerHotbar != null ? _playerHotbar.GetEquipmentInSlot(i) : null;
@@ -366,12 +359,11 @@ namespace FindTheLover.UI
                     if (eq != null)
                     {
                         string hex = ColorUtility.ToHtmlStringRGB(EquipmentItemDataSO.GetCanonicalTierColor(eq.materialTier));
-                        string stat = eq.weaponDamageBonus > 0f ? $"+{eq.weaponDamageBonus:0} DMG" : $"x{eq.harvestPowerMultiplier:0.0} Mine";
-                        _gearNameTexts[i].text = $"<b><color=#{hex}>{eq.displayName}</color></b>\n<size=10.5><color=#D8C8AE>{stat}</color></size>";
+                        _gearNameTexts[i].text = $"<b><color=#{hex}>{eq.displayName}</color></b>";
                     }
                     else
                     {
-                        _gearNameTexts[i].text = $"<color=#9C8B74>{defaultSlotNames[i]}\n<size=10>(Empty)</size></color>";
+                        _gearNameTexts[i].text = $"<color=#8C7D68>{shortKeys[i]} —</color>";
                     }
                 }
             }
@@ -397,14 +389,14 @@ namespace FindTheLover.UI
                 slotObj.transform.SetParent(_bagGridRoot, false);
 
                 Image bg = slotObj.AddComponent<Image>();
-                IndieHUDTheme.ApplySlotStyle(bg, isSelected: false, customTint: hasItem ? Color.white : new Color(0.80f, 0.74f, 0.68f, 0.85f));
+                IndieHUDTheme.ApplySlotStyle(bg, isSelected: false, customTint: hasItem ? Color.white : new Color(0.76f, 0.70f, 0.64f, 0.80f));
 
                 if (hasItem)
                 {
                     GameObject iconGo = new GameObject("Icon", typeof(RectTransform));
                     iconGo.transform.SetParent(slotObj.transform, false);
                     RectTransform ir = iconGo.GetComponent<RectTransform>();
-                    ir.anchorMin = new Vector2(0.14f, 0.22f);
+                    ir.anchorMin = new Vector2(0.14f, 0.20f);
                     ir.anchorMax = new Vector2(0.86f, 0.88f);
                     ir.offsetMin = Vector2.zero;
                     ir.offsetMax = Vector2.zero;
@@ -418,14 +410,14 @@ namespace FindTheLover.UI
                     RectTransform cr = cntGo.GetComponent<RectTransform>();
                     cr.anchorMin = new Vector2(0f, 0f);
                     cr.anchorMax = new Vector2(1f, 0.30f);
-                    cr.offsetMin = new Vector2(4f, 3f);
+                    cr.offsetMin = new Vector2(4f, 2f);
                     cr.offsetMax = new Vector2(-5f, 0f);
                     TextMeshProUGUI cntTmp = cntGo.AddComponent<TextMeshProUGUI>();
-                    cntTmp.text = $"x{st.quantity}";
-                    cntTmp.fontSize = 11.5f;
+                    cntTmp.text = st.quantity.ToString();
+                    cntTmp.fontSize = 12f;
                     cntTmp.fontStyle = FontStyles.Bold;
                     cntTmp.alignment = TextAlignmentOptions.BottomRight;
-                    cntTmp.color = new Color(1.0f, 0.92f, 0.66f, 1f);
+                    cntTmp.color = new Color(1.0f, 0.94f, 0.72f, 1f);
                     cntTmp.raycastTarget = false;
 
                     BagSlotDragHandler handler = slotObj.AddComponent<BagSlotDragHandler>();
@@ -458,13 +450,23 @@ namespace FindTheLover.UI
                         _benchIconImgs[i].sprite = it.icon;
                         _benchIconImgs[i].color = Color.white;
                     }
-                    if (_benchLabelTexts[i] != null) _benchLabelTexts[i].text = $"{it.itemName}\n(x{owned})";
+                    if (_benchCountTexts[i] != null)
+                    {
+                        _benchCountTexts[i].text = owned.ToString();
+                        _benchCountTexts[i].alignment = TextAlignmentOptions.BottomRight;
+                        _benchCountTexts[i].color = new Color(1f, 0.92f, 0.68f, 1f);
+                    }
                     if (_benchBgImgs[i] != null) IndieHUDTheme.ApplySlotStyle(_benchBgImgs[i], isSelected: true);
                 }
                 else
                 {
                     if (_benchIconImgs[i] != null) _benchIconImgs[i].enabled = false;
-                    if (_benchLabelTexts[i] != null) _benchLabelTexts[i].text = "DROP\nITEM";
+                    if (_benchCountTexts[i] != null)
+                    {
+                        _benchCountTexts[i].text = "+";
+                        _benchCountTexts[i].alignment = TextAlignmentOptions.Center;
+                        _benchCountTexts[i].color = new Color(0.75f, 0.68f, 0.56f, 0.50f);
+                    }
                     if (_benchBgImgs[i] != null) IndieHUDTheme.ApplySlotStyle(_benchBgImgs[i], isSelected: false);
                 }
             }
@@ -484,8 +486,8 @@ namespace FindTheLover.UI
                 if (_outputTitleText != null)
                 {
                     _outputTitleText.text = _matchedBenchBlockedByStation
-                        ? $"<b>{_matchedBenchRecipe.displayName}</b>\n<color=#FFBB66>Stand near a Workbench!</color>"
-                        : $"<b><color=#88FFAA>{_matchedBenchRecipe.displayName}</color></b>\n<size=10.5><color=#E8DCC8>{_matchedBenchRecipe.description}</color></size>";
+                        ? $"<b>{_matchedBenchRecipe.displayName}</b>\n<size=10.5><color=#FFBB66>Needs Bench</color></size>"
+                        : $"<b><color=#88FFAA>{_matchedBenchRecipe.displayName}</color></b>";
                 }
                 if (_benchCraftBtn != null) _benchCraftBtn.interactable = !_matchedBenchBlockedByStation;
                 if (_benchCraftBtnImg != null)
@@ -496,9 +498,10 @@ namespace FindTheLover.UI
                 }
                 if (_benchCraftBtnText != null)
                 {
+                    bool isBuild = _matchedBenchRecipe.spawnsWorkbenchOnCraft || _matchedBenchRecipe.spawnsFurnaceOnCraft || _matchedBenchRecipe.spawnsCampfireOnCraft;
                     _benchCraftBtnText.text = _matchedBenchBlockedByStation
-                        ? "NEED BENCH"
-                        : (_matchedBenchRecipe.spawnsWorkbenchOnCraft ? "BUILD BENCH" : "CRAFT ITEM");
+                        ? "BENCH"
+                        : (isBuild ? "BUILD" : "CRAFT");
                 }
             }
             else
@@ -507,12 +510,12 @@ namespace FindTheLover.UI
                 if (_outputTitleText != null)
                 {
                     _outputTitleText.text = placedMap.Count > 0
-                        ? "<color=#FFCC77>No matching recipe yet</color>\n<size=10.5>Add more materials or click FILL below.</size>"
-                        : "<color=#D8C8AE>Crafting Output</color>\n<size=10.5>Drag items from Bag or click FILL below.</size>";
+                        ? "<color=#FFCC77>—</color>"
+                        : string.Empty;
                 }
                 if (_benchCraftBtn != null) _benchCraftBtn.interactable = false;
-                if (_benchCraftBtnImg != null) IndieHUDTheme.ApplyOakButton(_benchCraftBtnImg, new Color(0.65f, 0.60f, 0.56f, 0.75f));
-                if (_benchCraftBtnText != null) _benchCraftBtnText.text = "PLACE ITEMS";
+                if (_benchCraftBtnImg != null) IndieHUDTheme.ApplyOakButton(_benchCraftBtnImg, new Color(0.60f, 0.55f, 0.52f, 0.70f));
+                if (_benchCraftBtnText != null) _benchCraftBtnText.text = "CRAFT";
             }
         }
 
@@ -543,15 +546,15 @@ namespace FindTheLover.UI
             row.transform.SetParent(_benchRecipeListRoot, false);
 
             LayoutElement le = row.AddComponent<LayoutElement>();
-            le.preferredHeight = 56f;
-            le.minHeight = 56f;
+            le.preferredHeight = 54f;
+            le.minHeight = 54f;
 
             Image rowBg = row.AddComponent<Image>();
             rowBg.color = canCraft
                 ? new Color(0.24f, 0.20f, 0.14f, 0.94f)
-                : (stationLocked ? new Color(0.18f, 0.13f, 0.11f, 0.80f) : new Color(0.16f, 0.12f, 0.09f, 0.86f));
+                : (stationLocked ? new Color(0.17f, 0.13f, 0.11f, 0.78f) : new Color(0.15f, 0.11f, 0.08f, 0.86f));
 
-            // 1. Icon
+            // 1. Result Icon
             GameObject iconObj = new GameObject("Icon", typeof(RectTransform));
             iconObj.transform.SetParent(row.transform, false);
             RectTransform ir = iconObj.GetComponent<RectTransform>();
@@ -559,43 +562,67 @@ namespace FindTheLover.UI
             ir.anchorMax = new Vector2(0f, 0.5f);
             ir.pivot = new Vector2(0f, 0.5f);
             ir.anchoredPosition = new Vector2(8f, 0f);
-            ir.sizeDelta = new Vector2(38f, 38f);
+            ir.sizeDelta = new Vector2(36f, 36f);
             Image iconImg = iconObj.AddComponent<Image>();
             iconImg.sprite = recipe.GetResultIcon();
             iconImg.color = stationLocked ? new Color(0.55f, 0.50f, 0.45f, 0.8f) : recipe.GetResultTint();
             iconImg.preserveAspect = true;
 
-            // 2. Title + Ingredients
-            GameObject textObj = new GameObject("InfoText", typeof(RectTransform));
-            textObj.transform.SetParent(row.transform, false);
-            RectTransform tr = textObj.GetComponent<RectTransform>();
-            tr.anchorMin = Vector2.zero;
-            tr.anchorMax = Vector2.one;
-            tr.offsetMin = new Vector2(54f, 4f);
-            tr.offsetMax = new Vector2(-156f, -4f);
+            // 2. Concise Title (Top line)
+            string hex = ColorUtility.ToHtmlStringRGB(tierColor);
+            string benchDot = recipe.requiresWorkbench ? (stationLocked ? " <color=#FFBB66>[B]</color>" : " <color=#88FFAA>[B]</color>") : "";
+            CreateAnchoredLeftText("Title", row.transform, $"<b><color=#{hex}>{recipe.displayName}</color></b><size=10>{benchDot}</size>",
+                12.5f, new Vector2(52f, 11f), new Vector2(260f, 18f));
 
-            TextMeshProUGUI tmp = textObj.AddComponent<TextMeshProUGUI>();
-            tmp.fontSize = 12.5f;
-            tmp.alignment = TextAlignmentOptions.MidlineLeft;
-            tmp.text = FormatRecipeText(recipe, tierColor, stationLocked);
+            // 3. Visual Mini Ingredient Icons + compact "owned/req" counts (Bottom line — ZERO long item names!)
+            float ingX = 52f;
+            for (int i = 0; i < recipe.ingredients.Count && i < 3; i++)
+            {
+                var ing = recipe.ingredients[i];
+                if (ing.item == null) continue;
+                int owned = _playerInventory != null ? _playerInventory.GetItemCount(ing.item) : 0;
+                bool enough = owned >= ing.requiredAmount;
 
-            // 3. Auto-Fill Button
+                GameObject miniIc = new GameObject($"IngIcon_{i}", typeof(RectTransform));
+                miniIc.transform.SetParent(row.transform, false);
+                RectTransform mir = miniIc.GetComponent<RectTransform>();
+                mir.anchorMin = new Vector2(0f, 0.5f);
+                mir.anchorMax = new Vector2(0f, 0.5f);
+                mir.pivot = new Vector2(0f, 0.5f);
+                mir.anchoredPosition = new Vector2(ingX, -11f);
+                mir.sizeDelta = new Vector2(18f, 18f);
+                Image mImg = miniIc.AddComponent<Image>();
+                mImg.sprite = ing.item.icon;
+                mImg.preserveAspect = true;
+                mImg.color = enough ? Color.white : new Color(0.75f, 0.65f, 0.65f, 0.85f);
+
+                string col = enough ? "#88FF9E" : "#FF8877";
+                CreateAnchoredLeftText($"IngCnt_{i}", row.transform, $"<color={col}>{owned}/{ing.requiredAmount}</color>",
+                    11f, new Vector2(ingX + 21f, -11f), new Vector2(44f, 18f));
+                ingX += 70f;
+            }
+
+            // 4. Compact "+" Fill Button
             CraftingRecipeSO captured = recipe;
-            Button fillBtn = CreateSmallRowButton(row.transform, "FillBtn", "FILL", new Vector2(-88f, 0f), new Vector2(58f, 32f),
+            Button fillBtn = CreateSmallRowButton(row.transform, "FillBtn", "+", new Vector2(-82f, 0f), new Vector2(32f, 30f),
                 new Color(1.0f, 0.92f, 0.74f, 1f), true);
             fillBtn.onClick.AddListener(() => AutoFillBenchFromRecipe(captured));
 
-            // 4. Direct Craft Button
+            // 5. Compact Direct Craft Button
             Color craftTint = canCraft
                 ? new Color(0.68f, 1.0f, 0.72f, 1f)
                 : (stationLocked ? new Color(0.78f, 0.58f, 0.48f, 0.85f) : new Color(0.60f, 0.55f, 0.52f, 0.75f));
-            string craftLbl = canCraft ? (recipe.spawnsWorkbenchOnCraft ? "BUILD" : "CRAFT") : (stationLocked ? "BENCH" : "LOCKED");
-            Button craftBtn = CreateSmallRowButton(row.transform, "CraftBtn", craftLbl, new Vector2(-8f, 0f), new Vector2(74f, 32f), craftTint, canCraft);
+            bool campfireAtLimit = recipe.spawnsCampfireOnCraft && FindTheLover.Environment.CampfireSanctuary.HasActiveCampfire;
+            bool isBuildRecipe = recipe.spawnsWorkbenchOnCraft || recipe.spawnsFurnaceOnCraft || recipe.spawnsCampfireOnCraft;
+            string craftLbl = canCraft
+                ? (isBuildRecipe ? "BUILD" : "CRAFT")
+                : (campfireAtLimit ? "MAX 1" : (stationLocked ? "BENCH" : "LOCK"));
+            Button craftBtn = CreateSmallRowButton(row.transform, "CraftBtn", craftLbl, new Vector2(-8f, 0f), new Vector2(68f, 30f), craftTint, canCraft);
             craftBtn.onClick.AddListener(() =>
             {
                 if (CraftingForge.Instance != null && CraftingForge.Instance.TryCraft(captured, _playerInventory, _playerHotbar, nearWorkbench))
                 {
-                    SetTooltip($"<color=#88FFAA>Crafted <b>{captured.displayName}</b>!</color>");
+                    SetTooltip($"<color=#88FFAA>+ {captured.displayName}</color>");
                     RebuildAllPanels();
                 }
             });
@@ -603,30 +630,8 @@ namespace FindTheLover.UI
             return row;
         }
 
-        private string FormatRecipeText(CraftingRecipeSO recipe, Color tierColor, bool stationLocked)
-        {
-            string hex = ColorUtility.ToHtmlStringRGB(tierColor);
-            string tag = recipe.requiresWorkbench
-                ? (stationLocked ? " <color=#FFBB66>[BENCH]</color>" : " <color=#88FFAA>[BENCH]</color>")
-                : " <color=#FFE89E>[HAND]</color>";
-
-            StringBuilder sb = new StringBuilder();
-            sb.Append($"<b><color=#{hex}>{recipe.displayName}</color></b><size=10.5>{tag}</size>\n<size=11>");
-            for (int i = 0; i < recipe.ingredients.Count; i++)
-            {
-                var ing = recipe.ingredients[i];
-                if (ing.item == null) continue;
-                int owned = _playerInventory != null ? _playerInventory.GetItemCount(ing.item) : 0;
-                string col = owned >= ing.requiredAmount ? "#88FF9E" : "#FF8877";
-                if (i > 0) sb.Append("  |  ");
-                sb.Append($"<color={col}>{ing.item.itemName} {owned}/{ing.requiredAmount}</color>");
-            }
-            sb.Append("</size>");
-            return sb.ToString();
-        }
-
         // =====================================================================
-        // HANDCRAFTED RUSTIC WORKSPACE BUILDER (3 COLUMNS: GEAR | BAG | CRAFT)
+        // COMPACT HANDCRAFTED RUSTIC WORKSPACE BUILDER (3 CLEAN COLUMNS)
         // =====================================================================
         private void EnsureUnifiedWorkspaceBuilt()
         {
@@ -644,64 +649,62 @@ namespace FindTheLover.UI
             cardRt.anchorMin = new Vector2(0.5f, 0.5f);
             cardRt.anchorMax = new Vector2(0.5f, 0.5f);
             cardRt.pivot = new Vector2(0.5f, 0.5f);
-            cardRt.sizeDelta = new Vector2(1060f, 606f);
-
+            cardRt.sizeDelta = new Vector2(1010f, 548f);
             IndieHUDTheme.ApplyWoodPanel(_workspaceRoot.AddComponent<Image>());
 
-            // Header Title + Close Button
-            CreateText("HeaderTitle", _workspaceRoot.transform, "QUENE'S SATCHEL, GEAR  &  CRAFTING BENCH", 21f, FontStyles.Bold,
+            // Slim Top Bar: Title + Station Pill + Gold + X
+            CreateText("HeaderTitle", _workspaceRoot.transform, "INVENTORY", 20f, FontStyles.Bold,
                 cat != null ? cat.warmGoldText : new Color(1.0f, 0.88f, 0.48f, 1f),
-                new Vector2(-210f, 272f), new Vector2(580f, 34f), TextAlignmentOptions.MidlineLeft);
+                new Vector2(-410f, 244f), new Vector2(150f, 30f), TextAlignmentOptions.MidlineLeft);
 
-            Button closeBtn = CreateAnchoredButton(_workspaceRoot.transform, "UnifiedCloseBtn", "CLOSE [ESC]",
-                new Vector2(452f, 272f), new Vector2(116f, 32f), new Color(1.0f, 0.72f, 0.66f, 1f));
+            GameObject pillGo = new GameObject("StationPill", typeof(RectTransform));
+            pillGo.transform.SetParent(_workspaceRoot.transform, false);
+            pillGo.GetComponent<RectTransform>().anchoredPosition = new Vector2(-280f, 244f);
+            pillGo.GetComponent<RectTransform>().sizeDelta = new Vector2(84f, 24f);
+            _stationPillBg = pillGo.AddComponent<Image>();
+            _stationPillText = CreateText("StationPillText", pillGo.transform, "HAND", 11.5f, FontStyles.Bold, Color.white,
+                Vector2.zero, new Vector2(80f, 22f), TextAlignmentOptions.Center);
+
+            _goldHeaderText = CreateText("GoldHeaderText", _workspaceRoot.transform, "0 G", 14.5f, FontStyles.Bold,
+                new Color(1f, 0.88f, 0.42f, 1f), new Vector2(360f, 244f), new Vector2(110f, 26f), TextAlignmentOptions.MidlineRight);
+
+            Button closeBtn = CreateAnchoredButton(_workspaceRoot.transform, "UnifiedCloseBtn", "X",
+                new Vector2(468f, 244f), new Vector2(34f, 28f), new Color(1.0f, 0.68f, 0.62f, 1f));
             closeBtn.onClick.AddListener(CloseModal);
 
-            // Station Status Banner
-            GameObject bannerGo = new GameObject("StationBanner", typeof(RectTransform));
-            bannerGo.transform.SetParent(_workspaceRoot.transform, false);
-            RectTransform brt = bannerGo.GetComponent<RectTransform>();
-            brt.anchoredPosition = new Vector2(0f, 232f);
-            brt.sizeDelta = new Vector2(1018f, 32f);
-            _stationBannerBg = bannerGo.AddComponent<Image>();
-            _stationBannerText = CreateText("BannerText", bannerGo.transform, "", 12.5f, FontStyles.Bold, Color.white,
-                Vector2.zero, new Vector2(996f, 28f), TextAlignmentOptions.Center);
-
-            // === COLUMN 1 (FAR LEFT): CHARACTER & 4 EQUIPPED WEAPONS ===
+            // === COLUMN 1 (LEFT): QUENE & 4 EQUIPPED GEAR ===
             GameObject charPanel = new GameObject("CharacterGearPanel", typeof(RectTransform));
             charPanel.transform.SetParent(_workspaceRoot.transform, false);
-            charPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(-416f, -18f);
-            charPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(186f, 452f);
+            charPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(-396f, -18f);
+            charPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(180f, 464f);
             IndieHUDTheme.ApplyParchmentPanel(charPanel.AddComponent<Image>());
 
-            // Portrait + Stats header
             GameObject pBox = new GameObject("CharPortraitBox", typeof(RectTransform));
             pBox.transform.SetParent(charPanel.transform, false);
-            pBox.GetComponent<RectTransform>().anchoredPosition = new Vector2(-44f, 174f);
-            pBox.GetComponent<RectTransform>().sizeDelta = new Vector2(68f, 68f);
+            pBox.GetComponent<RectTransform>().anchoredPosition = new Vector2(-46f, 184f);
+            pBox.GetComponent<RectTransform>().sizeDelta = new Vector2(58f, 58f);
             IndieHUDTheme.ApplySlotStyle(pBox.AddComponent<Image>(), isSelected: true);
 
             GameObject pSprite = new GameObject("Sprite", typeof(RectTransform));
             pSprite.transform.SetParent(pBox.transform, false);
-            pSprite.GetComponent<RectTransform>().sizeDelta = new Vector2(56f, 56f);
+            pSprite.GetComponent<RectTransform>().sizeDelta = new Vector2(48f, 48f);
             Image psImg = pSprite.AddComponent<Image>();
             psImg.preserveAspect = true;
             if (cat != null && cat.portraitQuene != null) psImg.sprite = cat.portraitQuene;
 
-            _charStatsText = CreateText("CharStats", charPanel.transform, "QUENE", 14f, FontStyles.Normal, Color.white,
-                new Vector2(36f, 174f), new Vector2(88f, 68f), TextAlignmentOptions.MidlineLeft);
+            _charStatsText = CreateText("CharStats", charPanel.transform, "QUENE", 13.5f, FontStyles.Normal, Color.white,
+                new Vector2(32f, 184f), new Vector2(90f, 54f), TextAlignmentOptions.MidlineLeft);
 
-            CreateText("GearSubheader", charPanel.transform, "EQUIPPED GEAR", 12f, FontStyles.Bold,
-                new Color(1.0f, 0.88f, 0.52f, 1f), new Vector2(0f, 122f), new Vector2(166f, 22f), TextAlignmentOptions.Center);
+            CreateText("GearSubheader", charPanel.transform, "GEAR", 12f, FontStyles.Bold,
+                new Color(1.0f, 0.88f, 0.52f, 1f), new Vector2(0f, 134f), new Vector2(156f, 20f), TextAlignmentOptions.MidlineLeft);
 
-            // 4 Interactive Weapon/Tool Rows (Sword, Axe, Pickaxe, Torch)
             for (int i = 0; i < 4; i++)
             {
                 int slotIdx = i;
                 GameObject gRow = new GameObject($"GearSlot_{i}", typeof(RectTransform));
                 gRow.transform.SetParent(charPanel.transform, false);
-                gRow.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 70f - i * 74f);
-                gRow.GetComponent<RectTransform>().sizeDelta = new Vector2(164f, 66f);
+                gRow.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 82f - i * 78f);
+                gRow.GetComponent<RectTransform>().sizeDelta = new Vector2(158f, 68f);
 
                 Image gBg = gRow.AddComponent<Image>();
                 IndieHUDTheme.ApplySlotStyle(gBg, isSelected: false);
@@ -719,64 +722,58 @@ namespace FindTheLover.UI
 
                 GameObject gIc = new GameObject("Icon", typeof(RectTransform));
                 gIc.transform.SetParent(gRow.transform, false);
-                gIc.GetComponent<RectTransform>().anchoredPosition = new Vector2(-52f, 0f);
+                gIc.GetComponent<RectTransform>().anchoredPosition = new Vector2(-48f, 0f);
                 gIc.GetComponent<RectTransform>().sizeDelta = new Vector2(44f, 44f);
                 Image giImg = gIc.AddComponent<Image>();
                 giImg.preserveAspect = true;
                 giImg.enabled = false;
                 _gearIconImgs[i] = giImg;
 
-                _gearNameTexts[i] = CreateText("GearName", gRow.transform, "", 11.5f, FontStyles.Normal, Color.white,
-                    new Vector2(24f, 0f), new Vector2(102f, 52f), TextAlignmentOptions.MidlineLeft);
+                _gearNameTexts[i] = CreateText("GearName", gRow.transform, "", 12f, FontStyles.Normal, Color.white,
+                    new Vector2(24f, 0f), new Vector2(96f, 46f), TextAlignmentOptions.MidlineLeft);
             }
 
-            CreateText("GearTip", charPanel.transform, "<color=#B8A68C>Click gear to equip.\nRight-click food to eat.</color>",
-                10.5f, FontStyles.Italic, Color.white, new Vector2(0f, -198f), new Vector2(164f, 34f), TextAlignmentOptions.Center);
-
-            // === COLUMN 2 (CENTER): 20-SLOT CARVED WOOD SURVIVAL BAG ===
+            // === COLUMN 2 (CENTER): 20-SLOT BAG GRID ===
             GameObject bagPanel = new GameObject("InventoryBagPanel", typeof(RectTransform));
             bagPanel.transform.SetParent(_workspaceRoot.transform, false);
-            bagPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(-150f, -18f);
-            bagPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(326f, 452f);
+            bagPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(-134f, -18f);
+            bagPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(322f, 464f);
             IndieHUDTheme.ApplyParchmentPanel(bagPanel.AddComponent<Image>());
 
-            CreateText("BagHeader", bagPanel.transform, "SURVIVAL BAG  <size=10.5><color=#D8C4A0>(Drag to Bench / Click)</color></size>",
-                13.5f, FontStyles.Bold, new Color(1.0f, 0.90f, 0.56f, 1f),
-                new Vector2(0f, 204f), new Vector2(302f, 24f), TextAlignmentOptions.MidlineLeft);
+            CreateText("BagHeader", bagPanel.transform, "BAG", 12.5f, FontStyles.Bold,
+                new Color(1.0f, 0.90f, 0.56f, 1f), new Vector2(0f, 212f), new Vector2(296f, 20f), TextAlignmentOptions.MidlineLeft);
 
             GameObject gridGo = new GameObject("BagGrid", typeof(RectTransform));
             gridGo.transform.SetParent(bagPanel.transform, false);
             gridGo.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 16f);
-            gridGo.GetComponent<RectTransform>().sizeDelta = new Vector2(300f, 338f);
+            gridGo.GetComponent<RectTransform>().sizeDelta = new Vector2(298f, 356f);
             GridLayoutGroup glg = gridGo.AddComponent<GridLayoutGroup>();
-            glg.cellSize = new Vector2(69f, 61f);
-            glg.spacing = new Vector2(8f, 7f);
+            glg.cellSize = new Vector2(68f, 64f);
+            glg.spacing = new Vector2(8f, 8f);
             glg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             glg.constraintCount = 4;
             _bagGridRoot = gridGo.transform;
 
             GameObject tipBg = new GameObject("TooltipBox", typeof(RectTransform));
             tipBg.transform.SetParent(bagPanel.transform, false);
-            tipBg.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -190f);
-            tipBg.GetComponent<RectTransform>().sizeDelta = new Vector2(302f, 50f);
-            tipBg.AddComponent<Image>().color = new Color(0.12f, 0.08f, 0.05f, 0.88f);
-            _tooltipText = CreateText("TooltipText", tipBg.transform,
-                "Drag materials into the Crafting Bench or click FILL on any recipe.",
-                11f, FontStyles.Normal, new Color(0.95f, 0.90f, 0.80f, 0.95f), Vector2.zero, new Vector2(288f, 44f), TextAlignmentOptions.MidlineLeft);
+            tipBg.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -200f);
+            tipBg.GetComponent<RectTransform>().sizeDelta = new Vector2(298f, 36f);
+            tipBg.AddComponent<Image>().color = new Color(0.11f, 0.08f, 0.05f, 0.82f);
+            _tooltipText = CreateText("TooltipText", tipBg.transform, string.Empty,
+                11.5f, FontStyles.Normal, new Color(0.95f, 0.90f, 0.80f, 0.96f), Vector2.zero, new Vector2(284f, 30f), TextAlignmentOptions.MidlineLeft);
 
-            // === COLUMN 3 TOP (RIGHT): 3-SLOT DRAG-AND-DROP CRAFTING BENCH ===
+            // === COLUMN 3 TOP (RIGHT): COMPACT 3-SLOT CRAFT BENCH ===
             GameObject benchPanel = new GameObject("DragCraftingBenchPanel", typeof(RectTransform));
             benchPanel.transform.SetParent(_workspaceRoot.transform, false);
-            benchPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(266f, 136f);
-            benchPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(486f, 144f);
+            benchPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(262f, 152f);
+            benchPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(446f, 124f);
             IndieHUDTheme.ApplyParchmentPanel(benchPanel.AddComponent<Image>());
 
-            CreateText("BenchHeader", benchPanel.transform, "CRAFTING BENCH  <size=10.5><color=#E8D2A4>(Drop Ingredients)</color></size>",
-                13f, FontStyles.Bold, new Color(1.0f, 0.90f, 0.56f, 1f),
-                new Vector2(-42f, 52f), new Vector2(380f, 22f), TextAlignmentOptions.MidlineLeft);
+            CreateText("BenchHeader", benchPanel.transform, "CRAFT", 12.5f, FontStyles.Bold,
+                new Color(1.0f, 0.90f, 0.56f, 1f), new Vector2(-130f, 44f), new Vector2(160f, 20f), TextAlignmentOptions.MidlineLeft);
 
-            Button clearBenchBtn = CreateAnchoredButton(benchPanel.transform, "ClearBenchBtn", "CLEAR",
-                new Vector2(198f, 52f), new Vector2(64f, 22f), new Color(1.0f, 0.78f, 0.72f, 1f));
+            Button clearBenchBtn = CreateAnchoredButton(benchPanel.transform, "ClearBenchBtn", "CLR",
+                new Vector2(190f, 44f), new Vector2(44f, 20f), new Color(1.0f, 0.78f, 0.72f, 1f));
             clearBenchBtn.onClick.AddListener(() =>
             {
                 ClearBenchSlots();
@@ -788,8 +785,8 @@ namespace FindTheLover.UI
                 int slotIdx = i;
                 GameObject dropObj = new GameObject($"BenchDropSlot_{i}", typeof(RectTransform));
                 dropObj.transform.SetParent(benchPanel.transform, false);
-                dropObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(-194f + i * 74f, -12f);
-                dropObj.GetComponent<RectTransform>().sizeDelta = new Vector2(66f, 78f);
+                dropObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(-176f + i * 66f, -12f);
+                dropObj.GetComponent<RectTransform>().sizeDelta = new Vector2(58f, 58f);
 
                 Image dBg = dropObj.AddComponent<Image>();
                 IndieHUDTheme.ApplySlotStyle(dBg, isSelected: false);
@@ -797,7 +794,6 @@ namespace FindTheLover.UI
 
                 GameObject icGo = new GameObject("Icon", typeof(RectTransform));
                 icGo.transform.SetParent(dropObj.transform, false);
-                icGo.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 12f);
                 icGo.GetComponent<RectTransform>().sizeDelta = new Vector2(38f, 38f);
                 Image icImg = icGo.AddComponent<Image>();
                 icImg.preserveAspect = true;
@@ -805,55 +801,54 @@ namespace FindTheLover.UI
                 icImg.raycastTarget = false;
                 _benchIconImgs[i] = icImg;
 
-                TextMeshProUGUI lbl = CreateText("SlotLabel", dropObj.transform, "DROP\nITEM", 9.5f, FontStyles.Bold,
-                    new Color(0.90f, 0.84f, 0.72f, 0.88f), new Vector2(0f, -22f), new Vector2(60f, 26f), TextAlignmentOptions.Center);
-                lbl.raycastTarget = false;
-                _benchLabelTexts[i] = lbl;
+                TextMeshProUGUI cnt = CreateText("SlotCount", dropObj.transform, "+", 12f, FontStyles.Bold,
+                    new Color(0.75f, 0.68f, 0.56f, 0.50f), Vector2.zero, new Vector2(48f, 48f), TextAlignmentOptions.Center);
+                cnt.raycastTarget = false;
+                _benchCountTexts[i] = cnt;
 
                 BenchDropSlotHandler dropHandler = dropObj.AddComponent<BenchDropSlotHandler>();
                 dropHandler.Bind(this, slotIdx);
             }
 
-            CreateText("Arrow", benchPanel.transform, "->", 20f, FontStyles.Bold, new Color(1f, 0.86f, 0.38f, 1f),
-                new Vector2(-4f, -12f), new Vector2(28f, 32f), TextAlignmentOptions.Center);
+            CreateText("Arrow", benchPanel.transform, "->", 18f, FontStyles.Bold, new Color(1f, 0.86f, 0.38f, 1f),
+                new Vector2(-10f, -12f), new Vector2(26f, 28f), TextAlignmentOptions.Center);
 
             GameObject outBox = new GameObject("OutputPreview", typeof(RectTransform));
             outBox.transform.SetParent(benchPanel.transform, false);
-            outBox.GetComponent<RectTransform>().anchoredPosition = new Vector2(46f, -12f);
-            outBox.GetComponent<RectTransform>().sizeDelta = new Vector2(66f, 66f);
+            outBox.GetComponent<RectTransform>().anchoredPosition = new Vector2(38f, -12f);
+            outBox.GetComponent<RectTransform>().sizeDelta = new Vector2(58f, 58f);
             IndieHUDTheme.ApplySlotStyle(outBox.AddComponent<Image>(), isSelected: true);
 
             GameObject outIc = new GameObject("OutIcon", typeof(RectTransform));
             outIc.transform.SetParent(outBox.transform, false);
-            outIc.GetComponent<RectTransform>().sizeDelta = new Vector2(48f, 48f);
+            outIc.GetComponent<RectTransform>().sizeDelta = new Vector2(42f, 42f);
             _outputIconImg = outIc.AddComponent<Image>();
             _outputIconImg.preserveAspect = true;
             _outputIconImg.enabled = false;
 
-            _outputTitleText = CreateText("OutTitle", benchPanel.transform, "", 11.5f, FontStyles.Normal, Color.white,
-                new Vector2(160f, 12f), new Vector2(146f, 48f), TextAlignmentOptions.MidlineLeft);
+            _outputTitleText = CreateText("OutTitle", benchPanel.transform, string.Empty, 12f, FontStyles.Normal, Color.white,
+                new Vector2(142f, 4f), new Vector2(130f, 34f), TextAlignmentOptions.MidlineLeft);
 
-            _benchCraftBtn = CreateAnchoredButton(benchPanel.transform, "BenchCraftBtn", "PLACE ITEMS",
-                new Vector2(160f, -34f), new Vector2(144f, 30f), new Color(0.65f, 0.60f, 0.56f, 0.85f));
+            _benchCraftBtn = CreateAnchoredButton(benchPanel.transform, "BenchCraftBtn", "CRAFT",
+                new Vector2(142f, -26f), new Vector2(126f, 28f), new Color(0.60f, 0.55f, 0.52f, 0.75f));
             _benchCraftBtnImg = _benchCraftBtn.GetComponent<Image>();
             _benchCraftBtnText = _benchCraftBtn.GetComponentInChildren<TextMeshProUGUI>();
             _benchCraftBtn.onClick.AddListener(OnBenchCraftClicked);
 
-            // === COLUMN 3 BOTTOM (RIGHT): SCROLLABLE RECIPE BOOK ===
+            // === COLUMN 3 BOTTOM (RIGHT): ICON-DRIVEN RECIPE LIST ===
             GameObject bookPanel = new GameObject("RecipeBookPanel", typeof(RectTransform));
             bookPanel.transform.SetParent(_workspaceRoot.transform, false);
-            bookPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(266f, -94f);
-            bookPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(486f, 298f);
+            bookPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(262f, -84f);
+            bookPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(446f, 332f);
             IndieHUDTheme.ApplyParchmentPanel(bookPanel.AddComponent<Image>());
 
-            CreateText("BookHeader", bookPanel.transform, "RECIPE BOOK  <size=10.5><color=#D8C4A0>(Hand-Craft & Workbench)</color></size>",
-                13f, FontStyles.Bold, new Color(1.0f, 0.90f, 0.56f, 1f),
-                new Vector2(0f, 132f), new Vector2(462f, 22f), TextAlignmentOptions.MidlineLeft);
+            CreateText("BookHeader", bookPanel.transform, "RECIPES", 12.5f, FontStyles.Bold,
+                new Color(1.0f, 0.90f, 0.56f, 1f), new Vector2(0f, 148f), new Vector2(420f, 20f), TextAlignmentOptions.MidlineLeft);
 
             GameObject scrollGo = new GameObject("RecipeScroll", typeof(RectTransform));
             scrollGo.transform.SetParent(bookPanel.transform, false);
             scrollGo.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -12f);
-            scrollGo.GetComponent<RectTransform>().sizeDelta = new Vector2(464f, 256f);
+            scrollGo.GetComponent<RectTransform>().sizeDelta = new Vector2(424f, 290f);
 
             ScrollRect sr = scrollGo.AddComponent<ScrollRect>();
             sr.horizontal = false;
@@ -880,7 +875,7 @@ namespace FindTheLover.UI
             cRt.offsetMax = Vector2.zero;
 
             VerticalLayoutGroup vlg = content.AddComponent<VerticalLayoutGroup>();
-            vlg.spacing = 6f;
+            vlg.spacing = 5f;
             vlg.childControlWidth = true;
             vlg.childControlHeight = false;
             vlg.childForceExpandWidth = true;
@@ -896,11 +891,28 @@ namespace FindTheLover.UI
             // Floating Drag Ghost
             GameObject ghostGo = new GameObject("DragGhostIcon", typeof(RectTransform));
             ghostGo.transform.SetParent(_workspaceRoot.transform, false);
-            ghostGo.GetComponent<RectTransform>().sizeDelta = new Vector2(52f, 52f);
+            ghostGo.GetComponent<RectTransform>().sizeDelta = new Vector2(48f, 48f);
             _dragGhostImage = ghostGo.AddComponent<Image>();
             _dragGhostImage.preserveAspect = true;
             _dragGhostImage.raycastTarget = false;
             ghostGo.SetActive(false);
+        }
+
+        private static void CreateAnchoredLeftText(string name, Transform parent, string text, float size, Vector2 leftPos, Vector2 dims)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0f, 0.5f);
+            rt.anchorMax = new Vector2(0f, 0.5f);
+            rt.pivot = new Vector2(0f, 0.5f);
+            rt.anchoredPosition = leftPos;
+            rt.sizeDelta = dims;
+            TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
+            tmp.text = text;
+            tmp.fontSize = size;
+            tmp.color = Color.white;
+            tmp.alignment = TextAlignmentOptions.MidlineLeft;
         }
 
         private static TextMeshProUGUI CreateText(string name, Transform parent, string text, float size, FontStyles style, Color color, Vector2 pos, Vector2 dims, TextAlignmentOptions align)
@@ -928,7 +940,7 @@ namespace FindTheLover.UI
             rt.sizeDelta = size;
             IndieHUDTheme.ApplyOakButton(go.AddComponent<Image>(), tintColor);
             Button btn = go.AddComponent<Button>();
-            CreateText("Label", go.transform, label, 12.5f, FontStyles.Bold, new Color(1f, 0.96f, 0.88f, 1f), Vector2.zero, size, TextAlignmentOptions.Center);
+            CreateText("Label", go.transform, label, 12f, FontStyles.Bold, new Color(1f, 0.96f, 0.88f, 1f), Vector2.zero, size, TextAlignmentOptions.Center);
             return btn;
         }
 
@@ -945,7 +957,7 @@ namespace FindTheLover.UI
             IndieHUDTheme.ApplyOakButton(go.AddComponent<Image>(), tintColor);
             Button btn = go.AddComponent<Button>();
             btn.interactable = interactable;
-            CreateText("Label", go.transform, label, 12f, FontStyles.Bold, new Color(1f, 0.96f, 0.88f, 1f), Vector2.zero, size, TextAlignmentOptions.Center);
+            CreateText("Label", go.transform, label, 11.5f, FontStyles.Bold, new Color(1f, 0.96f, 0.88f, 1f), Vector2.zero, size, TextAlignmentOptions.Center);
             return btn;
         }
 
@@ -977,7 +989,7 @@ namespace FindTheLover.UI
         }
     }
 
-    public class BagSlotDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerClickHandler
+    public class BagSlotDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
         private CraftingModalUI _owner;
         private ItemDataSO _item;
@@ -993,7 +1005,12 @@ namespace FindTheLover.UI
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (_owner == null || _item == null) return;
-            _owner.SetTooltip($"<b>{_item.itemName} (x{_quantity})</b> — {_item.description}");
+            _owner.SetTooltip($"<b>{_item.itemName}</b>  <color=#FFE078>x{_quantity}</color>");
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            _owner?.SetTooltip(string.Empty);
         }
 
         public void OnBeginDrag(PointerEventData eventData) => _owner?.BeginItemDrag(_item, eventData.position);

@@ -76,6 +76,7 @@ namespace FindTheLover.Crafting
         {
             if (recipe == null || inventory == null) return false;
             if (recipe.requiresWorkbench && !isNearWorkbench) return false;
+            if (recipe.spawnsCampfireOnCraft && FindTheLover.Environment.CampfireSanctuary.HasActiveCampfire) return false;
             if (recipe.ingredients == null || recipe.ingredients.Count == 0) return true;
 
             for (int i = 0; i < recipe.ingredients.Count; i++)
@@ -194,19 +195,30 @@ namespace FindTheLover.Crafting
                 }
             }
 
-            // 3. Place a live 3D WorkbenchStation right in front of the player when crafting a Workbench
-            if (recipe.spawnsWorkbenchOnCraft)
+            // 3. Enter interactive Ghost Build Placement Mode when crafting a Workbench, Smelting Furnace, or Campfire
+            if (recipe.spawnsWorkbenchOnCraft || recipe.spawnsFurnaceOnCraft || recipe.spawnsCampfireOnCraft)
             {
-                GameObject player = GameObject.Find("Quene_Player") ?? GameObject.FindGameObjectWithTag("Player");
-                Vector3 spawnPos = player != null
-                    ? player.transform.position + new Vector3(0f, 0f, 2.2f)
-                    : transform.position;
-                WorkbenchStation station = WorkbenchStation.SpawnWorkbenchAt(spawnPos, recipe.GetResultIcon());
-                FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnText(
-                    "WORKBENCH BUILT! NEW RECIPES UNLOCKED!",
-                    spawnPos + Vector3.up * 1.8f,
-                    FindTheLover.UI.Data.DamagePopupStyle.Heal);
-                OnWorkbenchBuilt?.Invoke(station);
+                BuildPlacementController.EnsureBootstrapped();
+                if (BuildPlacementController.Instance != null)
+                {
+                    BuildStationKind kind = recipe.spawnsFurnaceOnCraft
+                        ? BuildStationKind.Furnace
+                        : (recipe.spawnsCampfireOnCraft ? BuildStationKind.Campfire : BuildStationKind.Workbench);
+                    BuildPlacementController.Instance.BeginPlacement(
+                        kind,
+                        recipe.GetResultIcon(),
+                        recipe,
+                        inventory,
+                        station => OnWorkbenchBuilt?.Invoke(station));
+                }
+                else
+                {
+                    GameObject player = GameObject.Find("Quene_Player") ?? GameObject.FindGameObjectWithTag("Player");
+                    Vector3 spawnPos = player != null ? player.transform.position + new Vector3(0f, 0f, 2.2f) : transform.position;
+                    if (recipe.spawnsFurnaceOnCraft) FurnaceStation.SpawnFurnaceAt(spawnPos);
+                    else if (recipe.spawnsCampfireOnCraft) FindTheLover.Environment.CampfireSanctuary.SpawnCampfireAt(spawnPos);
+                    else OnWorkbenchBuilt?.Invoke(WorkbenchStation.SpawnWorkbenchAt(spawnPos, recipe.GetResultIcon()));
+                }
             }
             // 4. Grant crafted inventory item (e.g., Healing Berries / Hearty Stew)
             else if (recipe.resultItem != null && recipe.resultItemQuantity > 0)

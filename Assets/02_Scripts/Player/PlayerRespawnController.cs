@@ -61,15 +61,25 @@ namespace FindTheLover.Player
         {
             if (_characterController != null) _characterController.enabled = false;
 
-            Vector3 targetPos = campfireSpawnPoint != null
-                ? campfireSpawnPoint.position
-                : new Vector3(0f, 10.2f, 0f);
+            Vector3 targetPos;
+            if (FindTheLover.Environment.CampfireSanctuary.TryGetActiveCampfirePosition(out Vector3 activeCampfirePos))
+            {
+                // Spawn just beside the lit Campfire (1.5m south) so Quene doesn't stand inside the flames
+                targetPos = activeCampfirePos + new Vector3(0f, 0f, -1.5f);
+            }
+            else if (campfireSpawnPoint != null)
+            {
+                targetPos = campfireSpawnPoint.position;
+            }
+            else
+            {
+                targetPos = new Vector3(0f, 10.2f, 0f);
+            }
 
             Terrain owner = FindTerrainCovering(targetPos);
             if (owner != null)
             {
                 float groundY = owner.SampleHeight(targetPos) + owner.transform.position.y;
-                // Match Quene's exact sneaker baseline (IntroCutsceneController standardized +2.38f offset)
                 targetPos.y = groundY + 2.38f;
             }
 
@@ -82,7 +92,10 @@ namespace FindTheLover.Player
                 healthSystem.SetMaxHealth(healthSystem.MaxHealth, resetCurrentHealth: true);
             }
 
-            Debug.Log($"[PlayerRespawnController] Player safely revived at Campfire Sanctuary ({targetPos})!");
+            // Single-use Campfire rule: extinguish & consume the Campfire immediately upon reviving!
+            FindTheLover.Environment.CampfireSanctuary.ConsumeActiveCampfireOnRevive();
+
+            Debug.Log($"[PlayerRespawnController] Player safely revived at Campfire Sanctuary ({targetPos})! Campfire consumed.");
         }
 
         private static Terrain FindTerrainCovering(Vector3 worldPos)

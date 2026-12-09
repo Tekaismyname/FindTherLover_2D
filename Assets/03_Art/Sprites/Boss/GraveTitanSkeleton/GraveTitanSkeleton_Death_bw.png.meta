@@ -1,0 +1,377 @@
+fileFormatVersion: 2
+guid: ea5ee47e89fecf149a9bcf6684557f9d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4096834181014208966
+    second: GraveTitanSkeleton_Death_bw_0
+  - first:
+      213: 4151290177835028767
+    second: GraveTitanSkeleton_Death_bw_1
+  - first:
+      213: 1657629661968644402
+    second: GraveTitanSkeleton_Death_bw_2
+  - first:
+      213: 654499469483771879
+    second: GraveTitanSkeleton_Death_bw_3
+  - first:
+      213: 5639929759623972251
+    second: GraveTitanSkeleton_Death_bw_4
+  - first:
+      213: -3668653680507213227
+    second: GraveTitanSkeleton_Death_bw_5
+  - first:
+      213: 2443789046995407423
+    second: GraveTitanSkeleton_Death_bw_6
+  - first:
+      213: -8316642816306066765
+    second: GraveTitanSkeleton_Death_bw_7
+  - first:
+      213: 2190069115352044532
+    second: GraveTitanSkeleton_Death_bw_8
+  - first:
+      213: -1650796780648614241
+    second: GraveTitanSkeleton_Death_bw_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Death_bw_0
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 603
+        width: 244
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1c70f4bf0ead830800000000000000
+      internalID: 4096834181014208966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Death_bw_1
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 603
+        width: 227
+        height: 323
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f11dc691c685c9930800000000000000
+      internalID: 4151290177835028767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Death_bw_2
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 603
+        width: 224
+        height: 297
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239bac22565110710800000000000000
+      internalID: 1657629661968644402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Death_bw_3
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 603
+        width: 250
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e70340cccf351900800000000000000
+      internalID: 654499469483771879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Death_bw_4
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 91
+        width: 284
+        height: 247
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b958a881c3e054e40800000000000000
+      internalID: 5639929759623972251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Death_bw_5
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 91
+        width: 274
+        height: 227
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a20793ae2561dc0800000000000000
+      internalID: -3668653680507213227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Death_bw_6
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 98
+        width: 22
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32d624c0351ae120800000000000000
+      internalID: 2443789046995407423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Death_bw_7
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 91
+        width: 287
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bac54a0c69559c80800000000000000
+      internalID: -8316642816306066765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Death_bw_8
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 98
+        width: 12
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3dc16c140b46e10800000000000000
+      internalID: 2190069115352044532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_Death_bw_9
+      rect:
+        serializedVersion: 2
+        x: 1649
+        y: 91
+        width: 297
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f96b41503113719e0800000000000000
+      internalID: -1650796780648614241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GraveTitanSkeleton_Death_bw_0: 4096834181014208966
+      GraveTitanSkeleton_Death_bw_1: 4151290177835028767
+      GraveTitanSkeleton_Death_bw_2: 1657629661968644402
+      GraveTitanSkeleton_Death_bw_3: 654499469483771879
+      GraveTitanSkeleton_Death_bw_4: 5639929759623972251
+      GraveTitanSkeleton_Death_bw_5: -3668653680507213227
+      GraveTitanSkeleton_Death_bw_6: 2443789046995407423
+      GraveTitanSkeleton_Death_bw_7: -8316642816306066765
+      GraveTitanSkeleton_Death_bw_8: 2190069115352044532
+      GraveTitanSkeleton_Death_bw_9: -1650796780648614241
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

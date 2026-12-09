@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: ad43575ba621cb64186d777a91a41453
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1385901554358905745
+    second: GraveTitanSkeleton_BoneSpikeSummon_bw_0
+  - first:
+      213: 8283624724901488409
+    second: GraveTitanSkeleton_BoneSpikeSummon_bw_1
+  - first:
+      213: 5956964967132473201
+    second: GraveTitanSkeleton_BoneSpikeSummon_bw_2
+  - first:
+      213: 6591979860565943239
+    second: GraveTitanSkeleton_BoneSpikeSummon_bw_3
+  - first:
+      213: -5449153047418689631
+    second: GraveTitanSkeleton_BoneSpikeSummon_bw_4
+  - first:
+      213: 8678228833899104554
+    second: GraveTitanSkeleton_BoneSpikeSummon_bw_5
+  - first:
+      213: 6758823065564769727
+    second: GraveTitanSkeleton_BoneSpikeSummon_bw_6
+  - first:
+      213: 6470594304752232408
+    second: GraveTitanSkeleton_BoneSpikeSummon_bw_7
+  - first:
+      213: 3037579262249458328
+    second: GraveTitanSkeleton_BoneSpikeSummon_bw_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_BoneSpikeSummon_bw_0
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 600
+        width: 302
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6496ce01e944cce0800000000000000
+      internalID: -1385901554358905745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_BoneSpikeSummon_bw_1
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 600
+        width: 342
+        height: 321
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 917656c7cc855f270800000000000000
+      internalID: 8283624724901488409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_BoneSpikeSummon_bw_2
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 600
+        width: 342
+        height: 321
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 177a06583146ba250800000000000000
+      internalID: 5956964967132473201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_BoneSpikeSummon_bw_3
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 600
+        width: 404
+        height: 324
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c3ef83e1ca6b7b50800000000000000
+      internalID: 6591979860565943239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_BoneSpikeSummon_bw_4
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 91
+        width: 472
+        height: 321
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a72fd99c28b064b0800000000000000
+      internalID: -5449153047418689631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_BoneSpikeSummon_bw_5
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 91
+        width: 275
+        height: 321
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a29cb1c25234f6870800000000000000
+      internalID: 8678228833899104554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_BoneSpikeSummon_bw_6
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 94
+        width: 144
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbd64b2b4c92ccd50800000000000000
+      internalID: 6758823065564769727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_BoneSpikeSummon_bw_7
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 199
+        width: 30
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d72c6ccc3b2cc950800000000000000
+      internalID: 6470594304752232408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveTitanSkeleton_BoneSpikeSummon_bw_8
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 119
+        width: 8
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89ad877ce36a72a20800000000000000
+      internalID: 3037579262249458328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GraveTitanSkeleton_BoneSpikeSummon_bw_0: -1385901554358905745
+      GraveTitanSkeleton_BoneSpikeSummon_bw_1: 8283624724901488409
+      GraveTitanSkeleton_BoneSpikeSummon_bw_2: 5956964967132473201
+      GraveTitanSkeleton_BoneSpikeSummon_bw_3: 6591979860565943239
+      GraveTitanSkeleton_BoneSpikeSummon_bw_4: -5449153047418689631
+      GraveTitanSkeleton_BoneSpikeSummon_bw_5: 8678228833899104554
+      GraveTitanSkeleton_BoneSpikeSummon_bw_6: 6758823065564769727
+      GraveTitanSkeleton_BoneSpikeSummon_bw_7: 6470594304752232408
+      GraveTitanSkeleton_BoneSpikeSummon_bw_8: 3037579262249458328
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

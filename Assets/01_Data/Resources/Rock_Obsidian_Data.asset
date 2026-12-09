@@ -18,7 +18,8 @@ MonoBehaviour:
   toolEfficiencyMultiplier: 2.2
   wrongToolDamageMultiplier: 0
   requireExactTool: 1
-  maxHealth: 160
+  requiredToolTier: 2
+  maxHealth: 340
   hitShakeIntensity: 0.14
   hitShakeDuration: 0.16
   hitSound: {fileID: 0}

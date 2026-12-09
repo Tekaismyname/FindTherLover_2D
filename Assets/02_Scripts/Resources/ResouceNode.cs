@@ -32,6 +32,7 @@ namespace FindTheLover.Environment
 
         // IHarvestable (Data-Driven from ResourceDataSO!)
         public HarvestToolType RequiredTool => resourceData != null ? resourceData.requiredTool : HarvestToolType.Axe;
+        public int RequiredToolTier => resourceData != null ? resourceData.requiredToolTier : 0;
         public float ToolEfficiencyMultiplier => resourceData != null ? resourceData.toolEfficiencyMultiplier : 2.0f;
         public ResourceDataSO ResourceData => resourceData;
 
@@ -60,9 +61,35 @@ namespace FindTheLover.Environment
             }
         }
 
+        private void OnEnable()
+        {
+            if (SeededWorldTerrainManager.Instance != null)
+            {
+                SeededWorldTerrainManager.Instance.OnWorldSeedGenerated += HandleTerrainRegenerated;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (SeededWorldTerrainManager.Instance != null)
+            {
+                SeededWorldTerrainManager.Instance.OnWorldSeedGenerated -= HandleTerrainRegenerated;
+            }
+        }
+
         private void Start()
         {
+            if (SeededWorldTerrainManager.Instance != null)
+            {
+                SeededWorldTerrainManager.Instance.OnWorldSeedGenerated -= HandleTerrainRegenerated;
+                SeededWorldTerrainManager.Instance.OnWorldSeedGenerated += HandleTerrainRegenerated;
+            }
             ApplyMineralRandomSizeAndGroundSnap();
+        }
+
+        private void HandleTerrainRegenerated(int _)
+        {
+            SnapToTerrainGround();
         }
 
         /// <summary>
@@ -71,35 +98,52 @@ namespace FindTheLover.Environment
         /// </summary>
         private void ApplyMineralRandomSizeAndGroundSnap()
         {
-            if (resourceData == null || resourceData.requiredTool != HarvestToolType.Pickaxe) return;
+            bool isPickaxeMineral = resourceData != null && resourceData.requiredTool == HarvestToolType.Pickaxe;
+            string lowerName = gameObject.name.ToLowerInvariant();
+            bool isRockProp = isPickaxeMineral || lowerName.Contains("rock") || lowerName.Contains("stone") ||
+                              lowerName.Contains("ore") || lowerName.Contains("crystal") || lowerName.Contains("obsidian");
+            if (!isRockProp) return;
 
-            // Deterministic hash from world XZ keeps vein sizes consistent per world layout
-            int hash = Mathf.RoundToInt(transform.position.x * 73.1f) * 397 ^ Mathf.RoundToInt(transform.position.z * 131.7f);
-            float t01 = (Mathf.Abs(hash) % 1000) / 999f;
-            _sizeMultiplier = Mathf.Lerp(0.72f, 1.48f, t01);
-
-            transform.localScale = _originalScale * _sizeMultiplier;
-            _originalScale = transform.localScale;
-            _currentHealth = Mathf.Round(resourceData.maxHealth * _sizeMultiplier);
-
-            // Ground rock bottom firmly into Terrain (sinking 0.16m so sloped hills never expose air gaps under edges)
-            Terrain owner = FindTerrainCovering(transform.position);
-            if (owner != null)
+            if (isPickaxeMineral)
             {
-                float groundY = owner.SampleHeight(transform.position) + owner.transform.position.y;
-                Renderer rend = GetComponentInChildren<Renderer>();
-                if (rend != null)
-                {
-                    float bottomY = rend.bounds.min.y;
-                    float deltaY = (groundY - 0.16f) - bottomY;
-                    transform.position += Vector3.up * deltaY;
-                }
-                else
-                {
-                    Vector3 p = transform.position;
-                    p.y = groundY - 0.12f;
-                    transform.position = p;
-                }
+                // Deterministic hash from world XZ keeps vein sizes consistent per world layout
+                int hash = Mathf.RoundToInt(transform.position.x * 73.1f) * 397 ^ Mathf.RoundToInt(transform.position.z * 131.7f);
+                float t01 = (Mathf.Abs(hash) % 1000) / 999f;
+                _sizeMultiplier = Mathf.Lerp(0.72f, 1.48f, t01);
+
+                transform.localScale = _originalScale * _sizeMultiplier;
+                _originalScale = transform.localScale;
+                _currentHealth = Mathf.Round(resourceData.maxHealth * _sizeMultiplier);
+            }
+
+            SnapToTerrainGround();
+        }
+
+        /// <summary>
+        /// Embeds the visible base of this mineral/rock node firmly into the Terrain surface,
+        /// compensating for ~11% transparent bottom padding on billboard rock sprites and hillside slopes.
+        /// </summary>
+        public void SnapToTerrainGround()
+        {
+            Terrain owner = FindTerrainCovering(transform.position);
+            if (owner == null) return;
+
+            float groundY = owner.SampleHeight(transform.position) + owner.transform.position.y;
+            Renderer rend = GetComponentInChildren<Renderer>();
+            if (rend != null)
+            {
+                // Account for ~11% transparent bottom padding in rocks_0..4 billboard textures + hillside slope embed
+                float spriteHeight = rend.bounds.size.y;
+                float padAndSlopeSink = Mathf.Max(0.32f, spriteHeight * 0.16f);
+                float bottomY = rend.bounds.min.y;
+                float deltaY = (groundY - padAndSlopeSink) - bottomY;
+                transform.position += Vector3.up * deltaY;
+            }
+            else
+            {
+                Vector3 p = transform.position;
+                p.y = groundY - 0.25f;
+                transform.position = p;
             }
         }
 
@@ -231,45 +275,80 @@ namespace FindTheLover.Environment
         }
 
         /// <summary>
-        /// Evaluates tool compatibility (Pickaxe for Stone/Ore/Crystal, Axe for Wood) and applies mining/chopping damage.
+        /// Evaluates tool compatibility (legacy overload assuming Wood tier 0).
         /// </summary>
         public void Harvest(float baseDamage, HarvestToolType usedTool, Vector3 hitPoint)
+        {
+            Harvest(baseDamage, usedTool, usedTool == HarvestToolType.None ? -1 : 0, hitPoint);
+        }
+
+        /// <summary>
+        /// Evaluates strict tool type AND material tier compatibility (Wood Pickaxe -> Stone only;
+        /// Stone Pickaxe -> Iron; Iron Pickaxe -> Obsidian; Obsidian Pickaxe -> Amber Crystal).
+        /// Deals 0 damage with clear tier feedback whenever tool tier is too low.
+        /// </summary>
+        public void Harvest(float baseDamage, HarvestToolType usedTool, int toolTier, Vector3 hitPoint)
         {
             if (_isDead) return;
 
             Vector3 hitNormal = (hitPoint - transform.position).normalized;
-            float finalDamage = ComputeHarvestDamage(baseDamage, usedTool, resourceData);
+            float finalDamage = ComputeHarvestDamage(baseDamage, usedTool, toolTier, resourceData);
 
             if (finalDamage <= 0f)
             {
-                // Play elastic recoil bounce as tactile feedback that a stronger/matching tool is needed
                 if (_shakeCoroutine != null) StopCoroutine(_shakeCoroutine);
                 _shakeCoroutine = StartCoroutine(HitBounceRoutine(hitNormal));
                 OnAnyResourceHarvested?.Invoke(0f, hitPoint, true, RequiredTool);
-                Debug.Log($"<color=#FF9944>[Mining]</color> {resourceData?.resourceName ?? name} requires <b>{RequiredTool}</b>! Press [3] Pickaxe or [2] Axe.");
+
+                if (resourceData != null && usedTool == resourceData.requiredTool && toolTier < resourceData.requiredToolTier)
+                {
+                    string tierLabel = FormatTierName(resourceData.requiredToolTier);
+                    FindTheLover.UI.DamageNumberSpawner.Instance?.SpawnText(
+                        $"NEED {tierLabel} {RequiredTool.ToString().ToUpperInvariant()}!",
+                        hitPoint + Vector3.up * 0.55f,
+                        FindTheLover.UI.Data.DamagePopupStyle.Blocked);
+                }
                 return;
             }
 
             OnAnyResourceHarvested?.Invoke(finalDamage, hitPoint, false, RequiredTool);
-
-            if (usedTool == RequiredTool)
-            {
-                Debug.Log($"<color=yellow>[Harvest/Mine]</color> Optimal tool ({usedTool}) hit {resourceData?.resourceName ?? name} for {finalDamage:F1} DMG!");
-            }
-
             TakeDamage(finalDamage, hitPoint, hitNormal);
         }
 
+        public static string FormatTierName(int tier)
+        {
+            return tier switch
+            {
+                1 => "STONE",
+                2 => "IRON",
+                3 => "OBSIDIAN",
+                4 => "ADAMANTITE",
+                _ => "WOOD"
+            };
+        }
+
         /// <summary>
-        /// Pure deterministic formula calculating harvest/mining damage based on tool match and blueprint rules.
+        /// Pure deterministic formula calculating harvest/mining damage (legacy 3-arg overload defaults to tier 0).
         /// </summary>
         public static float ComputeHarvestDamage(float baseDamage, HarvestToolType usedTool, ResourceDataSO data)
+        {
+            return ComputeHarvestDamage(baseDamage, usedTool, usedTool == HarvestToolType.None ? -1 : 0, data);
+        }
+
+        /// <summary>
+        /// Pure deterministic formula enforcing both tool type AND minimum material tier gating.
+        /// </summary>
+        public static float ComputeHarvestDamage(float baseDamage, HarvestToolType usedTool, int toolTier, ResourceDataSO data)
         {
             if (baseDamage <= 0f) return 0f;
             if (data == null) return baseDamage;
 
             if (usedTool == data.requiredTool)
             {
+                if (toolTier < data.requiredToolTier)
+                {
+                    return 0f;
+                }
                 return baseDamage * Mathf.Max(1f, data.toolEfficiencyMultiplier);
             }
 

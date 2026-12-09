@@ -18,13 +18,10 @@ namespace FindTheLover.CameraSystem
 
         [Header("See-Through Occlusion Settings")]
         [Tooltip("Target alpha opacity applied ONLY to the single tree/prop obstructing Quene.")]
-        [Range(0.20f, 0.65f)][SerializeField] private float _fadedAlpha = 0.34f;
+        [Range(0.20f, 0.65f)][SerializeField] private float _fadedAlpha = 0.30f;
 
         [Tooltip("Smooth alpha transition speed (units/sec).")]
         [SerializeField] private float _fadeSpeed = 8.5f;
-
-        [Tooltip("Tight cylinder radius around the Camera -> Player sightline catching blocking canopies.")]
-        [SerializeField] private float _sightlineRadius = 1.45f;
 
         [Tooltip("Radius of the Physics SphereCast along the Camera -> Player ray.")]
         [SerializeField] private float _physicsCastRadius = 0.65f;
@@ -66,7 +63,9 @@ namespace FindTheLover.CameraSystem
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void AutoBootstrap()
+        private static void AutoBootstrap() => EnsureBootstrapped();
+
+        public static void EnsureBootstrapped()
         {
             if (Instance != null) return;
             Camera mainCam = Camera.main;
@@ -134,8 +133,9 @@ namespace FindTheLover.CameraSystem
             }
 
             Vector3 camPos = transform.position;
-            Vector3 playerTarget = _playerTransform.position + Vector3.up * 0.45f;
-            Vector3 toPlayer = playerTarget - camPos;
+            Vector3 playerChest = _playerTransform.position + Vector3.up * 0.90f;
+            Vector3 playerHead = _playerTransform.position + Vector3.up * 2.15f;
+            Vector3 toPlayer = playerChest - camPos;
             float distToPlayer = toPlayer.magnitude;
             if (distToPlayer <= 1.2f) return;
 
@@ -147,7 +147,7 @@ namespace FindTheLover.CameraSystem
                 _physicsCastRadius,
                 toPlayer / distToPlayer,
                 CastHits,
-                Mathf.Max(0.2f, distToPlayer - 1.0f),
+                Mathf.Max(0.2f, distToPlayer - 0.8f),
                 ~0,
                 QueryTriggerInteraction.Ignore);
 
@@ -156,12 +156,10 @@ namespace FindTheLover.CameraSystem
                 Collider col = CastHits[i].collider;
                 if (col == null || IsExcludedTransform(col.transform)) continue;
 
-                // CRITICAL FIX: Resolve ONLY the individual tree/rock GameObject (never col.transform.root container!)
                 Transform singleProp = ResolveSinglePropTransform(col.transform);
                 if (singleProp == null) continue;
 
                 Renderer[] propRenderers = singleProp.GetComponentsInChildren<Renderer>();
-                // Guard against accidentally grabbing a multi-object world container
                 if (propRenderers.Length > 6) continue;
 
                 for (int j = 0; j < propRenderers.Length; j++)
@@ -173,15 +171,16 @@ namespace FindTheLover.CameraSystem
                 }
             }
 
-            // 2. Geometric canopy check against individual cached tall trees/props
+            // 2. Exact 2-Ray Canopy/Rock AABB Intersection against individual cached trees & boulders
+            // Catches wide leafy tree crowns & thin 2.5D Billboard Quads even when their trunk collider is far away!
             for (int i = 0; i < _cachedEnvironmentRenderers.Count; i++)
             {
                 Renderer r = _cachedEnvironmentRenderers[i];
                 if (r == null || !r.gameObject.activeInHierarchy) continue;
 
                 Bounds b = r.bounds;
-                float canopyRadius = Mathf.Max(_sightlineRadius, Mathf.Min(2.9f, Mathf.Max(b.extents.x, b.extents.z) * 0.72f));
-                if (IsPointBlockingCameraRay(camPos, playerTarget, b.center, canopyRadius))
+                if (IsBoundsBlockingCameraRay(camPos, playerChest, b) ||
+                    IsBoundsBlockingCameraRay(camPos, playerHead, b))
                 {
                     RegisterOccluder(r);
                 }
@@ -190,6 +189,31 @@ namespace FindTheLover.CameraSystem
             float step = _fadeSpeed * Time.unscaledDeltaTime;
             UpdateTrackedSprites(step);
             UpdateTrackedMeshes(step);
+        }
+
+        /// <summary>
+        /// Pure deterministic Ray-vs-AABB intersection test for 2.5D tree canopies and boulders.
+        /// Pads thin Billboard Quad depth (Z) so elevated HD-2D camera rays reliably detect leafy crowns
+        /// overlapping Quene's chest or head without ever grabbing neighboring trees.
+        /// </summary>
+        public static bool IsBoundsBlockingCameraRay(Vector3 camPos, Vector3 playerPoint, Bounds rawBounds)
+        {
+            Vector3 seg = playerPoint - camPos;
+            float segLen = seg.magnitude;
+            if (segLen < 0.5f) return false;
+
+            // Pad flat 2.5D billboard quad depth slightly so angled rays intersect cleanly,
+            // while tightening horizontal canopy bounds slightly (88%) to avoid fading adjacent clear trees.
+            Vector3 size = rawBounds.size;
+            Vector3 paddedSize = new Vector3(
+                Mathf.Max(1.2f, size.x * 0.88f),
+                Mathf.Max(1.2f, size.y * 0.94f),
+                Mathf.Max(1.8f, size.z * 0.88f));
+            Bounds testBounds = new Bounds(rawBounds.center, paddedSize);
+
+            Ray ray = new Ray(camPos, seg / segLen);
+            if (!testBounds.IntersectRay(ray, out float hitDist)) return false;
+            return hitDist > 0.35f && hitDist < segLen - 0.35f;
         }
 
         /// <summary>
@@ -371,9 +395,9 @@ namespace FindTheLover.CameraSystem
                 if (r == null || IsExcludedTransform(r.transform)) continue;
                 if (!(r is MeshRenderer) && !(r is SpriteRenderer)) continue;
 
-                // Track ONLY tall individual foreground props (trees, large rocks, arches: height >= 2.2m, width <= 16m)
+                // Track individual foreground props (trees, boulders/rocks, arches: height >= 1.4m, width <= 16m)
                 Bounds b = r.bounds;
-                if (b.size.y >= 2.2f && b.size.x <= 16f && b.size.z <= 16f)
+                if (b.size.y >= 1.4f && b.size.x <= 16f && b.size.z <= 16f)
                 {
                     _cachedEnvironmentRenderers.Add(r);
                 }

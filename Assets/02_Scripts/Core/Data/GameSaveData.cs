@@ -18,6 +18,10 @@ namespace FindTheLover.Core.Data
         public bool hasCompletedIntroCutscene = false;
         public bool hasBuiltWorkbench = false;
         public Vector3 workbenchPosition = Vector3.zero;
+        public bool hasBuiltFurnace = false;
+        public Vector3 furnacePosition = Vector3.zero;
+        public bool hasPlacedCampfire = false;
+        public Vector3 campfirePosition = Vector3.zero;
     }
 
     /// <summary>
@@ -36,6 +40,9 @@ namespace FindTheLover.Core.Data
         public string equippedItemId = string.Empty;
         public string[] hotbarSlotIds = new string[4];
         public int activeHotbarSlotIndex = 0;
+        public int goldCoins = 0;
+        public int freeRevivesRemaining = 1;
+        public int paidReviveCount = 0;
     }
 
     /// <summary>

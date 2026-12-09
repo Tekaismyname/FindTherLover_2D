@@ -25,20 +25,20 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _DepthMaxDistance: 4
-    - _FoamDistance: 0.43
-    - _FoamNoiseScale: 16
-    - _FoamSpeed: 0.7
-    - _FresnelPower: 4
-    - _NormalStrength: 2.2
-    - _RefractionStrength: 0.02
-    - _Smoothness: 0.97
-    - _WaveFrequency: 1.8
-    - _WaveHeight: 0.05
-    - _WaveSpeed: 1
+    - _DepthMaxDistance: 2.6
+    - _FoamDistance: 0.78
+    - _FoamNoiseScale: 14
+    - _FoamSpeed: 1.05
+    - _FresnelPower: 3.1
+    - _NormalStrength: 1.8
+    - _RefractionStrength: 0.038
+    - _Smoothness: 0.95
+    - _WaveFrequency: 2
+    - _WaveHeight: 0.055
+    - _WaveSpeed: 1.45
     m_Colors:
-    - _DeepColor: {r: 0.16789782, g: 0.3074942, b: 0.46226418, a: 0.95}
-    - _FoamColor: {r: 1, g: 1, b: 1, a: 0.95}
-    - _ShallowColor: {r: 0.28, g: 0.78, b: 0.85, a: 0.65}
+    - _DeepColor: {r: 0.02, g: 0.24, b: 0.34, a: 0.94}
+    - _FoamColor: {r: 0.96, g: 0.99, b: 1, a: 1}
+    - _ShallowColor: {r: 0.14, g: 0.84, b: 0.78, a: 0.76}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

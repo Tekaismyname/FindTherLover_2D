@@ -39,6 +39,9 @@ namespace FindTheLover.Augments
         /// <summary>Broadcast when the player selects an augment card: (chosenAugment, newStackCount).</summary>
         public event Action<AugmentDataSO, int> OnAugmentSelected;
 
+        /// <summary>Broadcast when the player declines/skips the current augment offer to save Gold.</summary>
+        public event Action OnAugmentOfferSkipped;
+
         public bool IsSelectionPending => _isSelectionPending;
         public int TotalActiveAugmentCount => _selectedHistory.Count;
         public IReadOnlyList<AugmentDataSO> SelectedHistory => _selectedHistory;
@@ -168,13 +171,36 @@ namespace FindTheLover.Augments
         }
 
         /// <summary>
+        /// Convenience method to read a currently offered choice by card index (0, 1, or 2).
+        /// </summary>
+        public AugmentDataSO GetOfferedChoice(int index)
+        {
+            if (!_isSelectionPending || _currentOfferedChoices == null) return null;
+            if (index < 0 || index >= _currentOfferedChoices.Length) return null;
+            return _currentOfferedChoices[index];
+        }
+
+        /// <summary>
         /// Convenience method to select an offered choice by card index (0, 1, or 2).
         /// </summary>
         public bool SelectOfferedChoiceByIndex(int index)
         {
-            if (!_isSelectionPending || _currentOfferedChoices == null) return false;
-            if (index < 0 || index >= _currentOfferedChoices.Length) return false;
-            return SelectAugment(_currentOfferedChoices[index]);
+            AugmentDataSO chosen = GetOfferedChoice(index);
+            if (chosen == null) return false;
+            return SelectAugment(chosen);
+        }
+
+        /// <summary>
+        /// Cleanly dismisses the currently pending 3-card Augment offer without purchasing or applying any card.
+        /// Prevents soft-locking when the player cannot afford any card or chooses to save Gold.
+        /// </summary>
+        public void SkipCurrentOffer()
+        {
+            if (!_isSelectionPending) return;
+
+            _isSelectionPending = false;
+            _currentOfferedChoices = null;
+            OnAugmentOfferSkipped?.Invoke();
         }
 
         private List<AugmentDataSO> CollectEligibleAugments(AugmentTier? minTier)

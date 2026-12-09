@@ -1,0 +1,377 @@
+fileFormatVersion: 2
+guid: e8f147cb0a5a76849abb1c89f108ff4a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1752079726811047325
+    second: NightPhantomWraithKing_Death_bw_0
+  - first:
+      213: 2429219207564847567
+    second: NightPhantomWraithKing_Death_bw_1
+  - first:
+      213: 3231163466637703885
+    second: NightPhantomWraithKing_Death_bw_2
+  - first:
+      213: -228924327655642355
+    second: NightPhantomWraithKing_Death_bw_3
+  - first:
+      213: 15304477162250046
+    second: NightPhantomWraithKing_Death_bw_4
+  - first:
+      213: -1460819198203651011
+    second: NightPhantomWraithKing_Death_bw_5
+  - first:
+      213: -3016836976607463184
+    second: NightPhantomWraithKing_Death_bw_6
+  - first:
+      213: -2795556084162037536
+    second: NightPhantomWraithKing_Death_bw_7
+  - first:
+      213: 379435719446229684
+    second: NightPhantomWraithKing_Death_bw_8
+  - first:
+      213: 2915087527933003466
+    second: NightPhantomWraithKing_Death_bw_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NightPhantomWraithKing_Death_bw_0
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 581
+        width: 233
+        height: 345
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a934975cc5fa7e0800000000000000
+      internalID: -1752079726811047325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightPhantomWraithKing_Death_bw_1
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 580
+        width: 256
+        height: 343
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc9657caff156b120800000000000000
+      internalID: 2429219207564847567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightPhantomWraithKing_Death_bw_2
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 584
+        width: 277
+        height: 316
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcaf820bd0667dc20800000000000000
+      internalID: 3231163466637703885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightPhantomWraithKing_Death_bw_3
+      rect:
+        serializedVersion: 2
+        x: 1615
+        y: 584
+        width: 292
+        height: 289
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0be3a17982b2dcf0800000000000000
+      internalID: -228924327655642355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightPhantomWraithKing_Death_bw_4
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 72
+        width: 324
+        height: 270
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f9ab4475f563000800000000000000
+      internalID: 15304477162250046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightPhantomWraithKing_Death_bw_5
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 70
+        width: 326
+        height: 250
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c1002dda02abbe0800000000000000
+      internalID: -1460819198203651011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightPhantomWraithKing_Death_bw_6
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 291
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f87c00f0ca0226d0800000000000000
+      internalID: -3016836976607463184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightPhantomWraithKing_Death_bw_7
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 70
+        width: 313
+        height: 230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e8f6dd8d803439d0800000000000000
+      internalID: -2795556084162037536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightPhantomWraithKing_Death_bw_8
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 262
+        width: 60
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b2ffa8c6c6044500800000000000000
+      internalID: 379435719446229684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightPhantomWraithKing_Death_bw_9
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 70
+        width: 291
+        height: 226
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac64e9f69a8747820800000000000000
+      internalID: 2915087527933003466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NightPhantomWraithKing_Death_bw_0: -1752079726811047325
+      NightPhantomWraithKing_Death_bw_1: 2429219207564847567
+      NightPhantomWraithKing_Death_bw_2: 3231163466637703885
+      NightPhantomWraithKing_Death_bw_3: -228924327655642355
+      NightPhantomWraithKing_Death_bw_4: 15304477162250046
+      NightPhantomWraithKing_Death_bw_5: -1460819198203651011
+      NightPhantomWraithKing_Death_bw_6: -3016836976607463184
+      NightPhantomWraithKing_Death_bw_7: -2795556084162037536
+      NightPhantomWraithKing_Death_bw_8: 379435719446229684
+      NightPhantomWraithKing_Death_bw_9: 2915087527933003466
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

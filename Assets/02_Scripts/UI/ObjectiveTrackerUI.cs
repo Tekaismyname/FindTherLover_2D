@@ -51,7 +51,9 @@ namespace FindTheLover.UI
         private static readonly Collider[] NearbyBuffer = new Collider[24];
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void AutoBootstrap()
+        private static void AutoBootstrap() => EnsureBootstrapped();
+
+        public static void EnsureBootstrapped()
         {
             if (Instance != null) return;
             GameObject hudCanvas = GameObject.Find("HUD_Canvas");
